@@ -25,7 +25,7 @@
     display: flex; flex-direction: column; align-items: center;
     overflow-x: hidden;
   }
-  h1 { margin: 4px 0 4px; font-size: 1.4rem; text-align: center; }
+  h1 { margin: 4px 0 4px; font-size: 1.4rem; text-align: center; cursor: pointer; }
   .subtitle { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; text-align: center; }
 
   .letters-bar {
@@ -53,20 +53,49 @@
   }
 
   .level-card {
+    position: relative;
     display: flex; align-items: center; justify-content: space-between;
     background: rgba(15, 23, 42, 0.6); padding: 12px 14px;
     border-radius: 14px; margin-bottom: 10px; border: 1px solid #334155;
-    cursor: pointer; transition: 0.2s;
+    cursor: pointer; transition: 0.2s; overflow: hidden;
   }
-  .level-card:active { transform: scale(0.98); }
+  .level-card:active:not(.locked) { transform: scale(0.98); }
   .level-card.completed { border-color: var(--green); }
+  .level-card.locked {
+    cursor: not-allowed;
+    border-color: #1e293b;
+    background: rgba(15, 23, 42, 0.38);
+  }
   .level-info h3 { margin: 0 0 3px; font-size: 1.0rem; }
   .level-info p { margin: 0; font-size: 0.78rem; color: var(--muted); }
+  .blurred-text {
+    filter: blur(5px);
+    opacity: 0.45;
+    pointer-events: none;
+  }
   .badge {
-    padding: 6px 10px; border-radius: 8px; font-size: 0.82rem; font-weight: bold; white-space: nowrap;
+    padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; white-space: nowrap;
+    z-index: 2;
   }
   .badge-open { background: var(--accent); color: white; }
   .badge-done { background: var(--green); color: #064e3b; }
+  .badge-lock { background: #334155; color: #cbd5e1; border: 1px solid #475569; }
+
+  .daily-lock-banner {
+    background: rgba(245, 158, 11, 0.12);
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .daily-timer {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    margin-top: 4px;
+  }
 
   .btn {
     width: 100%; padding: 12px; border: none; border-radius: 12px;
@@ -247,7 +276,119 @@
   .cw-clues-box strong { color: var(--text); }
   .clue-done { text-decoration: line-through; opacity: 0.45; }
 
-  /* GRA 4: MASZYNA COIN MASTER (SLOT MACHINE) */
+  /* GRA 4: WYJEDŹ SPOD DWORCA W TORUNIU (PARKING 8x8) */
+  .pk-header {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #0f172a; padding: 8px 12px; border-radius: 12px;
+    border: 1px solid #334155; margin-bottom: 10px; font-size: 0.8rem;
+  }
+  .pk-wrapper {
+    position: relative;
+    width: 100%; max-width: 356px;
+    margin: 0 auto 10px;
+    padding: 7px;
+    background: #1e293b;
+    border: 3px solid #64748b;
+    border-radius: 14px;
+    box-shadow: inset 0 0 18px rgba(0,0,0,0.65);
+  }
+  .pk-board {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    background: #0f172a;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    touch-action: none;
+  }
+  .pk-grid-cell {
+    border: 1px dashed rgba(148, 163, 184, 0.14);
+  }
+  .pk-exit-gate {
+    position: absolute;
+    right: -13px;
+    top: calc(37.5% + 6px);
+    height: calc(12.5% - 3px);
+    background: linear-gradient(90deg, #10b981, #059669);
+    color: #022c22;
+    font-weight: 900;
+    font-size: 0.56rem;
+    letter-spacing: 0.4px;
+    padding: 0 5px;
+    border-radius: 0 8px 8px 0;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.65);
+    z-index: 5;
+  }
+  .pk-car {
+    position: absolute;
+    padding: 2px;
+    cursor: grab;
+    transition: left 0.13s ease-out, top 0.13s ease-out;
+    z-index: 4;
+  }
+  .pk-car.dragging {
+    transition: none;
+    z-index: 10;
+    filter: brightness(1.08);
+  }
+  .pk-car-body {
+    width: 100%; height: 100%;
+    border-radius: 8px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.55), inset 0 1px 2px rgba(255,255,255,0.45);
+    overflow: hidden;
+  }
+  .car-peugeot {
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 65%, #cbd5e1 100%);
+    border: 2px solid #38bdf8;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.5), 0 4px 10px rgba(0,0,0,0.6);
+    color: #0f172a;
+  }
+  .car-peugeot::before {
+    content: "";
+    position: absolute;
+    left: 22%; right: 18%; top: 15%; bottom: 15%;
+    background: linear-gradient(180deg, #1e293b, #090d16);
+    border-radius: 4px;
+    opacity: 0.85;
+  }
+  .car-peugeot-badge {
+    position: relative; z-index: 2;
+    background: rgba(255,255,255,0.94);
+    color: #0f172a;
+    font-size: 0.56rem;
+    font-weight: 900;
+    padding: 1px 4px;
+    border-radius: 3px;
+    border: 1px solid #94a3b8;
+  }
+  .car-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); border: 1.5px solid #93c5fd; }
+  .car-red { background: linear-gradient(135deg, #ef4444, #b91c1c); border: 1.5px solid #fca5a5; }
+  .car-amber { background: linear-gradient(135deg, #f59e0b, #b45309); border: 1.5px solid #fde68a; }
+  .car-purple { background: linear-gradient(135deg, #a855f7, #6b21a8); border: 1.5px solid #e9d5ff; }
+  .car-teal { background: linear-gradient(135deg, #14b8a6, #0f766e); border: 1.5px solid #99f6e4; }
+  .car-slate { background: linear-gradient(135deg, #64748b, #334155); border: 1.5px solid #cbd5e1; }
+
+  .car-window-h {
+    width: 56%; height: 62%;
+    background: rgba(15, 23, 42, 0.45);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.58rem; color: rgba(255,255,255,0.8); font-weight: 800;
+  }
+  .car-window-v {
+    width: 62%; height: 56%;
+    background: rgba(15, 23, 42, 0.45);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.58rem; color: rgba(255,255,255,0.8); font-weight: 800;
+  }
+
+  /* GRA 5: MASZYNA COIN MASTER (SLOT MACHINE) */
   .cm-top-bar {
     display: flex; justify-content: space-between; align-items: center;
     background: #0f172a; padding: 10px 14px; border-radius: 14px;
@@ -336,122 +477,7 @@
   }
   .cm-paytable strong { color: var(--text); display: block; font-size: 0.85rem; }
 
-  /* GRA 5: WYJEDŹ SPOD DWORCA W TORUNIU (PARKING 8x8) */
-  .pk-header {
-    display: flex; justify-content: space-between; align-items: center;
-    background: #0f172a; padding: 8px 12px; border-radius: 12px;
-    border: 1px solid #334155; margin-bottom: 10px; font-size: 0.8rem;
-  }
-  .pk-wrapper {
-    position: relative;
-    width: 100%; max-width: 356px;
-    margin: 0 auto 10px;
-    padding: 7px;
-    background: #1e293b;
-    border: 3px solid #64748b;
-    border-radius: 14px;
-    box-shadow: inset 0 0 18px rgba(0,0,0,0.65);
-  }
-  .pk-board {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1;
-    background: #0f172a;
-    border-radius: 8px;
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: repeat(8, 1fr);
-    touch-action: none;
-  }
-  .pk-grid-cell {
-    border: 1px dashed rgba(148, 163, 184, 0.14);
-  }
-  /* Bramka WYJAZD po prawej stronie w 4. rzędzie (row index 3 -> top: 37.5%) */
-  .pk-exit-gate {
-    position: absolute;
-    right: -13px;
-    top: calc(37.5% + 6px);
-    height: calc(12.5% - 3px);
-    background: linear-gradient(90deg, #10b981, #059669);
-    color: #022c22;
-    font-weight: 900;
-    font-size: 0.56rem;
-    letter-spacing: 0.4px;
-    padding: 0 5px;
-    border-radius: 0 8px 8px 0;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.65);
-    z-index: 5;
-  }
-  .pk-car {
-    position: absolute;
-    padding: 2px;
-    cursor: grab;
-    transition: left 0.13s ease-out, top 0.13s ease-out;
-    z-index: 4;
-  }
-  .pk-car.dragging {
-    transition: none;
-    z-index: 10;
-    filter: brightness(1.08);
-  }
-  .pk-car-body {
-    width: 100%; height: 100%;
-    border-radius: 8px;
-    position: relative;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 3px 6px rgba(0,0,0,0.55), inset 0 1px 2px rgba(255,255,255,0.45);
-    overflow: hidden;
-  }
-  /* Biały Peugeot 208 (2013) */
-  .car-peugeot {
-    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 65%, #cbd5e1 100%);
-    border: 2px solid #38bdf8;
-    box-shadow: 0 0 14px rgba(255, 255, 255, 0.5), 0 4px 10px rgba(0,0,0,0.6);
-    color: #0f172a;
-  }
-  .car-peugeot::before {
-    content: "";
-    position: absolute;
-    left: 22%; right: 18%; top: 15%; bottom: 15%;
-    background: linear-gradient(180deg, #1e293b, #090d16);
-    border-radius: 4px;
-    opacity: 0.85;
-  }
-  .car-peugeot-badge {
-    position: relative; z-index: 2;
-    background: rgba(255,255,255,0.94);
-    color: #0f172a;
-    font-size: 0.56rem;
-    font-weight: 900;
-    padding: 1px 4px;
-    border-radius: 3px;
-    border: 1px solid #94a3b8;
-  }
-  /* Pozostałe auta i autobusy pod dworcem */
-  .car-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); border: 1.5px solid #93c5fd; }
-  .car-red { background: linear-gradient(135deg, #ef4444, #b91c1c); border: 1.5px solid #fca5a5; }
-  .car-amber { background: linear-gradient(135deg, #f59e0b, #b45309); border: 1.5px solid #fde68a; }
-  .car-purple { background: linear-gradient(135deg, #a855f7, #6b21a8); border: 1.5px solid #e9d5ff; }
-  .car-teal { background: linear-gradient(135deg, #14b8a6, #0f766e); border: 1.5px solid #99f6e4; }
-  .car-slate { background: linear-gradient(135deg, #64748b, #334155); border: 1.5px solid #cbd5e1; }
-
-  .car-window-h {
-    width: 56%; height: 62%;
-    background: rgba(15, 23, 42, 0.45);
-    border-radius: 4px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.58rem; color: rgba(255,255,255,0.8); font-weight: 800;
-  }
-  .car-window-v {
-    width: 62%; height: 56%;
-    background: rgba(15, 23, 42, 0.45);
-    border-radius: 4px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.58rem; color: rgba(255,255,255,0.8); font-weight: 800;
-  }
-
-  /* FINAŁOWE UKŁADANIE HASŁA BILET */
+  /* FINAŁOWE UKŁADANIE HASŁA BILET + KARTA KONCERTU */
   .final-word-slots {
     display: flex; justify-content: center; gap: 8px; margin: 16px 0;
   }
@@ -473,12 +499,54 @@
     cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.4);
   }
   .final-tile.used { opacity: 0.25; cursor: default; }
-  .golden-ticket {
-    background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #d97706 100%);
-    color: #0f172a; border-radius: 18px; padding: 20px 16px;
-    border: 3px dashed #78350f; text-align: center;
-    box-shadow: 0 12px 30px rgba(245, 158, 11, 0.4);
+
+  .concert-ticket-card {
+    position: relative;
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    color: #0f172a;
+    border-radius: 18px;
+    padding: 20px 18px;
+    border: 2.5px solid var(--gold);
+    box-shadow: 0 12px 32px rgba(245, 158, 11, 0.45);
     margin-top: 12px;
+    text-align: left;
+  }
+  .concert-ticket-card::before, .concert-ticket-card::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 22px; height: 22px;
+    background: var(--card);
+    border-radius: 50%;
+    transform: translateY(-50%);
+  }
+  .concert-ticket-card::before { left: -12px; border-right: 2.5px solid var(--gold); }
+  .concert-ticket-card::after { right: -12px; border-left: 2.5px solid var(--gold); }
+  .ticket-tag {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  .ticket-artist {
+    font-size: 1.32rem;
+    font-weight: 900;
+    color: #090d16;
+    margin: 0 0 12px;
+  }
+  .ticket-detail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+    color: #334155;
+    font-weight: 600;
+    margin-bottom: 6px;
   }
 
   .modal {
@@ -494,8 +562,8 @@
 </head>
 <body>
 
-  <h1>🎄 Świąteczna Misja 🎄</h1>
-  <div class="subtitle">Zdobądź 5 ukrytych liter, aby odkryć prezent!</div>
+  <h1 onclick="handleSecretAdminTap()">🎄 Świąteczna Misja 🎄</h1>
+  <div class="subtitle">Zdobądź 5 ukrytych liter (1 zadanie dziennie!), aby odkryć prezent!</div>
 
   <div class="letters-bar" id="lettersBar"></div>
 
@@ -507,35 +575,173 @@
   <div class="modal" id="rewardModal">
     <div class="modal-box">
       <h2>Brawo! 🎉</h2>
-      <p style="color:var(--muted);">Odblokowałaś kolejną ukrytą literę:</p>
+      <p style="color:var(--muted);">Odblokowałaś dzisiejszą ukrytą literę:</p>
       <div class="big-letter" id="modalLetter"></div>
+      <p style="color:var(--muted); font-size:0.8rem; margin-top:0;">Kolejne zadanie odblokuje się jutro!</p>
       <button class="btn btn-gold" onclick="closeModal()">Super! Zapisz literę</button>
     </div>
   </div>
   <script>
+// Kolejność liter odpowiadająca poziomom 1..5:
+// 1: Sudoku -> L
+// 2: Block Blast -> T
+// 3: Krzyżówka Marvela -> B
+// 4: Parking w Toruniu -> E
+// 5: Coin Master -> I
 const LETTERS = ['L', 'T', 'B', 'E', 'I'];
 
 let state = {
-  completed: [false, false, false, false, false]
+  completed: [false, false, false, false, false],
+  lastCompletedDate: null, // format 'YYYY-MM-DD'
+  bypassDailyLock: false
 };
 
 try {
-  const saved = JSON.parse(localStorage.getItem('xmasQuest_v1'));
+  const saved = JSON.parse(localStorage.getItem('xmasQuest_v2'));
   if (saved && Array.isArray(saved.completed)) {
-    state = saved;
+    state = { ...state, ...saved };
   }
 } catch (e) {}
 
-let cooldownInterval = null;
+// Sekretny skrót do testowania (5 kliknięć w nagłówek "Świąteczna Misja")
+let adminTapCount = 0;
+let adminTapTimer = null;
+window.handleSecretAdminTap = () => {
+  adminTapCount++;
+  clearTimeout(adminTapTimer);
+  adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 2000);
+  if (adminTapCount >= 5) {
+    adminTapCount = 0;
+    state.bypassDailyLock = !state.bypassDailyLock;
+    saveState();
+    alert(state.bypassDailyLock
+      ? '🛠️ Tryb testowy WŁĄCZONY: blokada 1 zadania dziennie zdjęta do testów.'
+      : '🔒 Tryb testowy WYŁĄCZONY: blokada 1 zadania dziennie aktywna.');
+    renderMenu();
+  }
+};
+
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function getMsUntilMidnight() {
+  const now = new Date();
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+  return Math.max(0, midnight.getTime() - now.getTime());
+}
+
+function formatHMS(ms) {
+  const totalSec = Math.max(0, Math.ceil(ms / 1000));
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+let activeInterval = null;
 function clearTimers() {
-  if (cooldownInterval) {
-    clearInterval(cooldownInterval);
-    cooldownInterval = null;
+  if (activeInterval) {
+    clearInterval(activeInterval);
+    activeInterval = null;
   }
 }
 
+// =========================================================================
+// SYNTEZATOR MELODII: EWA FARNA - "NA OSTŘÍ NOŽE" (REFREN)
+// =========================================================================
+let audioCtx = null;
+let songLoopTimer = null;
+let isMusicPlaying = false;
+
+function stopFarnaMelody() {
+  isMusicPlaying = false;
+  if (songLoopTimer) {
+    clearTimeout(songLoopTimer);
+    songLoopTimer = null;
+  }
+  if (audioCtx) {
+    try { audioCtx.close(); } catch (e) {}
+    audioCtx = null;
+  }
+}
+
+function playFarnaMelody() {
+  stopFarnaMelody();
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+
+  audioCtx = new AudioContext();
+  isMusicPlaying = true;
+
+  // Częstotliwości nut (tonacja a-moll / C-dur – chwytliwa melodia refrenu "Na ostří nože")
+  const N = {
+    E4: 329.63, G4: 392.00, A4: 440.00, B4: 493.88,
+    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, R: 0
+  };
+
+  // [nuta, czas_trwania_w_sekundach]
+  const melody = [
+    // "Na ostří nože..."
+    [N.A4, 0.22], [N.C5, 0.22], [N.E5, 0.36], [N.E5, 0.22], [N.D5, 0.22], [N.C5, 0.44], [N.R, 0.12],
+    // "...tančím dál..."
+    [N.G4, 0.22], [N.B4, 0.22], [N.D5, 0.36], [N.D5, 0.22], [N.C5, 0.22], [N.B4, 0.44], [N.R, 0.12],
+    // "...i když to bolí..."
+    [N.A4, 0.22], [N.C5, 0.22], [N.E5, 0.36], [N.G5, 0.24], [N.E5, 0.24], [N.D5, 0.44], [N.R, 0.12],
+    // "...někdy víc než se zdá!"
+    [N.C5, 0.22], [N.D5, 0.22], [N.E5, 0.28], [N.D5, 0.28], [N.C5, 0.28], [N.A4, 0.58], [N.R, 0.35]
+  ];
+
+  function scheduleLoop() {
+    if (!isMusicPlaying || !audioCtx) return;
+    let now = audioCtx.currentTime + 0.05;
+    let totalDur = 0;
+
+    melody.forEach(([freq, dur]) => {
+      if (freq > 0) {
+        // Główny głos (ciepły synth / dzwoneczek)
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.22, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.95);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+
+        // Delikatny oktawowy podkład
+        const sub = audioCtx.createOscillator();
+        const subGain = audioCtx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(freq / 2, now);
+        subGain.gain.setValueAtTime(0.08, now);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.95);
+        sub.connect(subGain);
+        subGain.connect(audioCtx.destination);
+        sub.start(now);
+        sub.stop(now + dur);
+      }
+      now += dur;
+      totalDur += dur;
+    });
+
+    songLoopTimer = setTimeout(scheduleLoop, totalDur * 1000);
+  }
+
+  scheduleLoop();
+}
+
 function saveState() {
-  localStorage.setItem('xmasQuest_v1', JSON.stringify(state));
+  localStorage.setItem('xmasQuest_v2', JSON.stringify(state));
   renderLettersBar();
 }
 
@@ -552,75 +758,107 @@ function renderLettersBar() {
 
 function renderMenu() {
   clearTimers();
+  stopFarnaMelody();
   renderLettersBar();
   const app = document.getElementById('app');
   const allDone = state.completed.every(Boolean);
 
+  // Pierwszy nieukończony poziom
+  const nextUnlockedIdx = state.completed.findIndex(done => !done);
+  const solvedToday = !state.bypassDailyLock && (state.lastCompletedDate === getTodayStr());
+
+  const LEVELS_META = [
+    { title: 'Poziom 1: Sudoku 9x9', desc: 'Klasyczna łamigłówka liczbowa', fn: 'startSudoku()' },
+    { title: 'Poziom 2: Świąteczny Block Blast', desc: 'Wyczyść całą choinkę do zera!', fn: 'startBlockBlast()' },
+    { title: 'Poziom 3: Krzyżówka Marvela', desc: 'Ułóż litery, kliknij Sprawdź i pokonaj Bota!', fn: 'startWordDuel()' },
+    { title: 'Poziom 4: Wyjedź spod dworca w Toruniu', desc: 'Wyprowadź białego Peugeota 208 z parkingu 8x8!', fn: 'startTorunParking()' },
+    { title: 'Poziom 5: Świąteczny Coin Master', desc: 'Wylosuj 3 choinki 🎄🎄🎄, aby zdobyć ostatnią literę!', fn: 'startSlotMachine()' }
+  ];
+
+  let dailyBannerHtml = '';
+  if (!allDone && solvedToday) {
+    dailyBannerHtml = `
+      <div class="daily-lock-banner">
+        <div style="font-size:0.84rem; font-weight:700; color:var(--text);">
+          ✅ Dzisiejsze zadanie wykonane!
+        </div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">
+          Kolejna niespodzianka odblokuje się za:
+        </div>
+        <div class="daily-timer" id="dailyCountdown">${formatHMS(getMsUntilMidnight())}</div>
+      </div>
+    `;
+  }
+
+  const cardsHtml = LEVELS_META.map((lvl, idx) => {
+    const isDone = state.completed[idx];
+    const isCurrentAvailable = !isDone && idx === nextUnlockedIdx && !solvedToday;
+    const isFutureOrWaiting = !isDone && !isCurrentAvailable;
+
+    if (isDone) {
+      return `
+        <div class="level-card completed" onclick="${lvl.fn}">
+          <div class="level-info">
+            <h3>${lvl.title}</h3>
+            <p>${lvl.desc}</p>
+          </div>
+          <span class="badge badge-done">✓ Litera: ${LETTERS[idx]}</span>
+        </div>
+      `;
+    } else if (isCurrentAvailable) {
+      return `
+        <div class="level-card" onclick="${lvl.fn}">
+          <div class="level-info">
+            <h3>${lvl.title}</h3>
+            <p>${lvl.desc}</p>
+          </div>
+          <span class="badge badge-open">Graj ▶</span>
+        </div>
+      `;
+    } else {
+      // Zamazane (blur) przyszłe zadania, żeby codziennie się zaskakiwała!
+      const lockLabel = (idx === nextUnlockedIdx && solvedToday) ? '⏳ Jutro' : '🔒 Tajne';
+      return `
+        <div class="level-card locked">
+          <div class="level-info">
+            <h3>Poziom ${idx + 1}: <span class="blurred-text">Tajna niespodzianka dnia</span></h3>
+            <p class="blurred-text">Rozwiąż poprzednie zadania, aby odkryć co tu jest!</p>
+          </div>
+          <span class="badge badge-lock">${lockLabel}</span>
+        </div>
+      `;
+    }
+  }).join('');
+
   app.innerHTML = `
-    <div class="level-card ${state.completed[0] ? 'completed' : ''}" onclick="startSudoku()">
-      <div class="level-info">
-        <h3>Poziom 1: Sudoku 9x9</h3>
-        <p>Klasyczna łamigłówka liczbowa</p>
-      </div>
-      <span class="badge ${state.completed[0] ? 'badge-done' : 'badge-open'}">
-        ${state.completed[0] ? '✓ Litera: ' + LETTERS[0] : 'Graj ▶'}
-      </span>
-    </div>
-
-    <div class="level-card ${state.completed[1] ? 'completed' : ''}" onclick="startBlockBlast()">
-      <div class="level-info">
-        <h3>Poziom 2: Świąteczny Block Blast</h3>
-        <p>Wyczyść całą choinkę do zera!</p>
-      </div>
-      <span class="badge ${state.completed[1] ? 'badge-done' : 'badge-open'}">
-        ${state.completed[1] ? '✓ Litera: ' + LETTERS[1] : 'Graj ▶'}
-      </span>
-    </div>
-
-    <div class="level-card ${state.completed[2] ? 'completed' : ''}" onclick="startWordDuel()">
-      <div class="level-info">
-        <h3>Poziom 3: Krzyżówka Marvela</h3>
-        <p>Ułóż litery, kliknij Sprawdź i pokonaj Bota!</p>
-      </div>
-      <span class="badge ${state.completed[2] ? 'badge-done' : 'badge-open'}">
-        ${state.completed[2] ? '✓ Litera: ' + LETTERS[2] : 'Graj ▶'}
-      </span>
-    </div>
-
-    <div class="level-card ${state.completed[3] ? 'completed' : ''}" onclick="startSlotMachine()">
-      <div class="level-info">
-        <h3>Poziom 4: Świąteczny Coin Master</h3>
-        <p>Wylosuj 3 choinki 🎄🎄🎄, aby zdobyć literę!</p>
-      </div>
-      <span class="badge ${state.completed[3] ? 'badge-done' : 'badge-open'}">
-        ${state.completed[3] ? '✓ Litera: ' + LETTERS[3] : 'Graj ▶'}
-      </span>
-    </div>
-
-    <div class="level-card ${state.completed[4] ? 'completed' : ''}" onclick="startTorunParking()">
-      <div class="level-info">
-        <h3>Poziom 5: Wyjedź spod dworca w Toruniu</h3>
-        <p>Wyprowadź białego Peugeota 208 z parkingu 8x8!</p>
-      </div>
-      <span class="badge ${state.completed[4] ? 'badge-done' : 'badge-open'}">
-        ${state.completed[4] ? '✓ Litera: ' + LETTERS[4] : 'Graj ▶'}
-      </span>
-    </div>
+    ${dailyBannerHtml}
+    ${cardsHtml}
 
     ${allDone ? `
       <button class="btn btn-gold" style="font-size:1.08rem; padding:14px;" onclick="startFinalAnagram()">
         🎁 Masz wszystkie 5 liter! Odkryj prezent!
       </button>
     ` : `
-      <p style="text-align:center; color:var(--muted); font-size:0.78rem; margin-top:10px;">
-        Zdobądź wszystkie 5 liter, aby ułożyć finałowe hasło!
+      <p style="text-align:center; color:var(--muted); font-size:0.76rem; margin-top:8px;">
+        Codziennie możesz odkryć i rozwiązać jedno nowe zadanie!
       </p>
     `}
   `;
+
+  if (!allDone && solvedToday) {
+    activeInterval = setInterval(() => {
+      if (state.lastCompletedDate !== getTodayStr()) {
+        renderMenu();
+      } else {
+        const el = document.getElementById('dailyCountdown');
+        if (el) el.textContent = formatHMS(getMsUntilMidnight());
+      }
+    }, 1000);
+  }
 }
 
 // =========================================================================
-// GRA 1: SUDOKU 9x9
+// GRA 1: SUDOKU 9x9 (LITERA 'L')
 // =========================================================================
 function startSudoku() {
   clearTimers();
@@ -693,7 +931,7 @@ function startSudoku() {
 }
 
 // =========================================================================
-// GRA 2: BLOCK BLAST 8x8
+// GRA 2: BLOCK BLAST 8x8 (LITERA 'T')
 // =========================================================================
 function startBlockBlast() {
   clearTimers();
@@ -891,7 +1129,7 @@ function startBlockBlast() {
 }
 
 // =========================================================================
-// GRA 3: KRZYŻÓWKA MARVELA (TRYB TUROWY)
+// GRA 3: KRZYŻÓWKA MARVELA (TRYB TUROWY - LITERA 'B')
 // =========================================================================
 function startWordDuel() {
   clearTimers();
@@ -1223,7 +1461,206 @@ function startWordDuel() {
 }
 
 // =========================================================================
-// GRA 4: ŚWIĄTECZNY COIN MASTER (3 CHOINKI + SKLEPIK 500 MONET = 5 SPINÓW)
+// GRA 4 (PRZEDOSTATNIA): WYJEDŹ SPOD DWORCA W TORUNIU (PARKING 8x8 -> LITERA 'E')
+// =========================================================================
+function startTorunParking() {
+  clearTimers();
+  const SIZE = 8;
+  let moves = 0;
+
+  const INITIAL_CARS = [
+    { id: 'hero', dir: 'H', r: 3, c: 0, len: 2, cls: 'car-peugeot', isHero: true },
+    { id: 'v1',   dir: 'V', r: 0, c: 0, len: 3, cls: 'car-slate' },
+    { id: 'h1',   dir: 'H', r: 0, c: 1, len: 2, cls: 'car-amber' },
+    { id: 'v2',   dir: 'V', r: 0, c: 4, len: 2, cls: 'car-teal' },
+    { id: 'h2',   dir: 'H', r: 0, c: 5, len: 3, cls: 'car-red' },
+    { id: 'v3',   dir: 'V', r: 1, c: 2, len: 3, cls: 'car-blue' },
+    { id: 'h3',   dir: 'H', r: 2, c: 3, len: 2, cls: 'car-purple' },
+    { id: 'v4',   dir: 'V', r: 1, c: 5, len: 3, cls: 'car-amber' },
+    { id: 'v5',   dir: 'V', r: 1, c: 7, len: 3, cls: 'car-blue' },
+    { id: 'v6',   dir: 'V', r: 3, c: 3, len: 2, cls: 'car-red' },
+    { id: 'v7',   dir: 'V', r: 4, c: 0, len: 2, cls: 'car-teal' },
+    { id: 'h4',   dir: 'H', r: 4, c: 1, len: 2, cls: 'car-amber' },
+    { id: 'h5',   dir: 'H', r: 4, c: 4, len: 3, cls: 'car-purple' },
+    { id: 'v8',   dir: 'V', r: 5, c: 2, len: 3, cls: 'car-slate' },
+    { id: 'v9',   dir: 'V', r: 5, c: 6, len: 2, cls: 'car-red' },
+    { id: 'h6',   dir: 'H', r: 6, c: 3, len: 3, cls: 'car-blue' },
+    { id: 'h7',   dir: 'H', r: 7, c: 4, len: 3, cls: 'car-teal' }
+  ];
+
+  let cars = INITIAL_CARS.map(car => ({ ...car }));
+
+  function isCellOccupied(r, c, ignoreId) {
+    if (r < 0 || r >= SIZE || c < 0 || c >= SIZE) return true;
+    return cars.some(car => {
+      if (car.id === ignoreId) return false;
+      for (let i = 0; i < car.len; i++) {
+        const cr = car.dir === 'H' ? car.r : car.r + i;
+        const cc = car.dir === 'H' ? car.c + i : car.c;
+        if (cr === r && cc === c) return true;
+      }
+      return false;
+    });
+  }
+
+  function getMoveBounds(car) {
+    let minPos = car.dir === 'H' ? car.c : car.r;
+    let maxPos = minPos;
+
+    while (minPos - 1 >= 0) {
+      const checkR = car.dir === 'H' ? car.r : minPos - 1;
+      const checkC = car.dir === 'H' ? minPos - 1 : car.c;
+      if (!isCellOccupied(checkR, checkC, car.id)) minPos--;
+      else break;
+    }
+
+    while (maxPos + car.len < SIZE) {
+      const checkR = car.dir === 'H' ? car.r : maxPos + car.len;
+      const checkC = car.dir === 'H' ? maxPos + car.len : car.c;
+      if (!isCellOccupied(checkR, checkC, car.id)) maxPos++;
+      else break;
+    }
+
+    return { minPos, maxPos };
+  }
+
+  function renderParking() {
+    let cellsBg = '';
+    for (let i = 0; i < SIZE * SIZE; i++) {
+      cellsBg += `<div class="pk-grid-cell"></div>`;
+    }
+
+    const carsHtml = cars.map(car => {
+      const leftPct = (car.c / SIZE) * 100;
+      const topPct = (car.r / SIZE) * 100;
+      const widthPct = ((car.dir === 'H' ? car.len : 1) / SIZE) * 100;
+      const heightPct = ((car.dir === 'V' ? car.len : 1) / SIZE) * 100;
+
+      const innerHtml = car.isHero
+        ? `<div class="car-peugeot-badge">208 ➔</div>`
+        : `<div class="${car.dir === 'H' ? 'car-window-h' : 'car-window-v'}">${car.dir === 'H' ? '↔' : '↕'}</div>`;
+
+      return `
+        <div class="pk-car" data-cid="${car.id}"
+             style="left:${leftPct}%; top:${topPct}%; width:${widthPct}%; height:${heightPct}%;">
+          <div class="pk-car-body ${car.cls}">
+            ${innerHtml}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('app').innerHTML = `
+      <h2 style="margin:0 0 6px; text-align:center; font-size:1.15rem;">Poziom 4: Wyjedź spod dworca w Toruniu</h2>
+      <div class="pk-header">
+        <span>Cel: <strong>Biały Peugeot 208 (2013)</strong> ➔ Wyjazd</span>
+        <span style="color:var(--gold); font-weight:800;">Ruchy: ${moves}</span>
+      </div>
+
+      <div class="pk-wrapper">
+        <div class="pk-exit-gate">WYJAZD ➔</div>
+        <div class="pk-board" id="pkBoard">
+          ${cellsBg}
+          ${carsHtml}
+        </div>
+      </div>
+
+      <p style="text-align:center; color:var(--muted); font-size:0.78rem; margin:4px 0 8px;">
+        Gęsty korek pod dworcem (8×8)! Przesuwaj auta i autobusy, aby wypuścić białego Peugeota 208!
+      </p>
+
+      <button class="btn btn-secondary" onclick="startTorunParking()">↻ Ustaw parking od nowa</button>
+      <button class="btn btn-secondary" onclick="renderMenu()">← Wróć</button>
+    `;
+
+    attachParkingEvents();
+  }
+
+  function attachParkingEvents() {
+    const board = document.getElementById('pkBoard');
+    if (!board) return;
+
+    document.querySelectorAll('.pk-car').forEach(carEl => {
+      const cid = carEl.dataset.cid;
+      const car = cars.find(c => c.id === cid);
+      if (!car) return;
+
+      const onStart = (startX, startY) => {
+        const rect = board.getBoundingClientRect();
+        const cellSize = rect.width / SIZE;
+        const { minPos, maxPos } = getMoveBounds(car);
+        const origPos = car.dir === 'H' ? car.c : car.r;
+
+        carEl.classList.add('dragging');
+        let currentGridPos = origPos;
+
+        const onMove = (x, y) => {
+          const deltaPx = car.dir === 'H' ? (x - startX) : (y - startY);
+          const minPx = minPos * cellSize;
+          const maxPx = maxPos * cellSize;
+          const rawPx = origPos * cellSize + deltaPx;
+          const clampedPx = Math.max(minPx, Math.min(maxPx, rawPx));
+
+          if (car.dir === 'H') {
+            carEl.style.left = `${(clampedPx / rect.width) * 100}%`;
+          } else {
+            carEl.style.top = `${(clampedPx / rect.height) * 100}%`;
+          }
+          currentGridPos = Math.round(clampedPx / cellSize);
+        };
+
+        const onEnd = () => {
+          carEl.classList.remove('dragging');
+          window.removeEventListener('touchmove', touchMoveHandler);
+          window.removeEventListener('touchend', touchEndHandler);
+          window.removeEventListener('mousemove', mouseMoveHandler);
+          window.removeEventListener('mouseup', mouseEndHandler);
+
+          if (currentGridPos !== origPos) {
+            if (car.dir === 'H') car.c = currentGridPos;
+            else car.r = currentGridPos;
+            moves++;
+          }
+
+          renderParking();
+
+          const hero = cars.find(c => c.isHero);
+          if (hero && hero.c === 6) {
+            setTimeout(() => {
+              const heroEl = document.querySelector('.pk-car[data-cid="hero"]');
+              if (heroEl) heroEl.style.left = '112%';
+            }, 60);
+            setTimeout(() => winLevel(3), 480); // Indeks 3 -> Litera 'E'
+          }
+        };
+
+        const touchMoveHandler = e => { e.preventDefault(); onMove(e.touches[0].clientX, e.touches[0].clientY); };
+        const touchEndHandler = () => onEnd();
+        const mouseMoveHandler = e => onMove(e.clientX, e.clientY);
+        const mouseEndHandler = () => onEnd();
+
+        window.addEventListener('touchmove', touchMoveHandler, { passive: false });
+        window.addEventListener('touchend', touchEndHandler);
+        window.addEventListener('mousemove', mouseMoveHandler);
+        window.addEventListener('mouseup', mouseEndHandler);
+      };
+
+      carEl.addEventListener('touchstart', e => {
+        e.preventDefault();
+        onStart(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: false });
+
+      carEl.addEventListener('mousedown', e => {
+        onStart(e.clientX, e.clientY);
+      });
+    });
+  }
+
+  renderParking();
+}
+
+// =========================================================================
+// GRA 5 (OSTATNIA): ŚWIĄTECZNY COIN MASTER (3 CHOINKI -> LITERA 'I')
 // =========================================================================
 function startSlotMachine() {
   clearTimers();
@@ -1241,14 +1678,14 @@ function startSlotMachine() {
   };
 
   try {
-    const raw = JSON.parse(localStorage.getItem('xmasSlots_v2'));
+    const raw = JSON.parse(localStorage.getItem('xmasSlots_v3'));
     if (raw && typeof raw.spinsLeft === 'number') {
       slotData = raw;
     }
   } catch (e) {}
 
   function saveSlotData() {
-    localStorage.setItem('xmasSlots_v2', JSON.stringify(slotData));
+    localStorage.setItem('xmasSlots_v3', JSON.stringify(slotData));
   }
 
   function checkRegen() {
@@ -1265,7 +1702,7 @@ function startSlotMachine() {
 
   let isSpinning = false;
   let reels = ['🎁', '🍪', '⭐'];
-  let bannerMsg = 'Zakręć i traf 3 choinki 🎄🎄🎄, aby wygrać literę!';
+  let bannerMsg = 'Zakręć i traf 3 choinki 🎄🎄🎄, aby wygrać finałową literę!';
   let won = false;
 
   function formatRemainingTime(ms) {
@@ -1305,7 +1742,7 @@ function startSlotMachine() {
     }
 
     document.getElementById('app').innerHTML = `
-      <h2 style="margin:0 0 8px; text-align:center; font-size:1.22rem;">Poziom 4: Świąteczny Coin Master</h2>
+      <h2 style="margin:0 0 8px; text-align:center; font-size:1.22rem;">Poziom 5: Świąteczny Coin Master</h2>
 
       <div class="cm-top-bar">
         <div class="cm-stat" style="color:var(--gold);">⚡ Zakręcenia: <span id="spinsCount">${slotData.spinsLeft}</span></div>
@@ -1332,7 +1769,7 @@ function startSlotMachine() {
       </button>
 
       <div class="cm-paytable">
-        <div><strong>🎄 🎄 🎄</strong>Ukryta litera #4!</div>
+        <div><strong>🎄 🎄 🎄</strong>Ukryta litera #5!</div>
         <div><strong>⚡ ⚡ ⚡</strong>+2 zakręcenia</div>
         <div><strong>🎁 / 🪙 / ⭐</strong>+200 monet</div>
       </div>
@@ -1341,7 +1778,7 @@ function startSlotMachine() {
     `;
 
     if (isCoolingDown) {
-      cooldownInterval = setInterval(() => {
+      activeInterval = setInterval(() => {
         if (checkRegen()) {
           bannerMsg = `⚡ Odnowiono +${PACK_SIZE} zakręceń! Powodzenia!`;
           renderSlots();
@@ -1456,7 +1893,7 @@ function startSlotMachine() {
         saveSlotData();
         bannerMsg = '🎉 JACKPOT! TRZY CHOINKI! 🎉';
         renderSlots();
-        setTimeout(() => winLevel(3), 700);
+        setTimeout(() => winLevel(4), 700); // Indeks 4 -> Litera 'I'
         return;
       } else if (outcome[0] === '⚡' && outcome[1] === '⚡' && outcome[2] === '⚡') {
         slotData.spinsLeft += 2;
@@ -1480,217 +1917,14 @@ function startSlotMachine() {
 }
 
 // =========================================================================
-// GRA 5: WYJEDŹ SPOD DWORCA W TORUNIU (PARKING 8x8 - BIAŁY PEUGEOT 208 2013)
-// =========================================================================
-function startTorunParking() {
-  clearTimers();
-  const SIZE = 8;
-  let moves = 0;
-
-  // Układ parkingu 8x8 (17 pojazdów, gwarantowany wyjazd z rzędu r=3 na kolumnę c=6):
-  const INITIAL_CARS = [
-    { id: 'hero', dir: 'H', r: 3, c: 0, len: 2, cls: 'car-peugeot', isHero: true },
-    { id: 'v1',   dir: 'V', r: 0, c: 0, len: 3, cls: 'car-slate' },
-    { id: 'h1',   dir: 'H', r: 0, c: 1, len: 2, cls: 'car-amber' },
-    { id: 'v2',   dir: 'V', r: 0, c: 4, len: 2, cls: 'car-teal' },
-    { id: 'h2',   dir: 'H', r: 0, c: 5, len: 3, cls: 'car-red' },
-    { id: 'v3',   dir: 'V', r: 1, c: 2, len: 3, cls: 'car-blue' },
-    { id: 'h3',   dir: 'H', r: 2, c: 3, len: 2, cls: 'car-purple' },
-    { id: 'v4',   dir: 'V', r: 1, c: 5, len: 3, cls: 'car-amber' },
-    { id: 'v5',   dir: 'V', r: 1, c: 7, len: 3, cls: 'car-blue' },
-    { id: 'v6',   dir: 'V', r: 3, c: 3, len: 2, cls: 'car-red' },
-    { id: 'v7',   dir: 'V', r: 4, c: 0, len: 2, cls: 'car-teal' },
-    { id: 'h4',   dir: 'H', r: 4, c: 1, len: 2, cls: 'car-amber' },
-    { id: 'h5',   dir: 'H', r: 4, c: 4, len: 3, cls: 'car-purple' },
-    { id: 'v8',   dir: 'V', r: 5, c: 2, len: 3, cls: 'car-slate' },
-    { id: 'v9',   dir: 'V', r: 5, c: 6, len: 2, cls: 'car-red' },
-    { id: 'h6',   dir: 'H', r: 6, c: 3, len: 3, cls: 'car-blue' },
-    { id: 'h7',   dir: 'H', r: 7, c: 4, len: 3, cls: 'car-teal' }
-  ];
-
-  let cars = INITIAL_CARS.map(car => ({ ...car }));
-
-  function isCellOccupied(r, c, ignoreId) {
-    if (r < 0 || r >= SIZE || c < 0 || c >= SIZE) return true;
-    return cars.some(car => {
-      if (car.id === ignoreId) return false;
-      for (let i = 0; i < car.len; i++) {
-        const cr = car.dir === 'H' ? car.r : car.r + i;
-        const cc = car.dir === 'H' ? car.c + i : car.c;
-        if (cr === r && cc === c) return true;
-      }
-      return false;
-    });
-  }
-
-  function getMoveBounds(car) {
-    let minPos = car.dir === 'H' ? car.c : car.r;
-    let maxPos = minPos;
-
-    while (minPos - 1 >= 0) {
-      const checkR = car.dir === 'H' ? car.r : minPos - 1;
-      const checkC = car.dir === 'H' ? minPos - 1 : car.c;
-      if (!isCellOccupied(checkR, checkC, car.id)) minPos--;
-      else break;
-    }
-
-    while (maxPos + car.len < SIZE) {
-      const checkR = car.dir === 'H' ? car.r : maxPos + car.len;
-      const checkC = car.dir === 'H' ? maxPos + car.len : car.c;
-      if (!isCellOccupied(checkR, checkC, car.id)) maxPos++;
-      else break;
-    }
-
-    return { minPos, maxPos };
-  }
-
-  function renderParking() {
-    let cellsBg = '';
-    for (let i = 0; i < SIZE * SIZE; i++) {
-      cellsBg += `<div class="pk-grid-cell"></div>`;
-    }
-
-    const carsHtml = cars.map(car => {
-      const leftPct = (car.c / SIZE) * 100;
-      const topPct = (car.r / SIZE) * 100;
-      const widthPct = ((car.dir === 'H' ? car.len : 1) / SIZE) * 100;
-      const heightPct = ((car.dir === 'V' ? car.len : 1) / SIZE) * 100;
-
-      const innerHtml = car.isHero
-        ? `<div class="car-peugeot-badge">208 ➔</div>`
-        : `<div class="${car.dir === 'H' ? 'car-window-h' : 'car-window-v'}">${car.dir === 'H' ? '↔' : '↕'}</div>`;
-
-      return `
-        <div class="pk-car" data-cid="${car.id}"
-             style="left:${leftPct}%; top:${topPct}%; width:${widthPct}%; height:${heightPct}%;">
-          <div class="pk-car-body ${car.cls}">
-            ${innerHtml}
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    document.getElementById('app').innerHTML = `
-      <h2 style="margin:0 0 6px; text-align:center; font-size:1.15rem;">Poziom 5: Wyjedź spod dworca w Toruniu</h2>
-      <div class="pk-header">
-        <span>Cel: <strong>Biały Peugeot 208 (2013)</strong> ➔ Wyjazd</span>
-        <span style="color:var(--gold); font-weight:800;">Ruchy: ${moves}</span>
-      </div>
-
-      <div class="pk-wrapper">
-        <div class="pk-exit-gate">WYJAZD ➔</div>
-        <div class="pk-board" id="pkBoard">
-          ${cellsBg}
-          ${carsHtml}
-        </div>
-      </div>
-
-      <p style="text-align:center; color:var(--muted); font-size:0.78rem; margin:4px 0 8px;">
-        Gęsty korek pod dworcem (8×8)! Przesuwaj auta i autobusy, aby wypuścić białego Peugeota 208!
-      </p>
-
-      <button class="btn btn-secondary" onclick="startTorunParking()">↻ Ustaw parking od nowa</button>
-      <button class="btn btn-secondary" onclick="renderMenu()">← Wróć</button>
-    `;
-
-    attachParkingEvents();
-  }
-
-  function attachParkingEvents() {
-    const board = document.getElementById('pkBoard');
-    if (!board) return;
-
-    document.querySelectorAll('.pk-car').forEach(carEl => {
-      const cid = carEl.dataset.cid;
-      const car = cars.find(c => c.id === cid);
-      if (!car) return;
-
-      const onStart = (startX, startY) => {
-        const rect = board.getBoundingClientRect();
-        const cellSize = rect.width / SIZE;
-        const { minPos, maxPos } = getMoveBounds(car);
-        const origPos = car.dir === 'H' ? car.c : car.r;
-
-        carEl.classList.add('dragging');
-        let currentGridPos = origPos;
-
-        const onMove = (x, y) => {
-          const deltaPx = car.dir === 'H' ? (x - startX) : (y - startY);
-          const minPx = minPos * cellSize;
-          const maxPx = maxPos * cellSize;
-          const rawPx = origPos * cellSize + deltaPx;
-          const clampedPx = Math.max(minPx, Math.min(maxPx, rawPx));
-
-          if (car.dir === 'H') {
-            carEl.style.left = `${(clampedPx / rect.width) * 100}%`;
-          } else {
-            carEl.style.top = `${(clampedPx / rect.height) * 100}%`;
-          }
-          currentGridPos = Math.round(clampedPx / cellSize);
-        };
-
-        const onEnd = () => {
-          carEl.classList.remove('dragging');
-          window.removeEventListener('touchmove', touchMoveHandler);
-          window.removeEventListener('touchend', touchEndHandler);
-          window.removeEventListener('mousemove', mouseMoveHandler);
-          window.removeEventListener('mouseup', mouseEndHandler);
-
-          if (currentGridPos !== origPos) {
-            if (car.dir === 'H') car.c = currentGridPos;
-            else car.r = currentGridPos;
-            moves++;
-          }
-
-          renderParking();
-
-          // Wygrana: Biały Peugeot 208 dotarł do wyjazdu (c = 6, zajmuje kolumny 6 i 7)
-          const hero = cars.find(c => c.isHero);
-          if (hero && hero.c === 6) {
-            setTimeout(() => {
-              const heroEl = document.querySelector('.pk-car[data-cid="hero"]');
-              if (heroEl) heroEl.style.left = '112%';
-            }, 60);
-            setTimeout(() => winLevel(4), 480);
-          }
-        };
-
-        const touchMoveHandler = e => { e.preventDefault(); onMove(e.touches[0].clientX, e.touches[0].clientY); };
-        const touchEndHandler = () => onEnd();
-        const mouseMoveHandler = e => onMove(e.clientX, e.clientY);
-        const mouseEndHandler = () => onEnd();
-
-        window.addEventListener('touchmove', touchMoveHandler, { passive: false });
-        window.addEventListener('touchend', touchEndHandler);
-        window.addEventListener('mousemove', mouseMoveHandler);
-        window.addEventListener('mouseup', mouseEndHandler);
-      };
-
-      carEl.addEventListener('touchstart', e => {
-        e.preventDefault();
-        onStart(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: false });
-
-      carEl.addEventListener('mousedown', e => {
-        onStart(e.clientX, e.clientY);
-      });
-    });
-  }
-
-  renderParking();
-}
-
-// =========================================================================
-// FINAŁ: UŁOŻENIE SŁOWA "BILET" I ODSŁONIĘCIE PREZENTU
+// FINAŁ: UŁOŻENIE SŁOWA "BILET" + BILET NA EWĘ FARNĘ + MELODIA REFRENU
 // =========================================================================
 function startFinalAnagram() {
   clearTimers();
+  stopFarnaMelody();
   const SHUFFLED = ['L', 'T', 'B', 'E', 'I'];
   let chosenIndices = [];
   let unlockedTicket = false;
-
-  const FINAL_TITLE = '🎟️ ZŁOTY BILET DLA CIEBIE!';
-  const FINAL_DESC = 'Zapraszam Cię na niezapomniany wieczór i niespodziankę, którą dla Ciebie przygotowałem! ❤️🎄';
 
   function renderFinal() {
     let slotsHtml = '';
@@ -1718,15 +1952,33 @@ function startFinalAnagram() {
           🔓 Odblokuj niespodziankę!
         </button>
       ` : `
-        <div class="golden-ticket">
-          <div style="font-size:1.3rem; font-weight:900; margin-bottom:6px;">${FINAL_TITLE}</div>
-          <div style="font-size:0.92rem; line-height:1.45; font-weight:600;">${FINAL_DESC}</div>
+        <div class="concert-ticket-card">
+          <div class="ticket-tag">🎟️ TWÓJ PREZENT ŚWIĄTECZNY — BILET NA KONCERT</div>
+          <div class="ticket-artist">Ewa Farna - "o rety, areny!"</div>
+          <div class="ticket-detail">📍 <span>Gliwice, Arena Gliwice</span></div>
+          <div class="ticket-detail">📅 <span>sobota, 6 listopada 2027, 20:00</span></div>
+          <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:0.8rem; color:#475569; text-align:center;">
+            🎶 W tle gra: <em>„Na ostří nože”</em> ❤️🎄
+          </div>
         </div>
+
+        <button class="btn btn-gold" id="musicToggleBtn" onclick="toggleFarnaMusic()">
+          ${isMusicPlaying ? '🔇 Wycisz melodię' : '🔊 Zagraj melodię ponownie'}
+        </button>
       `}
 
       <button class="btn btn-secondary" onclick="renderMenu()">← Wróć do listy zadań</button>
     `;
   }
+
+  window.toggleFarnaMusic = () => {
+    if (isMusicPlaying) {
+      stopFarnaMelody();
+    } else {
+      playFarnaMelody();
+    }
+    renderFinal();
+  };
 
   window.pickFinalLetter = (idx) => {
     if (chosenIndices.length < 5 && !chosenIndices.includes(idx)) {
@@ -1747,6 +1999,8 @@ function startFinalAnagram() {
     const word = chosenIndices.map(i => SHUFFLED[i]).join('');
     if (word === 'BILET') {
       unlockedTicket = true;
+      // Uruchamiamy melodię refrenu od razu w reakcji na kliknięcie przycisku!
+      playFarnaMelody();
       renderFinal();
     } else {
       alert('To jeszcze nie to słowo! Spróbuj ułożyć litery w innej kolejności.');
@@ -1761,6 +2015,7 @@ function startFinalAnagram() {
 function winLevel(idx) {
   clearTimers();
   state.completed[idx] = true;
+  state.lastCompletedDate = getTodayStr();
   saveState();
   document.getElementById('modalLetter').textContent = LETTERS[idx];
   document.getElementById('rewardModal').style.display = 'flex';
