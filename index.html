@@ -27,7 +27,6 @@
   h1 { margin: 6px 0 4px; font-size: 1.45rem; text-align: center; }
   .subtitle { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; text-align: center; }
 
-  /* Pasek zdobytych liter */
   .letters-bar {
     display: flex; gap: 10px; justify-content: center; margin-bottom: 16px;
   }
@@ -45,7 +44,6 @@
     transform: scale(1.05);
   }
 
-  /* Kontener główny */
   .container {
     width: 100%; max-width: 420px;
     background: var(--card); border-radius: 20px;
@@ -53,7 +51,6 @@
     border: 1px solid rgba(255,255,255,0.08);
   }
 
-  /* Kafelki poziomów */
   .level-card {
     display: flex; align-items: center; justify-content: space-between;
     background: rgba(15, 23, 42, 0.6); padding: 14px 16px;
@@ -70,7 +67,6 @@
   .badge-open { background: var(--accent); color: white; }
   .badge-done { background: var(--green); color: #064e3b; }
 
-  /* Przyciski */
   .btn {
     width: 100%; padding: 13px; border: none; border-radius: 12px;
     font-size: 1rem; font-weight: 700; cursor: pointer;
@@ -114,7 +110,7 @@
   .num-btn:active { background: var(--gold); color: #0f172a; }
   .num-btn.clear { background: #475569; font-size: 1rem; }
 
-  /* GRA 2: BLOCK BLAST (8x8 z Choinką) */
+  /* GRA 2: BLOCK BLAST */
   .bb-header {
     display: flex; justify-content: space-between; align-items: center;
     background: #0f172a; padding: 10px 14px; border-radius: 12px; margin-bottom: 10px;
@@ -130,44 +126,38 @@
     aspect-ratio: 1; background: #1e293b; border-radius: 4px;
     transition: background 0.1s, transform 0.15s;
   }
-  /* Kolory klocków na planszy */
-  .bb-cell.c-star { background: linear-gradient(135deg, #fde047, #f59e0b); box-shadow: 0 0 8px rgba(245,158,11,0.7); }
-  .bb-cell.c-tree { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: inset 0 0 4px rgba(255,255,255,0.3); }
-  .bb-cell.c-ornament { background: linear-gradient(135deg, #ef4444, #b91c1c); box-shadow: inset 0 0 4px rgba(255,255,255,0.4); }
-  .bb-cell.c-trunk { background: linear-gradient(135deg, #92400e, #78350f); }
-  .bb-cell.c-blue { background: linear-gradient(135deg, #38bdf8, #0284c7); box-shadow: inset 0 0 4px rgba(255,255,255,0.35); }
-  .bb-cell.c-purple { background: linear-gradient(135deg, #c084fc, #7e22ce); box-shadow: inset 0 0 4px rgba(255,255,255,0.35); }
-  .bb-cell.c-orange { background: linear-gradient(135deg, #fb923c, #ea580c); box-shadow: inset 0 0 4px rgba(255,255,255,0.35); }
+  .c-star { background: linear-gradient(135deg, #fde047, #f59e0b); box-shadow: 0 0 6px rgba(245,158,11,0.6); }
+  .c-tree { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: inset 0 0 3px rgba(255,255,255,0.3); }
+  .c-ornament { background: linear-gradient(135deg, #ef4444, #b91c1c); box-shadow: inset 0 0 3px rgba(255,255,255,0.4); }
+  .c-trunk { background: linear-gradient(135deg, #92400e, #78350f); }
+  .c-blue { background: linear-gradient(135deg, #38bdf8, #0284c7); box-shadow: inset 0 0 3px rgba(255,255,255,0.35); }
+  .c-purple { background: linear-gradient(135deg, #c084fc, #7e22ce); box-shadow: inset 0 0 3px rgba(255,255,255,0.35); }
+  .c-orange { background: linear-gradient(135deg, #fb923c, #ea580c); box-shadow: inset 0 0 3px rgba(255,255,255,0.35); }
   
-  /* Podgląd stawiania klocka */
   .bb-cell.preview-ok { background: rgba(16, 185, 129, 0.55) !important; outline: 1px solid #10b981; }
   .bb-cell.preview-bad { background: rgba(239, 68, 68, 0.45) !important; }
-  .bb-cell.clearing { transform: scale(0.2); opacity: 0; }
 
   .bb-dock {
     display: flex; justify-content: space-around; align-items: center;
-    margin-top: 14px; min-height: 85px; background: rgba(15, 23, 42, 0.5);
-    border-radius: 14px; padding: 8px; touch-action: none;
+    margin-top: 14px; min-height: 92px; background: rgba(15, 23, 42, 0.65);
+    border-radius: 14px; padding: 8px; touch-action: none; border: 1px solid #334155;
   }
   .bb-piece-slot {
-    width: 90px; height: 80px; display: flex; align-items: center; justify-content: center;
-    border-radius: 10px; border: 2px solid transparent; cursor: grab;
+    width: 96px; height: 84px; display: flex; align-items: center; justify-content: center;
+    border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.06);
+    background: rgba(30, 41, 59, 0.5); cursor: grab;
   }
-  .bb-piece-slot.selected {
-    border-color: var(--gold); background: rgba(245, 158, 11, 0.12);
-  }
+  .bb-piece-slot.empty-slot { background: transparent; border-color: transparent; cursor: default; }
   .bb-piece-grid { display: grid; gap: 2px; pointer-events: none; }
-  .bb-mini { width: 17px; height: 17px; border-radius: 3px; }
+  .bb-mini { width: 16px; height: 16px; border-radius: 3px; }
   .bb-mini.empty { background: transparent !important; box-shadow: none !important; }
 
-  /* Latający klocek podczas przeciągania palcem */
   #dragGhost {
     position: fixed; pointer-events: none; z-index: 999; display: none;
-    transform: translate(-50%, -125%); opacity: 0.9;
+    transform: translate(-50%, -125%); opacity: 0.92;
   }
   #dragGhost .bb-mini { width: 32px; height: 32px; border-radius: 5px; }
 
-  /* Okienko wygranej */
   .modal {
     position: fixed; inset: 0; background: rgba(0,0,0,0.85);
     display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
@@ -198,8 +188,7 @@
       <button class="btn btn-gold" onclick="closeModal()">Super! Zapisz literę</button>
     </div>
   </div>
-
-<script>
+  <script>
 const LETTERS = ['L', 'T', 'B', 'E', 'I'];
 
 let state = {
@@ -247,7 +236,7 @@ function renderMenu() {
     <div class="level-card ${state.completed[1] ? 'completed' : ''}" onclick="startBlockBlast()">
       <div class="level-info">
         <h3>Poziom 2: Świąteczny Block Blast</h3>
-        <p>Rozbij choinkę i zdobądź 300 pkt</p>
+        <p>Wyczyść całą choinkę do zera!</p>
       </div>
       <span class="badge ${state.completed[1] ? 'badge-done' : 'badge-open'}">
         ${state.completed[1] ? '✓ Litera: ' + LETTERS[1] : 'Graj ▶'}
@@ -255,14 +244,12 @@ function renderMenu() {
     </div>
 
     <p style="text-align:center; color:var(--muted); font-size:0.8rem; margin-top:16px;">
-      Kolejne poziomy (Krzyżówka 1, Koło Fortuny, Krzyżówka 2) dodamy po przetestowaniu Block Blasta!
+      Kolejne poziomy dodamy po przetestowaniu Block Blasta!
     </p>
   `;
 }
 
-// =========================================================================
 // GRA 1: SUDOKU 9x9
-// =========================================================================
 function startSudoku() {
   const solution = [
     5,3,4, 6,7,8, 9,1,2,
@@ -332,51 +319,67 @@ function startSudoku() {
   draw();
 }
 
-// =========================================================================
-// GRA 2: BLOCK BLAST 8x8 (Kształt choinki na starcie)
-// =========================================================================
+// GRA 2: BLOCK BLAST 8x8
 function startBlockBlast() {
   const SIZE = 8;
-  const TARGET_SCORE = 300;
-  let score = 0;
 
-  // Układ startowy w kształcie choinki (8x8)
-  // null = puste, 'c-star' = gwiazdka, 'c-tree' = zielony, 'c-ornament' = bombka, 'c-trunk' = pień
   const treeTemplate = [
-    null, null, null, 'c-star', 'c-star', null, null, null,
-    null, null, null, 'c-tree', 'c-tree', null, null, null,
+    null, null, null, null,     null,         null,     null, null,
+    null, null, null, 'c-star', 'c-star',     null,     null, null,
     null, null, 'c-tree', 'c-ornament', 'c-tree', 'c-tree', null, null,
-    null, null, 'c-tree', 'c-tree', 'c-ornament', 'c-tree', null, null,
-    null, 'c-tree', 'c-ornament', 'c-tree', 'c-tree', 'c-tree', 'c-tree', null,
-    null, 'c-tree', 'c-tree', 'c-tree', 'c-ornament', 'c-tree', 'c-tree', null,
-    null, null, null, 'c-trunk', 'c-trunk', null, null, null,
-    null, null, null, 'c-trunk', 'c-trunk', null, null, null
+    null, 'c-tree', 'c-ornament', 'c-tree', 'c-tree', 'c-ornament', 'c-tree', null,
+    null, 'c-tree', 'c-tree', 'c-ornament', 'c-tree', 'c-tree', 'c-tree', null,
+    null, null, null, 'c-trunk', 'c-trunk',   null,     null, null,
+    null, null, null, 'c-trunk', 'c-trunk',   null,     null, null,
+    null, null, null, null,     null,         null,     null, null
   ];
 
   let grid = [...treeTemplate];
 
-  const SHAPES = [
-    { matrix: [[1,1],[1,1]], color: 'c-blue' },       // Kwadrat 2x2
-    { matrix: [[1,1,1]], color: 'c-orange' },         // Pozioma 3
-    { matrix: [[1],[1],[1]], color: 'c-orange' },     // Pionowa 3
-    { matrix: [[1,1,1,1]], color: 'c-purple' },       // Pozioma 4
-    { matrix: [[1],[1],[1],[1]], color: 'c-purple' }, // Pionowa 4
-    { matrix: [[1,0],[1,0],[1,1]], color: 'c-blue' }, // L-ka
-    { matrix: [[0,1],[0,1],[1,1]], color: 'c-blue' }, // Odwrócone L
-    { matrix: [[1,1,1],[0,1,0]], color: 'c-ornament' }, // T-klocek
-    { matrix: [[1,1],[1,0]], color: 'c-tree' },       // Mały narożnik
-    { matrix: [[1,1]], color: 'c-star' }              // Podwójny
+  const ALL_SHAPES = [
+    { id: 'sq2',   matrix: [[1,1],[1,1]], color: 'c-blue' },
+    { id: 'h3',    matrix: [[1,1,1]], color: 'c-orange' },
+    { id: 'v3',    matrix: [[1],[1],[1]], color: 'c-orange' },
+    { id: 'h4',    matrix: [[1,1,1,1]], color: 'c-purple' },
+    { id: 'v4',    matrix: [[1],[1],[1],[1]], color: 'c-purple' },
+    { id: 'l1',    matrix: [[1,0],[1,0],[1,1]], color: 'c-blue' },
+    { id: 'l2',    matrix: [[0,1],[0,1],[1,1]], color: 'c-blue' },
+    { id: 't1',    matrix: [[1,1,1],[0,1,0]], color: 'c-ornament' },
+    { id: 'cor1',  matrix: [[1,1],[1,0]], color: 'c-tree' },
+    { id: 'cor2',  matrix: [[1,1],[0,1]], color: 'c-tree' },
+    { id: 'h2',    matrix: [[1,1]], color: 'c-star' },
+    { id: 'v2',    matrix: [[1],[1]], color: 'c-star' },
+    { id: 'dot',   matrix: [[1]], color: 'c-gold' }
   ];
 
-  let hand = [randomShape(), randomShape(), randomShape()];
-  let selectedSlot = 0;
+  const SMALL_SHAPES = ALL_SHAPES.filter(s => ['h2', 'v2', 'dot', 'cor1', 'cor2'].includes(s.id));
+
+  let hand = generateHand();
   let draggingSlot = -1;
 
-  function randomShape() {
-    return SHAPES[Math.floor(Math.random() * SHAPES.length)];
+  function generateHand() {
+    const remainingCells = grid.filter(c => c !== null).length;
+    const pool = remainingCells <= 8 ? [...SMALL_SHAPES, ...ALL_SHAPES.slice(0, 4)] : ALL_SHAPES;
+
+    let chosen = [];
+    let usedIds = new Set();
+    while (chosen.length < 3) {
+      const candidate = pool[Math.floor(Math.random() * pool.length)];
+      if (!usedIds.has(candidate.id)) {
+        usedIds.add(candidate.id);
+        chosen.push({
+          id: candidate.id,
+          color: candidate.color === 'c-gold' ? 'c-star' : candidate.color,
+          matrix: candidate.matrix.map(r => [...r])
+        });
+      }
+    }
+    return chosen;
   }
 
   function renderBB() {
+    const remaining = grid.filter(c => c !== null).length;
+
     let cellsHtml = '';
     for (let i = 0; i < SIZE * SIZE; i++) {
       const cls = grid[i] ? grid[i] : '';
@@ -386,19 +389,18 @@ function startBlockBlast() {
     let dockHtml = '';
     hand.forEach((item, idx) => {
       if (!item) {
-        dockHtml += `<div class="bb-piece-slot"></div>`;
+        dockHtml += `<div class="bb-piece-slot empty-slot"></div>`;
         return;
       }
       const cols = item.matrix[0].length;
-      let miniHtml = `<div class="bb-piece-grid" style="grid-template-columns:repeat(${cols}, 1fr)">`;
+      let miniHtml = `<div class="bb-piece-grid" style="grid-template-columns:repeat(${cols}, 16px)">`;
       item.matrix.forEach(row => row.forEach(val => {
         miniHtml += `<div class="bb-mini ${val ? item.color : 'empty'}"></div>`;
       }));
       miniHtml += `</div>`;
 
       dockHtml += `
-        <div class="bb-piece-slot ${selectedSlot === idx ? 'selected' : ''}"
-             data-slot="${idx}">
+        <div class="bb-piece-slot" data-slot="${idx}">
           ${miniHtml}
         </div>`;
     });
@@ -406,12 +408,12 @@ function startBlockBlast() {
     document.getElementById('app').innerHTML = `
       <h2 style="margin:0 0 8px; text-align:center; font-size:1.25rem;">Poziom 2: Świąteczny Block Blast</h2>
       <div class="bb-header">
-        <span style="color:var(--muted); font-size:0.85rem;">Przeciągnij klocek na planszę</span>
-        <span style="font-weight:800; color:var(--gold); font-size:1.05rem;">${score} / ${TARGET_SCORE} pkt</span>
+        <span style="color:var(--muted); font-size:0.82rem;">Cel: Wyzeruj całą planszę!</span>
+        <span style="font-weight:800; color:var(--gold); font-size:0.95rem;">Klocki: ${remaining}</span>
       </div>
       <div class="bb-board" id="bbBoard">${cellsHtml}</div>
       <div class="bb-dock" id="bbDock">${dockHtml}</div>
-      <button class="btn btn-secondary" onclick="startBlockBlast()">↻ Zacznij od nowa (nowa choinka)</button>
+      <button class="btn btn-secondary" onclick="startBlockBlast()">↻ Zacznij od nowa</button>
       <button class="btn btn-secondary" onclick="renderMenu()">← Wróć</button>
     `;
 
@@ -457,25 +459,16 @@ function startBlockBlast() {
     const item = hand[slotIdx];
     if (!item || !canPlace(item.matrix, r0, c0)) return false;
 
-    let cellsCount = 0;
     for (let r = 0; r < item.matrix.length; r++) {
       for (let c = 0; c < item.matrix[0].length; c++) {
         if (item.matrix[r][c]) {
           grid[(r0 + r) * SIZE + (c0 + c)] = item.color;
-          cellsCount++;
         }
       }
     }
 
-    score += cellsCount * 5;
     hand[slotIdx] = null;
 
-    if (hand.every(h => h === null)) {
-      hand = [randomShape(), randomShape(), randomShape()];
-    }
-    selectedSlot = hand.findIndex(h => h !== null);
-
-    // Sprawdź pełne wiersze i kolumny
     let fullRows = [], fullCols = [];
     for (let r = 0; r < SIZE; r++) {
       if (Array.from({length: SIZE}, (_, c) => grid[r * SIZE + c]).every(v => v !== null)) {
@@ -488,17 +481,16 @@ function startBlockBlast() {
       }
     }
 
-    const linesCleared = fullRows.length + fullCols.length;
-    if (linesCleared > 0) {
-      fullRows.forEach(r => { for (let c = 0; c < SIZE; c++) grid[r * SIZE + c] = null; });
-      fullCols.forEach(c => { for (let r = 0; r < SIZE; r++) grid[r * SIZE + c] = null; });
-      // Bonus za combo!
-      score += linesCleared * 40 + (linesCleared > 1 ? (linesCleared - 1) * 30 : 0);
+    fullRows.forEach(r => { for (let c = 0; c < SIZE; c++) grid[r * SIZE + c] = null; });
+    fullCols.forEach(c => { for (let r = 0; r < SIZE; r++) grid[r * SIZE + c] = null; });
+
+    if (hand.every(h => h === null)) {
+      hand = generateHand();
     }
 
     renderBB();
 
-    if (score >= TARGET_SCORE) {
+    if (grid.every(cell => cell === null)) {
       setTimeout(() => winLevel(1), 350);
     }
     return true;
@@ -508,12 +500,11 @@ function startBlockBlast() {
     const board = document.getElementById('bbBoard');
     if (!board) return null;
     const rect = board.getBoundingClientRect();
-    // Przesunięcie w górę o 55px, żeby palec nie zasłaniał klocka na telefonie
     const targetX = clientX;
     const targetY = clientY - 55;
 
-    if (targetX < rect.left - 20 || targetX > rect.right + 20 ||
-        targetY < rect.top - 20 || targetY > rect.bottom + 20) {
+    if (targetX < rect.left - 25 || targetX > rect.right + 25 ||
+        targetY < rect.top - 25 || targetY > rect.bottom + 25) {
       return null;
     }
     const cellSize = rect.width / SIZE;
@@ -527,17 +518,15 @@ function startBlockBlast() {
   function attachBBEvents() {
     const ghost = document.getElementById('dragGhost');
 
-    // Obsługa dotyku i myszy dla klocków w docku
     document.querySelectorAll('.bb-piece-slot').forEach(slotEl => {
       const slotIdx = parseInt(slotEl.dataset.slot);
       if (isNaN(slotIdx) || !hand[slotIdx]) return;
 
       const startDrag = (clientX, clientY) => {
-        selectedSlot = slotIdx;
         draggingSlot = slotIdx;
         const item = hand[slotIdx];
         const cols = item.matrix[0].length;
-        ghost.innerHTML = `<div class="bb-piece-grid" style="grid-template-columns:repeat(${cols}, 1fr)">` +
+        ghost.innerHTML = `<div class="bb-piece-grid" style="grid-template-columns:repeat(${cols}, 32px)">` +
           item.matrix.map(r => r.map(v => `<div class="bb-mini ${v ? item.color : 'empty'}"></div>`).join('')).join('') +
           `</div>`;
         ghost.style.display = 'block';
@@ -575,7 +564,6 @@ function startBlockBlast() {
       if (hand[slotIdx]) {
         const coords = getBoardCoordsFromPoint(clientX, clientY, hand[slotIdx].matrix);
         if (coords) placeShape(slotIdx, coords.r0, coords.c0);
-        else renderBB();
       }
     };
 
