@@ -17,7 +17,7 @@
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
   body {
-    margin: 0; padding: 14px;
+    margin: 0; padding: 12px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: radial-gradient(circle at top, #1e293b, #090d16);
     color: var(--text);
@@ -25,17 +25,17 @@
     display: flex; flex-direction: column; align-items: center;
     overflow-x: hidden;
   }
-  h1 { margin: 6px 0 4px; font-size: 1.45rem; text-align: center; }
-  .subtitle { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; text-align: center; }
+  h1 { margin: 4px 0 4px; font-size: 1.4rem; text-align: center; }
+  .subtitle { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; text-align: center; }
 
   .letters-bar {
-    display: flex; gap: 10px; justify-content: center; margin-bottom: 16px;
+    display: flex; gap: 10px; justify-content: center; margin-bottom: 14px;
   }
   .letter-slot {
-    width: 46px; height: 54px;
+    width: 44px; height: 52px;
     background: var(--card); border: 2px dashed #475569;
     border-radius: 12px; display: flex; align-items: center; justify-content: center;
-    font-size: 1.55rem; font-weight: 800; color: var(--gold);
+    font-size: 1.5rem; font-weight: 800; color: var(--gold);
     transition: all 0.3s ease;
   }
   .letter-slot.unlocked {
@@ -46,9 +46,9 @@
   }
 
   .container {
-    width: 100%; max-width: 420px;
+    width: 100%; max-width: 430px;
     background: var(--card); border-radius: 20px;
-    padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     border: 1px solid rgba(255,255,255,0.08);
   }
 
@@ -69,9 +69,9 @@
   .badge-done { background: var(--green); color: #064e3b; }
 
   .btn {
-    width: 100%; padding: 13px; border: none; border-radius: 12px;
-    font-size: 1rem; font-weight: 700; cursor: pointer;
-    background: var(--accent); color: white; margin-top: 12px;
+    width: 100%; padding: 12px; border: none; border-radius: 12px;
+    font-size: 0.98rem; font-weight: 700; cursor: pointer;
+    background: var(--accent); color: white; margin-top: 10px;
     transition: 0.2s;
   }
   .btn:active { transform: scale(0.97); }
@@ -160,75 +160,69 @@
   }
   #dragGhost .bb-mini { width: 32px; height: 32px; border-radius: 5px; }
 
-  /* GRA 3: KRZYŻÓWKA TUROWA (SCRABBLE DUEL) */
+  /* GRA 3: KRZYŻÓWKA TUROWA (15 kolumn x 11 wierszy dopasowana do ekranu) */
   .duel-scoreboard {
     display: flex; justify-content: space-between; align-items: center;
-    background: #0f172a; padding: 10px 14px; border-radius: 12px;
-    border: 1px solid #334155; margin-bottom: 8px;
+    background: #0f172a; padding: 8px 12px; border-radius: 12px;
+    border: 1px solid #334155; margin-bottom: 6px;
   }
-  .score-you { color: var(--green); font-weight: 800; font-size: 0.95rem; }
-  .score-bot { color: var(--blue); font-weight: 800; font-size: 0.95rem; }
+  .score-you { color: var(--green); font-weight: 800; font-size: 0.92rem; }
+  .score-bot { color: var(--blue); font-weight: 800; font-size: 0.92rem; }
   .turn-status {
-    text-align: center; font-size: 0.8rem; color: var(--gold);
-    background: rgba(245, 158, 11, 0.12); padding: 6px 10px;
+    text-align: center; font-size: 0.78rem; color: var(--gold);
+    background: rgba(245, 158, 11, 0.12); padding: 6px 8px;
     border-radius: 8px; margin-bottom: 8px; min-height: 28px;
   }
   .cw-drag-grid {
-    display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px;
-    width: 100%; max-width: 320px; margin: 0 auto 10px;
-    background: rgba(15, 23, 42, 0.55); padding: 6px; border-radius: 12px;
+    display: grid; grid-template-columns: repeat(15, 1fr); gap: 2px;
+    width: 100%; margin: 0 auto 10px;
+    background: rgba(15, 23, 42, 0.55); padding: 4px; border-radius: 10px;
     touch-action: none;
   }
   .cw-cell {
-    position: relative; aspect-ratio: 1; border-radius: 5px;
+    position: relative; aspect-ratio: 1; border-radius: 3px;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 1rem; transition: 0.15s;
+    font-weight: 800; font-size: 0.72rem; transition: 0.15s;
   }
   .cw-cell.void { background: transparent; }
   .cw-cell.empty {
-    background: #0f172a; border: 1.5px solid #475569; cursor: pointer;
+    background: #0f172a; border: 1px solid #475569; cursor: pointer;
   }
   .cw-cell.empty.hover-cell {
-    border-color: var(--gold); background: rgba(245, 158, 11, 0.25); transform: scale(1.08);
+    border-color: var(--gold); background: rgba(245, 158, 11, 0.35); transform: scale(1.18); z-index: 3;
   }
-  /* Litera położona w obecnej turze (przed kliknięciem Sprawdź) */
   .cw-cell.draft-tile {
     background: linear-gradient(145deg, #f59e0b, #d97706);
-    color: #0f172a; border: 1.5px solid #fef08a; cursor: pointer;
+    color: #0f172a; border: 1px solid #fef08a; cursor: pointer;
   }
   .cw-cell.wrong-flash {
-    background: rgba(239, 68, 68, 0.7) !important; border-color: #ef4444 !important; color: white !important;
+    background: rgba(239, 68, 68, 0.8) !important; border-color: #ef4444 !important; color: white !important;
   }
   .cw-cell.solved-you {
-    background: rgba(16, 185, 129, 0.28); border: 1.5px solid var(--green); color: #fff;
+    background: rgba(16, 185, 129, 0.28); border: 1px solid var(--green); color: #fff;
   }
   .cw-cell.solved-bot {
-    background: rgba(56, 189, 248, 0.25); border: 1.5px solid var(--blue); color: #bae6fd;
+    background: rgba(56, 189, 248, 0.25); border: 1px solid var(--blue); color: #bae6fd;
   }
   .cw-cell.key-star {
-    border: 2px solid var(--gold) !important;
-    box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
-  }
-  .cw-cell.key-star::after {
-    content: "★"; position: absolute; top: 0px; right: 2px;
-    font-size: 0.52rem; color: var(--gold);
+    border: 1.5px solid var(--gold) !important;
+    box-shadow: 0 0 6px rgba(245, 158, 11, 0.55);
   }
   .cw-num-tag {
-    position: absolute; top: 1px; left: 2px; font-size: 0.52rem;
-    color: var(--muted); font-weight: 700; pointer-events: none;
+    position: absolute; top: 0px; left: 1px; font-size: 0.42rem;
+    color: var(--muted); font-weight: 700; pointer-events: none; line-height: 1;
   }
   .cw-cell.draft-tile .cw-num-tag { color: #451a03; }
 
-  /* Kafelki liter na dole */
   .drag-rack {
     display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
-    background: rgba(15, 23, 42, 0.75); padding: 10px 8px; border-radius: 14px;
-    border: 1px solid #334155; margin-bottom: 10px; touch-action: none; min-height: 64px;
+    background: rgba(15, 23, 42, 0.75); padding: 9px 6px; border-radius: 14px;
+    border: 1px solid #334155; margin-bottom: 8px; touch-action: none; min-height: 60px;
   }
   .rack-tile {
-    width: 40px; height: 44px; border-radius: 9px;
+    width: 39px; height: 42px; border-radius: 9px;
     background: linear-gradient(145deg, #f59e0b, #d97706);
-    color: #0f172a; font-size: 1.25rem; font-weight: 900;
+    color: #0f172a; font-size: 1.2rem; font-weight: 900;
     display: flex; align-items: center; justify-content: center;
     box-shadow: 0 3px 8px rgba(0,0,0,0.35); cursor: grab;
     transition: transform 0.12s, outline 0.12s;
@@ -238,17 +232,17 @@
   }
   #letterGhost {
     position: fixed; pointer-events: none; z-index: 999; display: none;
-    width: 46px; height: 50px; border-radius: 10px;
-    background: #fbbf24; color: #0f172a; font-size: 1.45rem; font-weight: 900;
+    width: 44px; height: 48px; border-radius: 10px;
+    background: #fbbf24; color: #0f172a; font-size: 1.4rem; font-weight: 900;
     align-items: center; justify-content: center;
     box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-    transform: translate(-50%, -135%);
+    transform: translate(-50%, -140%);
   }
 
   .cw-clues-box {
-    background: rgba(15, 23, 42, 0.6); padding: 10px 12px; border-radius: 12px;
-    font-size: 0.78rem; color: var(--muted); line-height: 1.45;
-    max-height: 140px; overflow-y: auto; border: 1px solid #334155; margin-bottom: 8px;
+    background: rgba(15, 23, 42, 0.6); padding: 9px 11px; border-radius: 12px;
+    font-size: 0.76rem; color: var(--muted); line-height: 1.45;
+    max-height: 145px; overflow-y: auto; border: 1px solid #334155; margin-top: 8px;
   }
   .cw-clues-box strong { color: var(--text); }
   .clue-done { text-decoration: line-through; opacity: 0.45; }
@@ -341,7 +335,7 @@ function renderMenu() {
 
     <div class="level-card ${state.completed[2] ? 'completed' : ''}" onclick="startWordDuel()">
       <div class="level-info">
-        <h3>Poziom 3: Krzyżówka Turowa 1/3</h3>
+        <h3>Poziom 3: Krzyżówka nr 1 (Marvel)</h3>
         <p>Ułóż litery, kliknij Sprawdź i pokonaj Bota!</p>
       </div>
       <span class="badge ${state.completed[2] ? 'badge-done' : 'badge-open'}">
@@ -350,7 +344,7 @@ function renderMenu() {
     </div>
 
     <p style="text-align:center; color:var(--muted); font-size:0.8rem; margin-top:16px;">
-      Testujemy obecne 3 poziomy! Kolejne dodamy po Twojej akceptacji.
+      Testujemy Krzyżówkę nr 1! Kolejne krzyżówki dodamy po sprawdzeniu.
     </p>
   `;
 }
@@ -625,20 +619,21 @@ function startBlockBlast() {
 }
 
 // =========================================================================
-// GRA 3: KRZYŻÓWKA TUROWA (BEZ ZEGARA - UKŁADASZ LITERY I KLIKASZ SPRAWDŹ)
+// GRA 3: KRZYŻÓWKA NR 1 (MARVEL - UKŁAD ZE ZDJĘCIA 11x15, TRYB TUROWY)
 // =========================================================================
 function startWordDuel() {
-  const ROWS = 12;
-  const COLS = 8;
+  const ROWS = 11;
+  const COLS = 15;
 
   const WORDS = [
-    { num: 1, word: 'GROOT',    dir: 'V', r: 0, c: 5, clue: '1. (pionowo) I am...' },
-    { num: 2, word: 'AMFORA',   dir: 'H', r: 2, c: 1, clue: '2. (poziomo) Greckie naczynie' },
-    { num: 3, word: 'AGAMA',    dir: 'V', r: 2, c: 1, clue: '3. (pionowo) Brodata jaszczurka' },
-    { num: 4, word: 'PITA',     dir: 'H', r: 4, c: 3, clue: '4. (poziomo) Najważniejsze w Atenach' },
-    { num: 5, word: 'HEX',      dir: 'V', r: 4, c: 4, clue: '5. (pionowo) Toruńskie piekło' },
-    { num: 6, word: 'MARLENKA', dir: 'H', r: 6, c: 0, clue: '6. (poziomo) Wydra z Madagaskaru' },
-    { num: 7, word: 'BŁAZENEK', dir: 'V', r: 4, c: 7, clue: '7. (pionowo) Gatunek Nemo — złota litera B!' }
+    { num: 1, word: 'GROOT',   dir: 'V', r: 0, c: 2,  clue: '1. (pionowo) I am... 🌱' },
+    { num: 2, word: 'MJOLNIR', dir: 'H', r: 2, c: 0,  clue: '2. (poziomo) Młot' },
+    { num: 3, word: 'MAY',     dir: 'V', r: 2, c: 0,  clue: '3. (pionowo) Ciocia Spider-Mana' },
+    { num: 4, word: 'THUNDER', dir: 'H', r: 4, c: 2,  clue: '4. (poziomo) -BOLTS' },
+    { num: 5, word: 'DOOM',    dir: 'V', r: 4, c: 6,  clue: '5. (pionowo) Antagonista' },
+    { num: 6, word: 'ODINSON', dir: 'H', r: 6, c: 6,  clue: '6. (poziomo) Thor' },
+    { num: 7, word: 'STARK',   dir: 'V', r: 6, c: 10, clue: '7. (pionowo) W Grze o Tron i Marvelu' },
+    { num: 8, word: 'JARVIS',  dir: 'H', r: 8, c: 9,  clue: '8. (poziomo) Hey Google Starka' }
   ];
 
   const cellsMap = {};
@@ -651,10 +646,10 @@ function startWordDuel() {
         cellsMap[key] = {
           r: rr, c: cc,
           char: w.word[i],
-          owner: null,      // 'you' | 'bot' (zatwierdzone na stałe)
-          draftChar: null,  // litera położona przez gracza w obecnej turze
+          owner: null,      // 'you' | 'bot'
+          draftChar: null,  // litera położona przez gracza w tej turze
           nums: [],
-          isKey: (rr === 4 && cc === 7) // Litera 'B' z BŁAZENEK
+          isKey: (rr === 4 && cc === 2) // Złote pole bonusowe
         };
       }
       if (i === 0) cellsMap[key].nums.push(w.num);
@@ -662,7 +657,7 @@ function startWordDuel() {
   });
 
   const allKeys = Object.keys(cellsMap);
-  const EXTRA_LETTERS = ['S', 'C', 'D', 'W', 'Y', 'U', 'J'];
+  const EXTRA_LETTERS = ['B', 'C', 'P', 'W', 'Z', 'F', 'G'];
 
   let scoreYou = 0;
   let scoreBot = 0;
@@ -673,7 +668,6 @@ function startWordDuel() {
   let rack = generateRack();
 
   function generateRack() {
-    // Bierzemy litery z pól, które nie są jeszcze zatwierdzone ani tymczasowo obstawione
     const openChars = allKeys
       .filter(k => !cellsMap[k].owner && !cellsMap[k].draftChar)
       .map(k => cellsMap[k].char);
@@ -683,7 +677,6 @@ function startWordDuel() {
     const shuffled = [...openChars].sort(() => Math.random() - 0.5);
     const chosen = shuffled.slice(0, Math.min(5, shuffled.length));
 
-    // Dobieramy 2 dodatkowe litery (łącznie max 7 kafelków, nie więcej niż wolnych pól + 2)
     const targetCount = Math.min(7, openChars.length + 2);
     while (chosen.length < targetCount) {
       const randExtra = EXTRA_LETTERS[Math.floor(Math.random() * EXTRA_LETTERS.length)];
@@ -748,10 +741,10 @@ function startWordDuel() {
     }).join('');
 
     document.getElementById('app').innerHTML = `
-      <h2 style="margin:0 0 6px; text-align:center; font-size:1.2rem;">Poziom 3: Krzyżówka 1/3</h2>
+      <h2 style="margin:0 0 6px; text-align:center; font-size:1.18rem;">Poziom 3: Krzyżówka nr 1 (Marvel)</h2>
       <div class="duel-scoreboard">
         <span class="score-you">Ty: ${scoreYou} pkt</span>
-        <span style="font-size:0.75rem; color:var(--muted);">Tryb turowy (bez limitu czasu)</span>
+        <span style="font-size:0.74rem; color:var(--muted);">Tryb turowy</span>
         <span class="score-bot">Bot: ${scoreBot} pkt</span>
       </div>
       <div class="turn-status">${turnMsg}</div>
@@ -760,14 +753,13 @@ function startWordDuel() {
       <button class="btn btn-green" onclick="submitTurn()" ${!hasDrafts ? 'disabled' : ''}>
         ✅ Sprawdź i zakończ turę
       </button>
-      <div class="cw-clues-box" style="margin-top:10px;">${cluesHtml}</div>
+      <div class="cw-clues-box">${cluesHtml}</div>
       <button class="btn btn-secondary" onclick="renderMenu()">← Wróć</button>
     `;
 
     attachCWEvents();
   }
 
-  // Położenie kafelka z paska na pustą kratkę
   function placeDraft(rackIdx, cellKey) {
     const cell = cellsMap[cellKey];
     const letter = rack[rackIdx];
@@ -780,7 +772,6 @@ function startWordDuel() {
     renderCW();
   }
 
-  // Kliknięcie kratki: jeśli leży tam niezatwierdzona litera -> zdejmij na pasek; jeśli wybrano kafelek z dołu -> połóż
   window.onCellClick = (cellKey) => {
     const cell = cellsMap[cellKey];
     if (!cell || cell.owner) return;
@@ -795,7 +786,6 @@ function startWordDuel() {
     }
   };
 
-  // Główny przycisk: Sprawdź ułożone litery, przydziel punkty, wykonaj ruch Bota i daj nowy pakiet liter
   window.submitTurn = () => {
     let correctCount = 0;
     let wrongCount = 0;
@@ -816,7 +806,6 @@ function startWordDuel() {
       }
     });
 
-    // Jeśli były błędy, pokaż je na czerwono przez 0.7 sekundy, a potem cofnij na dolny pasek
     if (wrongCount > 0) {
       turnMsg = `Trafione: ${correctCount} (+${correctCount * 10} pkt) | Błędne wracają na dół: ${wrongCount}`;
       renderCW();
@@ -837,14 +826,12 @@ function startWordDuel() {
   };
 
   function finishBotTurnAndRefill(correctCount, wrongCount) {
-    // Sprawdź, czy plansza jest już w 100% pełna
     if (allKeys.every(k => cellsMap[k].owner !== null)) {
       renderCW();
       checkAllSolved();
       return;
     }
 
-    // Ruch Bota: dokłada 1 lub 2 losowe litery (nie rusza kluczowego 'B')
     const availableForBot = allKeys.filter(k => !cellsMap[k].owner && !cellsMap[k].isKey);
     let botPlaced = 0;
     if (availableForBot.length > 0) {
@@ -859,7 +846,6 @@ function startWordDuel() {
       }
     }
 
-    // Nowy pakiet liter na kolejną turę gracza
     rack = generateRack();
     selectedRackIdx = -1;
 
@@ -882,7 +868,7 @@ function startWordDuel() {
   }
 
   function getCellKeyFromPoint(x, y) {
-    const targetY = y - 45;
+    const targetY = y - 42;
     const elements = document.elementsFromPoint(x, targetY);
     const cellEl = elements.find(el => el.classList && el.classList.contains('cw-cell') && el.classList.contains('empty'));
     return cellEl ? cellEl.dataset.key : null;
