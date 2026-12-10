@@ -16,25 +16,25 @@
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
   body {
-    margin: 0; padding: 16px;
+    margin: 0; padding: 14px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: radial-gradient(circle at top, #1e293b, #090d16);
     color: var(--text);
     min-height: 100vh;
     display: flex; flex-direction: column; align-items: center;
   }
-  h1 { margin: 8px 0 4px; font-size: 1.5rem; text-align: center; }
-  .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; text-align: center; }
+  h1 { margin: 6px 0 4px; font-size: 1.45rem; text-align: center; }
+  .subtitle { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; text-align: center; }
 
   /* Pasek zdobytych liter */
   .letters-bar {
-    display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;
+    display: flex; gap: 10px; justify-content: center; margin-bottom: 16px;
   }
   .letter-slot {
-    width: 48px; height: 56px;
+    width: 46px; height: 54px;
     background: var(--card); border: 2px dashed #475569;
     border-radius: 12px; display: flex; align-items: center; justify-content: center;
-    font-size: 1.6rem; font-weight: 800; color: var(--gold);
+    font-size: 1.55rem; font-weight: 800; color: var(--gold);
     transition: all 0.3s ease;
   }
   .letter-slot.unlocked {
@@ -48,7 +48,7 @@
   .container {
     width: 100%; max-width: 420px;
     background: var(--card); border-radius: 20px;
-    padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     border: 1px solid rgba(255,255,255,0.08);
   }
 
@@ -71,44 +71,48 @@
 
   /* Przyciski */
   .btn {
-    width: 100%; padding: 14px; border: none; border-radius: 12px;
+    width: 100%; padding: 13px; border: none; border-radius: 12px;
     font-size: 1rem; font-weight: 700; cursor: pointer;
-    background: var(--accent); color: white; margin-top: 14px;
+    background: var(--accent); color: white; margin-top: 12px;
     transition: 0.2s;
   }
   .btn:active { transform: scale(0.97); }
   .btn-secondary { background: #334155; color: var(--text); margin-top: 8px; }
   .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a; }
 
-  /* GRA 1: SUDOKU 4x4 */
-  .sudoku-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
-    max-width: 270px; margin: 16px auto; background: #475569; padding: 6px; border-radius: 12px;
+  /* GRA 1: SUDOKU 9x9 */
+  .sudoku-grid-9 {
+    display: grid; grid-template-columns: repeat(9, 1fr);
+    width: 100%; max-width: 350px; margin: 12px auto;
+    border: 2.5px solid #94a3b8; border-radius: 8px; overflow: hidden;
+    background: #0f172a;
   }
-  .sudoku-cell {
+  .sudoku-cell-9 {
     position: relative;
-    aspect-ratio: 1; background: #0f172a; color: white;
+    aspect-ratio: 1; background: #0f172a; color: #38bdf8;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem; font-weight: bold; border-radius: 8px; cursor: pointer;
-    transition: 0.15s;
+    font-size: 1.15rem; font-weight: 700; cursor: pointer;
+    border-right: 1px solid #334155;
+    border-bottom: 1px solid #334155;
   }
-  .sudoku-cell.fixed { background: #1e293b; color: #94a3b8; cursor: default; }
-  .sudoku-cell.selected { outline: 2px solid var(--gold); background: rgba(245, 158, 11, 0.25); }
-  .sudoku-cell.same-num { background: rgba(59, 130, 246, 0.2); }
-  .sudoku-cell.star::after {
-    content: "★"; position: absolute; top: 3px; right: 5px;
-    font-size: 0.7rem; color: var(--gold);
+  .sudoku-cell-9.fixed { background: #1e293b; color: #f8fafc; cursor: default; }
+  .sudoku-cell-9.selected { background: rgba(245, 158, 11, 0.35) !important; outline: 2px solid var(--gold); z-index: 2; }
+  .sudoku-cell-9.same-num { background: rgba(56, 189, 248, 0.22); }
+  .sudoku-cell-9.star::after {
+    content: "★"; position: absolute; top: 1px; right: 2px;
+    font-size: 0.55rem; color: var(--gold);
   }
-  /* Grubsze obramowanie dzielące kwadraty 2x2 */
-  .sudoku-cell:nth-child(2), .sudoku-cell:nth-child(6),
-  .sudoku-cell:nth-child(10), .sudoku-cell:nth-child(14) { margin-right: 4px; }
-  .sudoku-cell:nth-child(5), .sudoku-cell:nth-child(6),
-  .sudoku-cell:nth-child(7), .sudoku-cell:nth-child(8) { margin-top: 4px; }
+  /* Linie oddzielające kwadraty 3x3 */
+  .sudoku-cell-9.b-right { border-right: 2.5px solid #94a3b8; }
+  .sudoku-cell-9.b-bottom { border-bottom: 2.5px solid #94a3b8; }
 
-  .numpad { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+  .numpad-9 {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+    max-width: 350px; margin: 12px auto 0;
+  }
   .num-btn {
-    width: 48px; height: 48px; border-radius: 12px; border: none;
-    background: #334155; color: white; font-size: 1.3rem; font-weight: bold; cursor: pointer;
+    height: 44px; border-radius: 10px; border: none;
+    background: #334155; color: white; font-size: 1.2rem; font-weight: bold; cursor: pointer;
   }
   .num-btn:active { background: var(--gold); color: #0f172a; }
   .num-btn.clear { background: #475569; font-size: 1rem; }
@@ -150,7 +154,6 @@ let state = {
   completed: [false, false, false, false, false]
 };
 
-// Wczytaj zapisany postęp, jeśli istnieje
 try {
   const saved = JSON.parse(localStorage.getItem('xmasQuest_v1'));
   if (saved && Array.isArray(saved.completed)) {
@@ -182,8 +185,8 @@ function renderMenu() {
   app.innerHTML = `
     <div class="level-card ${done ? 'completed' : ''}" onclick="startSudoku()">
       <div class="level-info">
-        <h3>Poziom 1: Mini Sudoku</h3>
-        <p>Uzupełnij brakujące cyfry 1–4</p>
+        <h3>Poziom 1: Sudoku 9x9</h3>
+        <p>Klasyczna łamigłówka liczbowa</p>
       </div>
       <span class="badge ${done ? 'badge-done' : 'badge-open'}">
         ${done ? '✓ Litera: ' + LETTERS[0] : 'Graj ▶'}
@@ -196,35 +199,56 @@ function renderMenu() {
 }
 
 // =========================================================================
-// GRA 1: SUDOKU 4x4
+// GRA 1: SUDOKU 9x9
 // =========================================================================
 function startSudoku() {
   const solution = [
-    1, 2, 3, 4,
-    3, 4, 1, 2,
-    2, 1, 4, 3,
-    4, 3, 2, 1
+    5,3,4, 6,7,8, 9,1,2,
+    6,7,2, 1,9,5, 3,4,8,
+    1,9,8, 3,4,2, 5,6,7,
+
+    8,5,9, 7,6,1, 4,2,3,
+    4,2,6, 8,5,3, 7,9,1,
+    7,1,3, 9,2,4, 8,5,6,
+
+    9,6,1, 5,3,7, 2,8,4,
+    2,8,7, 4,1,9, 6,3,5,
+    3,4,5, 2,8,6, 1,7,9
   ];
+
+  // Plansza startowa (0 = pole do uzupełnienia przez gracza)
   const initial = [
-    1, 0, 3, 0,
-    0, 4, 0, 2,
-    2, 0, 4, 0,
-    0, 3, 0, 1
+    5,3,0, 0,7,0, 0,0,0,
+    6,0,0, 1,9,5, 0,0,0,
+    0,9,8, 0,0,0, 0,6,0,
+
+    8,0,0, 0,6,0, 0,0,3,
+    4,0,0, 8,0,3, 0,0,1,
+    7,0,0, 0,2,0, 0,0,6,
+
+    0,6,0, 0,0,0, 2,8,0,
+    0,0,0, 4,1,9, 0,0,5,
+    0,0,0, 0,8,0, 0,7,9
   ];
+
   let board = [...initial];
   let selected = -1;
 
   function draw() {
     const selectedVal = selected !== -1 ? board[selected] : 0;
-    let gridHtml = '<div class="sudoku-grid">';
+    let gridHtml = '<div class="sudoku-grid-9">';
 
     board.forEach((val, i) => {
+      const row = Math.floor(i / 9);
+      const col = i % 9;
       const isFixed = initial[i] !== 0;
-      const isStar = i === 6; // Pole z gwiazdką (do uzupełnienia przez gracza)
+      const isStar = i === 40; // Środkowe pole planszy z gwiazdką ★
       const isSame = selectedVal !== 0 && val === selectedVal && selected !== i;
+      const bRight = (col === 2 || col === 5) ? 'b-right' : '';
+      const bBottom = (row === 2 || row === 5) ? 'b-bottom' : '';
 
       gridHtml += `
-        <div class="sudoku-cell ${isFixed ? 'fixed' : ''} ${selected === i ? 'selected' : ''} ${isSame ? 'same-num' : ''} ${isStar ? 'star' : ''}"
+        <div class="sudoku-cell-9 ${isFixed ? 'fixed' : ''} ${selected === i ? 'selected' : ''} ${isSame ? 'same-num' : ''} ${isStar ? 'star' : ''} ${bRight} ${bBottom}"
              onclick="${isFixed ? '' : `selSudoku(${i})`}">
           ${val || ''}
         </div>
@@ -233,16 +257,13 @@ function startSudoku() {
     gridHtml += '</div>';
 
     document.getElementById('app').innerHTML = `
-      <h2 style="margin-top:0; text-align:center;">Poziom 1: Sudoku</h2>
-      <p style="text-align:center; color:var(--muted); font-size:0.85rem; line-height:1.4;">
-        Kliknij puste pole i wpisz cyfrę <strong>1–4</strong> tak, aby nie powtarzała się w żadnym rzędzie, kolumnie ani kwadracie 2x2.
+      <h2 style="margin:0 0 6px; text-align:center; font-size:1.25rem;">Poziom 1: Sudoku 9x9</h2>
+      <p style="text-align:center; color:var(--muted); font-size:0.8rem; margin:0 0 8px;">
+        Uzupełnij planszę cyframi <strong>1–9</strong>. Złota gwiazdka ★ kryje Twoją pierwszą literę!
       </p>
       ${gridHtml}
-      <div class="numpad">
-        <button class="num-btn" onclick="putSudoku(1)">1</button>
-        <button class="num-btn" onclick="putSudoku(2)">2</button>
-        <button class="num-btn" onclick="putSudoku(3)">3</button>
-        <button class="num-btn" onclick="putSudoku(4)">4</button>
+      <div class="numpad-9">
+        ${[1,2,3,4,5,6,7,8,9].map(n => `<button class="num-btn" onclick="putSudoku(${n})">${n}</button>`).join('')}
         <button class="num-btn clear" onclick="putSudoku(0)">⌫</button>
       </div>
       <button class="btn" onclick="checkSudoku()">Sprawdź rozwiązanie</button>
@@ -273,7 +294,7 @@ function startSudoku() {
       document.getElementById('modalLetter').textContent = LETTERS[0];
       document.getElementById('rewardModal').style.display = 'flex';
     } else {
-      alert('Coś się jeszcze nie zgadza – sprawdź, czy żadna cyfra się nie powtarza!');
+      alert('Coś się jeszcze nie zgadza – sprawdź, czy żadna cyfra nie powtarza się w rzędzie, kolumnie lub kwadracie 3x3!');
     }
   };
 
@@ -285,7 +306,6 @@ function closeModal() {
   renderMenu();
 }
 
-// Start
 renderMenu();
 </script>
 </body>
