@@ -336,21 +336,21 @@
   }
   .cm-paytable strong { color: var(--text); display: block; font-size: 0.85rem; }
 
-  /* GRA 5: WYJEDŹ SPOD DWORCA W TORUNIU (PARKING PUZZLE) */
+  /* GRA 5: WYJEDŹ SPOD DWORCA W TORUNIU (PARKING 8x8) */
   .pk-header {
     display: flex; justify-content: space-between; align-items: center;
-    background: #0f172a; padding: 9px 12px; border-radius: 12px;
-    border: 1px solid #334155; margin-bottom: 10px; font-size: 0.84rem;
+    background: #0f172a; padding: 8px 12px; border-radius: 12px;
+    border: 1px solid #334155; margin-bottom: 10px; font-size: 0.8rem;
   }
   .pk-wrapper {
     position: relative;
-    width: 100%; max-width: 344px;
+    width: 100%; max-width: 356px;
     margin: 0 auto 10px;
-    padding: 8px;
+    padding: 7px;
     background: #1e293b;
     border: 3px solid #64748b;
     border-radius: 14px;
-    box-shadow: inset 0 0 18px rgba(0,0,0,0.6);
+    box-shadow: inset 0 0 18px rgba(0,0,0,0.65);
   }
   .pk-board {
     position: relative;
@@ -359,35 +359,35 @@
     background: #0f172a;
     border-radius: 8px;
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    grid-template-rows: repeat(6, 1fr);
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
     touch-action: none;
   }
   .pk-grid-cell {
-    border: 1px dashed rgba(148, 163, 184, 0.16);
+    border: 1px dashed rgba(148, 163, 184, 0.14);
   }
-  /* Bramka WYJAZD po prawej stronie w 3. rzędzie (row index 2 -> top: 33.33%) */
+  /* Bramka WYJAZD po prawej stronie w 4. rzędzie (row index 3 -> top: 37.5%) */
   .pk-exit-gate {
     position: absolute;
-    right: -14px;
-    top: calc(33.333% + 6px);
-    height: calc(16.666% - 4px);
+    right: -13px;
+    top: calc(37.5% + 6px);
+    height: calc(12.5% - 3px);
     background: linear-gradient(90deg, #10b981, #059669);
     color: #022c22;
     font-weight: 900;
-    font-size: 0.62rem;
-    letter-spacing: 0.5px;
-    padding: 0 6px;
+    font-size: 0.56rem;
+    letter-spacing: 0.4px;
+    padding: 0 5px;
     border-radius: 0 8px 8px 0;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.65);
     z-index: 5;
   }
   .pk-car {
     position: absolute;
-    padding: 3px;
+    padding: 2px;
     cursor: grab;
-    transition: left 0.14s ease-out, top 0.14s ease-out;
+    transition: left 0.13s ease-out, top 0.13s ease-out;
     z-index: 4;
   }
   .pk-car.dragging {
@@ -397,39 +397,38 @@
   }
   .pk-car-body {
     width: 100%; height: 100%;
-    border-radius: 10px;
+    border-radius: 8px;
     position: relative;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.55), inset 0 1px 2px rgba(255,255,255,0.45);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.55), inset 0 1px 2px rgba(255,255,255,0.45);
     overflow: hidden;
   }
   /* Biały Peugeot 208 (2013) */
   .car-peugeot {
     background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 65%, #cbd5e1 100%);
     border: 2px solid #38bdf8;
-    box-shadow: 0 0 14px rgba(255, 255, 255, 0.45), 0 4px 10px rgba(0,0,0,0.6);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.5), 0 4px 10px rgba(0,0,0,0.6);
     color: #0f172a;
   }
   .car-peugeot::before {
-    /* Czarny panoramiczny dach / szyba jak w Peugeocie 208 2013 */
     content: "";
     position: absolute;
-    left: 24%; right: 20%; top: 16%; bottom: 16%;
+    left: 22%; right: 18%; top: 15%; bottom: 15%;
     background: linear-gradient(180deg, #1e293b, #090d16);
-    border-radius: 5px;
+    border-radius: 4px;
     opacity: 0.85;
   }
   .car-peugeot-badge {
     position: relative; z-index: 2;
-    background: rgba(255,255,255,0.92);
+    background: rgba(255,255,255,0.94);
     color: #0f172a;
-    font-size: 0.65rem;
+    font-size: 0.56rem;
     font-weight: 900;
-    padding: 1px 5px;
-    border-radius: 4px;
+    padding: 1px 4px;
+    border-radius: 3px;
     border: 1px solid #94a3b8;
   }
-  /* Pozostałe auta na parkingu */
+  /* Pozostałe auta i autobusy pod dworcem */
   .car-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); border: 1.5px solid #93c5fd; }
   .car-red { background: linear-gradient(135deg, #ef4444, #b91c1c); border: 1.5px solid #fca5a5; }
   .car-amber { background: linear-gradient(135deg, #f59e0b, #b45309); border: 1.5px solid #fde68a; }
@@ -438,18 +437,18 @@
   .car-slate { background: linear-gradient(135deg, #64748b, #334155); border: 1.5px solid #cbd5e1; }
 
   .car-window-h {
-    width: 55%; height: 64%;
+    width: 56%; height: 62%;
     background: rgba(15, 23, 42, 0.45);
-    border-radius: 5px;
+    border-radius: 4px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 0.65rem; color: rgba(255,255,255,0.75); font-weight: 800;
+    font-size: 0.58rem; color: rgba(255,255,255,0.8); font-weight: 800;
   }
   .car-window-v {
-    width: 64%; height: 55%;
+    width: 62%; height: 56%;
     background: rgba(15, 23, 42, 0.45);
-    border-radius: 5px;
+    border-radius: 4px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 0.65rem; color: rgba(255,255,255,0.75); font-weight: 800;
+    font-size: 0.58rem; color: rgba(255,255,255,0.8); font-weight: 800;
   }
 
   /* FINAŁOWE UKŁADANIE HASŁA BILET */
@@ -601,7 +600,7 @@ function renderMenu() {
     <div class="level-card ${state.completed[4] ? 'completed' : ''}" onclick="startTorunParking()">
       <div class="level-info">
         <h3>Poziom 5: Wyjedź spod dworca w Toruniu</h3>
-        <p>Wyprowadź białego Peugeota 208 z parkingu!</p>
+        <p>Wyprowadź białego Peugeota 208 z parkingu 8x8!</p>
       </div>
       <span class="badge ${state.completed[4] ? 'badge-done' : 'badge-open'}">
         ${state.completed[4] ? '✓ Litera: ' + LETTERS[4] : 'Graj ▶'}
@@ -1481,26 +1480,32 @@ function startSlotMachine() {
 }
 
 // =========================================================================
-// GRA 5: WYJEDŹ SPOD DWORCA W TORUNIU (BIAŁY PEUGEOT 208 2013)
+// GRA 5: WYJEDŹ SPOD DWORCA W TORUNIU (PARKING 8x8 - BIAŁY PEUGEOT 208 2013)
 // =========================================================================
 function startTorunParking() {
   clearTimers();
-  const SIZE = 6;
+  const SIZE = 8;
   let moves = 0;
 
-  // Układ parkingu 6x6 (gwarantowany do rozwiązania w ~15 ruchach):
-  // Biały Peugeot 208 (2013) znajduje się w rzędzie r=2 (3. wiersz) i musi wyjechać w prawo (c=4, len=2)
+  // Układ parkingu 8x8 (17 pojazdów, gwarantowany wyjazd z rzędu r=3 na kolumnę c=6):
   const INITIAL_CARS = [
-    { id: 'hero', dir: 'H', r: 2, c: 0, len: 2, cls: 'car-peugeot', isHero: true },
-    { id: 'v1',   dir: 'V', r: 0, c: 2, len: 3, cls: 'car-blue' },
-    { id: 'h1',   dir: 'H', r: 0, c: 3, len: 2, cls: 'car-amber' },
-    { id: 'v2',   dir: 'V', r: 0, c: 5, len: 3, cls: 'car-red' },
-    { id: 'v3',   dir: 'V', r: 1, c: 3, len: 2, cls: 'car-teal' },
-    { id: 'h2',   dir: 'H', r: 3, c: 1, len: 3, cls: 'car-purple' },
-    { id: 'v4',   dir: 'V', r: 3, c: 4, len: 2, cls: 'car-slate' },
-    { id: 'v5',   dir: 'V', r: 4, c: 0, len: 2, cls: 'car-amber' },
-    { id: 'h3',   dir: 'H', r: 4, c: 2, len: 2, cls: 'car-blue' },
-    { id: 'h4',   dir: 'H', r: 5, c: 2, len: 3, cls: 'car-red' }
+    { id: 'hero', dir: 'H', r: 3, c: 0, len: 2, cls: 'car-peugeot', isHero: true },
+    { id: 'v1',   dir: 'V', r: 0, c: 0, len: 3, cls: 'car-slate' },
+    { id: 'h1',   dir: 'H', r: 0, c: 1, len: 2, cls: 'car-amber' },
+    { id: 'v2',   dir: 'V', r: 0, c: 4, len: 2, cls: 'car-teal' },
+    { id: 'h2',   dir: 'H', r: 0, c: 5, len: 3, cls: 'car-red' },
+    { id: 'v3',   dir: 'V', r: 1, c: 2, len: 3, cls: 'car-blue' },
+    { id: 'h3',   dir: 'H', r: 2, c: 3, len: 2, cls: 'car-purple' },
+    { id: 'v4',   dir: 'V', r: 1, c: 5, len: 3, cls: 'car-amber' },
+    { id: 'v5',   dir: 'V', r: 1, c: 7, len: 3, cls: 'car-blue' },
+    { id: 'v6',   dir: 'V', r: 3, c: 3, len: 2, cls: 'car-red' },
+    { id: 'v7',   dir: 'V', r: 4, c: 0, len: 2, cls: 'car-teal' },
+    { id: 'h4',   dir: 'H', r: 4, c: 1, len: 2, cls: 'car-amber' },
+    { id: 'h5',   dir: 'H', r: 4, c: 4, len: 3, cls: 'car-purple' },
+    { id: 'v8',   dir: 'V', r: 5, c: 2, len: 3, cls: 'car-slate' },
+    { id: 'v9',   dir: 'V', r: 5, c: 6, len: 2, cls: 'car-red' },
+    { id: 'h6',   dir: 'H', r: 6, c: 3, len: 3, cls: 'car-blue' },
+    { id: 'h7',   dir: 'H', r: 7, c: 4, len: 3, cls: 'car-teal' }
   ];
 
   let cars = INITIAL_CARS.map(car => ({ ...car }));
@@ -1581,7 +1586,7 @@ function startTorunParking() {
       </div>
 
       <p style="text-align:center; color:var(--muted); font-size:0.78rem; margin:4px 0 8px;">
-        Przesuwaj inne auta palcem, aby odblokować wyjazd białemu Peugeotowi 208!
+        Gęsty korek pod dworcem (8×8)! Przesuwaj auta i autobusy, aby wypuścić białego Peugeota 208!
       </p>
 
       <button class="btn btn-secondary" onclick="startTorunParking()">↻ Ustaw parking od nowa</button>
@@ -1639,9 +1644,9 @@ function startTorunParking() {
 
           renderParking();
 
-          // Wygrana: Biały Peugeot 208 dotarł do wyjazdu (c = 4, zajmuje kolumny 4 i 5)
+          // Wygrana: Biały Peugeot 208 dotarł do wyjazdu (c = 6, zajmuje kolumny 6 i 7)
           const hero = cars.find(c => c.isHero);
-          if (hero && hero.c === 4) {
+          if (hero && hero.c === 6) {
             setTimeout(() => {
               const heroEl = document.querySelector('.pk-car[data-cid="hero"]');
               if (heroEl) heroEl.style.left = '112%';
@@ -1680,18 +1685,14 @@ function startTorunParking() {
 // =========================================================================
 function startFinalAnagram() {
   clearTimers();
-  // Wymieszane 5 zdobytych liter: L, T, B, E, I
   const SHUFFLED = ['L', 'T', 'B', 'E', 'I'];
   let chosenIndices = [];
   let unlockedTicket = false;
 
-  // Tutaj możesz wpisać dokładny opis swojego prezentu!
   const FINAL_TITLE = '🎟️ ZŁOTY BILET DLA CIEBIE!';
   const FINAL_DESC = 'Zapraszam Cię na niezapomniany wieczór i niespodziankę, którą dla Ciebie przygotowałem! ❤️🎄';
 
   function renderFinal() {
-    const currentWord = chosenIndices.map(i => SHUFFLED[i]).join('');
-
     let slotsHtml = '';
     for (let i = 0; i < 5; i++) {
       const ch = chosenIndices[i] !== undefined ? SHUFFLED[chosenIndices[i]] : '';
