@@ -78,6 +78,7 @@
   .btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .btn-secondary { background: #334155; color: var(--text); margin-top: 8px; }
   .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a; }
+  .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #064e3b; }
 
   /* GRA 1: SUDOKU 9x9 */
   .sudoku-grid-9 {
@@ -159,24 +160,18 @@
   }
   #dragGhost .bb-mini { width: 32px; height: 32px; border-radius: 5px; }
 
-  /* GRA 3: KRZYŻÓWKA DRAG & DROP Z BOTEM */
+  /* GRA 3: KRZYŻÓWKA TUROWA (SCRABBLE DUEL) */
   .duel-scoreboard {
     display: flex; justify-content: space-between; align-items: center;
-    background: #0f172a; padding: 8px 12px; border-radius: 12px;
-    border: 1px solid #334155; margin-bottom: 6px;
+    background: #0f172a; padding: 10px 14px; border-radius: 12px;
+    border: 1px solid #334155; margin-bottom: 8px;
   }
   .score-you { color: var(--green); font-weight: 800; font-size: 0.95rem; }
   .score-bot { color: var(--blue); font-weight: 800; font-size: 0.95rem; }
-  .round-pill {
-    background: #334155; padding: 3px 9px; border-radius: 20px;
-    font-size: 0.75rem; font-weight: bold; color: var(--gold);
-  }
-  .bot-timer-bar {
-    width: 100%; height: 4px; background: #0f172a; border-radius: 4px;
-    overflow: hidden; margin-bottom: 8px;
-  }
-  .bot-timer-fill {
-    height: 100%; background: var(--blue); width: 0%; transition: width 0.25s linear;
+  .turn-status {
+    text-align: center; font-size: 0.8rem; color: var(--gold);
+    background: rgba(245, 158, 11, 0.12); padding: 6px 10px;
+    border-radius: 8px; margin-bottom: 8px; min-height: 28px;
   }
   .cw-drag-grid {
     display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px;
@@ -196,8 +191,13 @@
   .cw-cell.empty.hover-cell {
     border-color: var(--gold); background: rgba(245, 158, 11, 0.25); transform: scale(1.08);
   }
+  /* Litera położona w obecnej turze (przed kliknięciem Sprawdź) */
+  .cw-cell.draft-tile {
+    background: linear-gradient(145deg, #f59e0b, #d97706);
+    color: #0f172a; border: 1.5px solid #fef08a; cursor: pointer;
+  }
   .cw-cell.wrong-flash {
-    background: rgba(239, 68, 68, 0.6) !important; border-color: #ef4444 !important;
+    background: rgba(239, 68, 68, 0.7) !important; border-color: #ef4444 !important; color: white !important;
   }
   .cw-cell.solved-you {
     background: rgba(16, 185, 129, 0.28); border: 1.5px solid var(--green); color: #fff;
@@ -217,12 +217,13 @@
     position: absolute; top: 1px; left: 2px; font-size: 0.52rem;
     color: var(--muted); font-weight: 700; pointer-events: none;
   }
+  .cw-cell.draft-tile .cw-num-tag { color: #451a03; }
 
-  /* Kafelki liter do przeciągania */
+  /* Kafelki liter na dole */
   .drag-rack {
     display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
     background: rgba(15, 23, 42, 0.75); padding: 10px 8px; border-radius: 14px;
-    border: 1px solid #334155; margin-bottom: 10px; touch-action: none;
+    border: 1px solid #334155; margin-bottom: 10px; touch-action: none; min-height: 64px;
   }
   .rack-tile {
     width: 40px; height: 44px; border-radius: 9px;
@@ -247,7 +248,7 @@
   .cw-clues-box {
     background: rgba(15, 23, 42, 0.6); padding: 10px 12px; border-radius: 12px;
     font-size: 0.78rem; color: var(--muted); line-height: 1.45;
-    max-height: 145px; overflow-y: auto; border: 1px solid #334155;
+    max-height: 140px; overflow-y: auto; border: 1px solid #334155; margin-bottom: 8px;
   }
   .cw-clues-box strong { color: var(--text); }
   .clue-done { text-decoration: line-through; opacity: 0.45; }
@@ -282,7 +283,6 @@
       <div class="big-letter" id="modalLetter"></div>
       <button class="btn btn-gold" onclick="closeModal()">Super! Zapisz literę</button>
     </div>
-    
   </div>
   <script>
 const LETTERS = ['L', 'T', 'B', 'E', 'I'];
@@ -297,14 +297,6 @@ try {
     state = saved;
   }
 } catch (e) {}
-
-let activeTimer = null;
-function clearTimers() {
-  if (activeTimer) {
-    clearInterval(activeTimer);
-    activeTimer = null;
-  }
-}
 
 function saveState() {
   localStorage.setItem('xmasQuest_v1', JSON.stringify(state));
@@ -323,7 +315,6 @@ function renderLettersBar() {
 }
 
 function renderMenu() {
-  clearTimers();
   renderLettersBar();
   const app = document.getElementById('app');
 
@@ -350,8 +341,8 @@ function renderMenu() {
 
     <div class="level-card ${state.completed[2] ? 'completed' : ''}" onclick="startWordDuel()">
       <div class="level-info">
-        <h3>Poziom 3: Krzyżówka 1/3</h3>
-        <p>Przeciągaj litery i pokonaj Bota!</p>
+        <h3>Poziom 3: Krzyżówka Turowa 1/3</h3>
+        <p>Ułóż litery, kliknij Sprawdź i pokonaj Bota!</p>
       </div>
       <span class="badge ${state.completed[2] ? 'badge-done' : 'badge-open'}">
         ${state.completed[2] ? '✓ Litera: ' + LETTERS[2] : 'Graj ▶'}
@@ -368,7 +359,6 @@ function renderMenu() {
 // GRA 1: SUDOKU 9x9
 // =========================================================================
 function startSudoku() {
-  clearTimers();
   const solution = [
     5,3,4, 6,7,8, 9,1,2,
     6,7,2, 1,9,5, 3,4,8,
@@ -441,7 +431,6 @@ function startSudoku() {
 // GRA 2: BLOCK BLAST 8x8
 // =========================================================================
 function startBlockBlast() {
-  clearTimers();
   const SIZE = 8;
   let rerollsLeft = 5;
 
@@ -636,15 +625,12 @@ function startBlockBlast() {
 }
 
 // =========================================================================
-// GRA 3: KRZYŻÓWKA DRAG & DROP Z BOTEM (Układ ze zdjęcia 12x8)
+// GRA 3: KRZYŻÓWKA TUROWA (BEZ ZEGARA - UKŁADASZ LITERY I KLIKASZ SPRAWDŹ)
 // =========================================================================
 function startWordDuel() {
-  clearTimers();
-
   const ROWS = 12;
   const COLS = 8;
 
-  // Układ zgodny z Twoim arkuszem (12 wierszy x 8 kolumn)
   const WORDS = [
     { num: 1, word: 'GROOT',    dir: 'V', r: 0, c: 5, clue: '1. (pionowo) I am...' },
     { num: 2, word: 'AMFORA',   dir: 'H', r: 2, c: 1, clue: '2. (poziomo) Greckie naczynie' },
@@ -655,7 +641,6 @@ function startWordDuel() {
     { num: 7, word: 'BŁAZENEK', dir: 'V', r: 4, c: 7, clue: '7. (pionowo) Gatunek Nemo — złota litera B!' }
   ];
 
-  // Budujemy mapę komórek (31 pól do uzupełnienia)
   const cellsMap = {};
   WORDS.forEach(w => {
     for (let i = 0; i < w.word.length; i++) {
@@ -666,7 +651,8 @@ function startWordDuel() {
         cellsMap[key] = {
           r: rr, c: cc,
           char: w.word[i],
-          owner: null, // 'you' | 'bot'
+          owner: null,      // 'you' | 'bot' (zatwierdzone na stałe)
+          draftChar: null,  // litera położona przez gracza w obecnej turze
           nums: [],
           isKey: (rr === 4 && cc === 7) // Litera 'B' z BŁAZENEK
         };
@@ -680,40 +666,35 @@ function startWordDuel() {
 
   let scoreYou = 0;
   let scoreBot = 0;
-  let botProgress = 0;
+  let turnMsg = 'Twoja tura! Ułóż litery w kratkach i kliknij Sprawdź.';
   let selectedRackIdx = -1;
   let draggingRackIdx = -1;
+  let wrongKeys = new Set();
   let rack = generateRack();
 
   function generateRack() {
-    const unsolvedChars = allKeys
-      .filter(k => !cellsMap[k].owner)
+    // Bierzemy litery z pól, które nie są jeszcze zatwierdzone ani tymczasowo obstawione
+    const openChars = allKeys
+      .filter(k => !cellsMap[k].owner && !cellsMap[k].draftChar)
       .map(k => cellsMap[k].char);
 
-    if (unsolvedChars.length === 0) return [];
+    if (openChars.length === 0) return [];
 
-    // Wybieramy max 5 potrzebnych liter z planszy + do 2 losowych zmyłek (razem max 7 kafelków)
-    const shuffledNeeded = [...unsolvedChars].sort(() => Math.random() - 0.5);
-    const chosen = shuffledNeeded.slice(0, Math.min(5, shuffledNeeded.length));
+    const shuffled = [...openChars].sort(() => Math.random() - 0.5);
+    const chosen = shuffled.slice(0, Math.min(5, shuffled.length));
 
-    while (chosen.length < 7 && unsolvedChars.length > 0) {
+    // Dobieramy 2 dodatkowe litery (łącznie max 7 kafelków, nie więcej niż wolnych pól + 2)
+    const targetCount = Math.min(7, openChars.length + 2);
+    while (chosen.length < targetCount) {
       const randExtra = EXTRA_LETTERS[Math.floor(Math.random() * EXTRA_LETTERS.length)];
       chosen.push(randExtra);
     }
     return chosen.sort(() => Math.random() - 0.5);
   }
 
-  function ensurePlayableRack() {
-    const unsolvedSet = new Set(allKeys.filter(k => !cellsMap[k].owner).map(k => cellsMap[k].char));
-    if (unsolvedSet.size === 0) return;
-    // Jeśli żadna litera na dolnym pasku nie pasuje już do pustych pól, odśwież pasek
-    if (!rack.some(ch => unsolvedSet.has(ch))) {
-      rack = generateRack();
-      selectedRackIdx = -1;
-    }
-  }
-
   function renderCW() {
+    const hasDrafts = allKeys.some(k => cellsMap[k].draftChar !== null);
+
     let gridHtml = `<div class="cw-drag-grid" id="cwGrid">`;
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
@@ -722,13 +703,28 @@ function startWordDuel() {
         if (!cell) {
           gridHtml += `<div class="cw-cell void"></div>`;
         } else {
-          const st = cell.owner === 'you' ? 'solved-you' : (cell.owner === 'bot' ? 'solved-bot' : 'empty');
+          let st = 'empty';
+          let displayChar = '';
+
+          if (cell.owner === 'you') {
+            st = 'solved-you';
+            displayChar = cell.char;
+          } else if (cell.owner === 'bot') {
+            st = 'solved-bot';
+            displayChar = cell.char;
+          } else if (cell.draftChar) {
+            st = 'draft-tile';
+            displayChar = cell.draftChar;
+          }
+
+          const wrongCls = wrongKeys.has(key) ? 'wrong-flash' : '';
           const keyCls = cell.isKey ? 'key-star' : '';
           const numHtml = cell.nums.length ? `<span class="cw-num-tag">${cell.nums.join('/')}</span>` : '';
+
           gridHtml += `
-            <div class="cw-cell ${st} ${keyCls}" data-key="${key}" onclick="clickCell('${key}')">
+            <div class="cw-cell ${st} ${keyCls} ${wrongCls}" data-key="${key}" onclick="onCellClick('${key}')">
               ${numHtml}
-              ${cell.owner ? cell.char : ''}
+              ${displayChar}
             </div>`;
         }
       }
@@ -755,63 +751,125 @@ function startWordDuel() {
       <h2 style="margin:0 0 6px; text-align:center; font-size:1.2rem;">Poziom 3: Krzyżówka 1/3</h2>
       <div class="duel-scoreboard">
         <span class="score-you">Ty: ${scoreYou} pkt</span>
-        <span class="round-pill">Przeciągnij literę w kratkę</span>
+        <span style="font-size:0.75rem; color:var(--muted);">Tryb turowy (bez limitu czasu)</span>
         <span class="score-bot">Bot: ${scoreBot} pkt</span>
       </div>
-      <div class="bot-timer-bar"><div class="bot-timer-fill" id="botBar" style="width:${botProgress}%"></div></div>
+      <div class="turn-status">${turnMsg}</div>
       ${gridHtml}
       <div class="drag-rack" id="dragRack">${rackHtml}</div>
-      <div class="cw-clues-box">${cluesHtml}</div>
-      <button class="btn btn-gold" onclick="refreshRack()">🔄 Nowe litery na dole</button>
+      <button class="btn btn-green" onclick="submitTurn()" ${!hasDrafts ? 'disabled' : ''}>
+        ✅ Sprawdź i zakończ turę
+      </button>
+      <div class="cw-clues-box" style="margin-top:10px;">${cluesHtml}</div>
       <button class="btn btn-secondary" onclick="renderMenu()">← Wróć</button>
     `;
 
     attachCWEvents();
   }
 
-  window.refreshRack = () => {
-    selectedRackIdx = -1;
-    rack = generateRack();
-    renderCW();
-  };
-
-  function tryDropLetter(rackIdx, cellKey) {
+  // Położenie kafelka z paska na pustą kratkę
+  function placeDraft(rackIdx, cellKey) {
     const cell = cellsMap[cellKey];
     const letter = rack[rackIdx];
-    if (!cell || cell.owner || !letter) return;
+    if (!cell || cell.owner || cell.draftChar || !letter) return;
 
-    if (cell.char === letter) {
-      cell.owner = 'you';
-      scoreYou += 10;
-      rack.splice(rackIdx, 1);
-      selectedRackIdx = -1;
-
-      if (rack.length === 0) rack = generateRack();
-      else ensurePlayableRack();
-
-      renderCW();
-      checkAllSolved();
-    } else {
-      selectedRackIdx = -1;
-      renderCW();
-      const el = document.querySelector(`.cw-cell[data-key="${cellKey}"]`);
-      if (el) {
-        el.classList.add('wrong-flash');
-        setTimeout(() => el.classList.remove('wrong-flash'), 400);
-      }
-    }
+    cell.draftChar = letter;
+    rack.splice(rackIdx, 1);
+    selectedRackIdx = -1;
+    wrongKeys.clear();
+    renderCW();
   }
 
-  // Obsługa również zwykłego kliknięcia (kafelek -> kratka) jako alternatywa dla przeciągania
-  window.clickCell = (cellKey) => {
-    if (selectedRackIdx !== -1) {
-      tryDropLetter(selectedRackIdx, cellKey);
+  // Kliknięcie kratki: jeśli leży tam niezatwierdzona litera -> zdejmij na pasek; jeśli wybrano kafelek z dołu -> połóż
+  window.onCellClick = (cellKey) => {
+    const cell = cellsMap[cellKey];
+    if (!cell || cell.owner) return;
+
+    if (cell.draftChar) {
+      rack.push(cell.draftChar);
+      cell.draftChar = null;
+      wrongKeys.clear();
+      renderCW();
+    } else if (selectedRackIdx !== -1) {
+      placeDraft(selectedRackIdx, cellKey);
     }
   };
+
+  // Główny przycisk: Sprawdź ułożone litery, przydziel punkty, wykonaj ruch Bota i daj nowy pakiet liter
+  window.submitTurn = () => {
+    let correctCount = 0;
+    let wrongCount = 0;
+    wrongKeys.clear();
+
+    allKeys.forEach(k => {
+      const cell = cellsMap[k];
+      if (!cell.owner && cell.draftChar) {
+        if (cell.draftChar === cell.char) {
+          cell.owner = 'you';
+          cell.draftChar = null;
+          correctCount++;
+          scoreYou += 10;
+        } else {
+          wrongKeys.add(k);
+          wrongCount++;
+        }
+      }
+    });
+
+    // Jeśli były błędy, pokaż je na czerwono przez 0.7 sekundy, a potem cofnij na dolny pasek
+    if (wrongCount > 0) {
+      turnMsg = `Trafione: ${correctCount} (+${correctCount * 10} pkt) | Błędne wracają na dół: ${wrongCount}`;
+      renderCW();
+      setTimeout(() => {
+        wrongKeys.forEach(k => {
+          const cell = cellsMap[k];
+          if (cell && cell.draftChar) {
+            rack.push(cell.draftChar);
+            cell.draftChar = null;
+          }
+        });
+        wrongKeys.clear();
+        finishBotTurnAndRefill(correctCount, wrongCount);
+      }, 750);
+    } else {
+      finishBotTurnAndRefill(correctCount, 0);
+    }
+  };
+
+  function finishBotTurnAndRefill(correctCount, wrongCount) {
+    // Sprawdź, czy plansza jest już w 100% pełna
+    if (allKeys.every(k => cellsMap[k].owner !== null)) {
+      renderCW();
+      checkAllSolved();
+      return;
+    }
+
+    // Ruch Bota: dokłada 1 lub 2 losowe litery (nie rusza kluczowego 'B')
+    const availableForBot = allKeys.filter(k => !cellsMap[k].owner && !cellsMap[k].isKey);
+    let botPlaced = 0;
+    if (availableForBot.length > 0) {
+      const count = Math.min(availableForBot.length, Math.random() < 0.45 ? 2 : 1);
+      for (let i = 0; i < count; i++) {
+        const fresh = allKeys.filter(k => !cellsMap[k].owner && !cellsMap[k].isKey);
+        if (fresh.length === 0) break;
+        const pick = fresh[Math.floor(Math.random() * fresh.length)];
+        cellsMap[pick].owner = 'bot';
+        scoreBot += 10;
+        botPlaced++;
+      }
+    }
+
+    // Nowy pakiet liter na kolejną turę gracza
+    rack = generateRack();
+    selectedRackIdx = -1;
+
+    turnMsg = `Ty: +${correctCount * 10} pkt${wrongCount ? ` (${wrongCount} błędne)` : ''} • Bot dołożył ${botPlaced} lit. (+${botPlaced * 10} pkt). Nowe litery!`;
+    renderCW();
+    checkAllSolved();
+  }
 
   function checkAllSolved() {
     if (allKeys.every(k => cellsMap[k].owner !== null)) {
-      clearTimers();
       setTimeout(() => {
         if (scoreYou >= scoreBot) {
           winLevel(2);
@@ -819,12 +877,11 @@ function startWordDuel() {
           alert(`Bot zdobył więcej punktów (${scoreBot} do ${scoreYou})! Spróbuj jeszcze raz!`);
           startWordDuel();
         }
-      }, 450);
+      }, 500);
     }
   }
 
   function getCellKeyFromPoint(x, y) {
-    // Szukamy kratki lekko nad palcem (-45px), żeby palec jej nie zasłaniał
     const targetY = y - 45;
     const elements = document.elementsFromPoint(x, targetY);
     const cellEl = elements.find(el => el.classList && el.classList.contains('cw-cell') && el.classList.contains('empty'));
@@ -882,7 +939,7 @@ function startWordDuel() {
 
       const dropKey = getCellKeyFromPoint(x, y);
       if (dropKey) {
-        tryDropLetter(rIdx, dropKey);
+        placeDraft(rIdx, dropKey);
       }
     };
 
@@ -903,40 +960,10 @@ function startWordDuel() {
     window.onmouseup = e => endDrag(e.clientX, e.clientY);
   }
 
-  // Wolny bot: co ~18 sekund odkrywa tylko 1-2 pojedyncze litery (nie rusza kluczowego 'B')
-  function startBotTimer() {
-    clearTimers();
-    activeTimer = setInterval(() => {
-      const available = allKeys.filter(k => !cellsMap[k].owner && !cellsMap[k].isKey);
-      if (available.length === 0) return;
-
-      botProgress += 1.4; // ok. 18 sekund na ruch
-      const bar = document.getElementById('botBar');
-      if (bar) bar.style.width = Math.min(botProgress, 100) + '%';
-
-      if (botProgress >= 100) {
-        botProgress = 0;
-        const count = Math.min(available.length, Math.random() < 0.4 ? 2 : 1);
-        for (let i = 0; i < count; i++) {
-          const fresh = allKeys.filter(k => !cellsMap[k].owner && !cellsMap[k].isKey);
-          if (fresh.length === 0) break;
-          const pick = fresh[Math.floor(Math.random() * fresh.length)];
-          cellsMap[pick].owner = 'bot';
-          scoreBot += 10;
-        }
-        ensurePlayableRack();
-        renderCW();
-        checkAllSolved();
-      }
-    }, 250);
-  }
-
   renderCW();
-  startBotTimer();
 }
 
 function winLevel(idx) {
-  clearTimers();
   state.completed[idx] = true;
   saveState();
   document.getElementById('modalLetter').textContent = LETTERS[idx];
