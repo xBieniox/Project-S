@@ -159,76 +159,98 @@
   }
   #dragGhost .bb-mini { width: 32px; height: 32px; border-radius: 5px; }
 
-  /* GRA 3: POJEDYNEK SŁÓW (KRZYŻÓWKA MOBILNA) */
+  /* GRA 3: KRZYŻÓWKA DRAG & DROP Z BOTEM */
   .duel-scoreboard {
     display: flex; justify-content: space-between; align-items: center;
-    background: #0f172a; padding: 10px 14px; border-radius: 12px;
-    border: 1px solid #334155; margin-bottom: 8px;
+    background: #0f172a; padding: 8px 12px; border-radius: 12px;
+    border: 1px solid #334155; margin-bottom: 6px;
   }
-  .score-you { color: var(--green); font-weight: 800; font-size: 1rem; }
-  .score-bot { color: var(--blue); font-weight: 800; font-size: 1rem; }
+  .score-you { color: var(--green); font-weight: 800; font-size: 0.95rem; }
+  .score-bot { color: var(--blue); font-weight: 800; font-size: 0.95rem; }
   .round-pill {
-    background: #334155; padding: 3px 10px; border-radius: 20px;
-    font-size: 0.78rem; font-weight: bold; color: var(--gold);
+    background: #334155; padding: 3px 9px; border-radius: 20px;
+    font-size: 0.75rem; font-weight: bold; color: var(--gold);
   }
   .bot-timer-bar {
     width: 100%; height: 4px; background: #0f172a; border-radius: 4px;
-    overflow: hidden; margin-bottom: 10px;
+    overflow: hidden; margin-bottom: 8px;
   }
   .bot-timer-fill {
     height: 100%; background: var(--blue); width: 0%; transition: width 0.25s linear;
   }
-  .wd-grid {
-    display: grid; gap: 3px; margin: 8px auto; justify-content: center;
-    background: rgba(15, 23, 42, 0.5); padding: 8px; border-radius: 12px;
+  .cw-drag-grid {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px;
+    width: 100%; max-width: 320px; margin: 0 auto 10px;
+    background: rgba(15, 23, 42, 0.55); padding: 6px; border-radius: 12px;
+    touch-action: none;
   }
-  .wd-cell {
-    width: 31px; height: 31px; border-radius: 6px;
+  .cw-cell {
+    position: relative; aspect-ratio: 1; border-radius: 5px;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 1rem;
+    font-weight: 800; font-size: 1rem; transition: 0.15s;
   }
-  .wd-cell.void { background: transparent; }
-  .wd-cell.empty { background: #0f172a; border: 1.5px solid #475569; }
-  .wd-cell.solved-you {
-    background: rgba(16, 185, 129, 0.25); border: 1.5px solid var(--green); color: #fff;
+  .cw-cell.void { background: transparent; }
+  .cw-cell.empty {
+    background: #0f172a; border: 1.5px solid #475569; cursor: pointer;
   }
-  .wd-cell.solved-bot {
+  .cw-cell.empty.hover-cell {
+    border-color: var(--gold); background: rgba(245, 158, 11, 0.25); transform: scale(1.08);
+  }
+  .cw-cell.wrong-flash {
+    background: rgba(239, 68, 68, 0.6) !important; border-color: #ef4444 !important;
+  }
+  .cw-cell.solved-you {
+    background: rgba(16, 185, 129, 0.28); border: 1.5px solid var(--green); color: #fff;
+  }
+  .cw-cell.solved-bot {
     background: rgba(56, 189, 248, 0.25); border: 1.5px solid var(--blue); color: #bae6fd;
   }
-  .wd-cell.key-star {
+  .cw-cell.key-star {
     border: 2px solid var(--gold) !important;
-    box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
   }
-  .wd-clues {
-    background: rgba(15, 23, 42, 0.6); padding: 10px 12px; border-radius: 10px;
-    font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; line-height: 1.45;
+  .cw-cell.key-star::after {
+    content: "★"; position: absolute; top: 0px; right: 2px;
+    font-size: 0.52rem; color: var(--gold);
   }
-  .wd-clues div.done-clue { text-decoration: line-through; opacity: 0.5; }
+  .cw-num-tag {
+    position: absolute; top: 1px; left: 2px; font-size: 0.52rem;
+    color: var(--muted); font-weight: 700; pointer-events: none;
+  }
 
-  .word-preview {
-    min-height: 44px; display: flex; gap: 5px; justify-content: center; align-items: center;
-    background: #0f172a; border-radius: 12px; padding: 6px 10px; margin-bottom: 10px;
-    border: 1px solid #334155;
+  /* Kafelki liter do przeciągania */
+  .drag-rack {
+    display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
+    background: rgba(15, 23, 42, 0.75); padding: 10px 8px; border-radius: 14px;
+    border: 1px solid #334155; margin-bottom: 10px; touch-action: none;
   }
-  .preview-tile {
-    width: 32px; height: 34px; background: var(--gold); color: #0f172a;
-    border-radius: 7px; display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 1.1rem; cursor: pointer;
+  .rack-tile {
+    width: 40px; height: 44px; border-radius: 9px;
+    background: linear-gradient(145deg, #f59e0b, #d97706);
+    color: #0f172a; font-size: 1.25rem; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.35); cursor: grab;
+    transition: transform 0.12s, outline 0.12s;
   }
-  .letter-wheel {
-    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
-    max-width: 310px; margin: 0 auto 10px;
+  .rack-tile.selected-tile {
+    outline: 3px solid #fff; transform: scale(1.1);
   }
-  .wheel-tile {
-    width: 48px; height: 48px; border-radius: 50%; border: 2px solid #475569;
-    background: linear-gradient(145deg, #334155, #1e293b);
-    color: white; font-size: 1.25rem; font-weight: 800; cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.12s;
+  #letterGhost {
+    position: fixed; pointer-events: none; z-index: 999; display: none;
+    width: 46px; height: 50px; border-radius: 10px;
+    background: #fbbf24; color: #0f172a; font-size: 1.45rem; font-weight: 900;
+    align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    transform: translate(-50%, -135%);
   }
-  .wheel-tile:active { transform: scale(0.92); }
-  .wheel-tile.used { opacity: 0.25; transform: scale(0.9); pointer-events: none; }
-  .wd-actions { display: flex; gap: 8px; }
-  .wd-actions .btn { margin-top: 0; padding: 10px; font-size: 0.9rem; }
+
+  .cw-clues-box {
+    background: rgba(15, 23, 42, 0.6); padding: 10px 12px; border-radius: 12px;
+    font-size: 0.78rem; color: var(--muted); line-height: 1.45;
+    max-height: 145px; overflow-y: auto; border: 1px solid #334155;
+  }
+  .cw-clues-box strong { color: var(--text); }
+  .clue-done { text-decoration: line-through; opacity: 0.45; }
 
   .modal {
     position: fixed; inset: 0; background: rgba(0,0,0,0.85);
@@ -251,6 +273,7 @@
   <div class="container" id="app"></div>
 
   <div id="dragGhost"></div>
+  <div id="letterGhost"></div>
 
   <div class="modal" id="rewardModal">
     <div class="modal-box">
@@ -259,6 +282,7 @@
       <div class="big-letter" id="modalLetter"></div>
       <button class="btn btn-gold" onclick="closeModal()">Super! Zapisz literę</button>
     </div>
+    
   </div>
   <script>
 const LETTERS = ['L', 'T', 'B', 'E', 'I'];
@@ -326,8 +350,8 @@ function renderMenu() {
 
     <div class="level-card ${state.completed[2] ? 'completed' : ''}" onclick="startWordDuel()">
       <div class="level-info">
-        <h3>Poziom 3: Pojedynek Słów</h3>
-        <p>Ułóż słowa z liter i pokonaj Bota!</p>
+        <h3>Poziom 3: Krzyżówka 1/3</h3>
+        <p>Przeciągaj litery i pokonaj Bota!</p>
       </div>
       <span class="badge ${state.completed[2] ? 'badge-done' : 'badge-open'}">
         ${state.completed[2] ? '✓ Litera: ' + LETTERS[2] : 'Graj ▶'}
@@ -335,7 +359,7 @@ function renderMenu() {
     </div>
 
     <p style="text-align:center; color:var(--muted); font-size:0.8rem; margin-top:16px;">
-      Kolejne poziomy (Koło Fortuny i Krzyżówka Koncertowa) dodamy po przetestowaniu Pojedynku Słów!
+      Testujemy obecne 3 poziomy! Kolejne dodamy po Twojej akceptacji.
     </p>
   `;
 }
@@ -612,219 +636,302 @@ function startBlockBlast() {
 }
 
 // =========================================================================
-// GRA 3: POJEDYNEK SŁÓW (4 rundy z Twoimi hasłami + rywalizacja z Botem)
+// GRA 3: KRZYŻÓWKA DRAG & DROP Z BOTEM (Układ ze zdjęcia 12x8)
 // =========================================================================
 function startWordDuel() {
   clearTimers();
 
-  const ROUNDS = [
-    {
-      title: 'Runda 1/4: Marvel',
-      rows: 7, cols: 6,
-      wheel: ['M', 'J', 'O', 'L', 'N', 'I', 'R', 'G', 'T'],
-      words: [
-        { word: 'MJOLNIR', clue: '🔨 Młot Thora (7)', dir: 'V', r: 0, c: 2, botAllowed: true },
-        { word: 'GROOT',   clue: '🌱 I am... (5)',    dir: 'H', r: 2, c: 0, botAllowed: true }
-      ]
-    },
-    {
-      title: 'Runda 2/4: Grecja, Toruń i Zwierzęta',
-      rows: 7, cols: 7,
-      wheel: ['A', 'M', 'F', 'O', 'R', 'G', 'H', 'E', 'X'],
-      words: [
-        { word: 'AMFORA', clue: '🏺 Greckie naczynie (6)', dir: 'H', r: 1, c: 1, botAllowed: true },
-        { word: 'AGAMA',  clue: '🦎 Brodata jaszczurka (5)', dir: 'V', r: 1, c: 1, botAllowed: true },
-        { word: 'HEX',    clue: '🔥 Toruńskie piekło (3)', dir: 'H', r: 5, c: 3, botAllowed: true }
-      ]
-    },
-    {
-      title: 'Runda 3/4: Ateny i Madagaskar',
-      rows: 8, cols: 6,
-      wheel: ['M', 'A', 'R', 'L', 'E', 'N', 'K', 'P', 'I', 'T'],
-      words: [
-        { word: 'MARLENKA', clue: '🦦 Wydra z Madagaskaru (8)', dir: 'V', r: 0, c: 3, botAllowed: true },
-        { word: 'PITA',     clue: '🥙 Najważniejsze w Atenach (4)', dir: 'H', r: 1, c: 0, botAllowed: true }
-      ]
-    },
-    {
-      title: 'Runda 4/4: Finał Pojedynku!',
-      rows: 3, cols: 8,
-      wheel: ['B', 'Ł', 'A', 'Z', 'E', 'N', 'K'],
-      words: [
-        { word: 'BŁAZENEK', clue: '🐠 Gatunek Nemo (8) — złota litera B!', dir: 'H', r: 1, c: 0, botAllowed: false, keyLetterIdx: 0 }
-      ]
-    }
+  const ROWS = 12;
+  const COLS = 8;
+
+  // Układ zgodny z Twoim arkuszem (12 wierszy x 8 kolumn)
+  const WORDS = [
+    { num: 1, word: 'GROOT',    dir: 'V', r: 0, c: 5, clue: '1. (pionowo) I am...' },
+    { num: 2, word: 'AMFORA',   dir: 'H', r: 2, c: 1, clue: '2. (poziomo) Greckie naczynie' },
+    { num: 3, word: 'AGAMA',    dir: 'V', r: 2, c: 1, clue: '3. (pionowo) Brodata jaszczurka' },
+    { num: 4, word: 'PITA',     dir: 'H', r: 4, c: 3, clue: '4. (poziomo) Najważniejsze w Atenach' },
+    { num: 5, word: 'HEX',      dir: 'V', r: 4, c: 4, clue: '5. (pionowo) Toruńskie piekło' },
+    { num: 6, word: 'MARLENKA', dir: 'H', r: 6, c: 0, clue: '6. (poziomo) Wydra z Madagaskaru' },
+    { num: 7, word: 'BŁAZENEK', dir: 'V', r: 4, c: 7, clue: '7. (pionowo) Gatunek Nemo — złota litera B!' }
   ];
 
-  let rIdx = 0;
-  let scoreYou = 0;
-  let scoreBot = 0;
-  let solvedMap = {}; // word -> 'you' | 'bot'
-  let currentWheel = [];
-  let pickedIndices = [];
-  let botProgress = 0;
-
-  function initRound() {
-    solvedMap = {};
-    pickedIndices = [];
-    botProgress = 0;
-    currentWheel = [...ROUNDS[rIdx].wheel].sort(() => Math.random() - 0.5);
-    renderRound();
-  }
-
-  function renderRound() {
-    const round = ROUNDS[rIdx];
-    const gridData = Array.from({ length: round.rows }, () => Array(round.cols).fill(null));
-
-    round.words.forEach(w => {
-      const owner = solvedMap[w.word] || null;
-      for (let i = 0; i < w.word.length; i++) {
-        const rr = w.dir === 'H' ? w.r : w.r + i;
-        const cc = w.dir === 'H' ? w.c + i : w.c;
-        const existing = gridData[rr][cc];
-        gridData[rr][cc] = {
+  // Budujemy mapę komórek (31 pól do uzupełnienia)
+  const cellsMap = {};
+  WORDS.forEach(w => {
+    for (let i = 0; i < w.word.length; i++) {
+      const rr = w.dir === 'H' ? w.r : w.r + i;
+      const cc = w.dir === 'H' ? w.c + i : w.c;
+      const key = `${rr}_${cc}`;
+      if (!cellsMap[key]) {
+        cellsMap[key] = {
+          r: rr, c: cc,
           char: w.word[i],
-          owner: owner || (existing ? existing.owner : null),
-          isKey: (w.keyLetterIdx === i) || (existing && existing.isKey)
+          owner: null, // 'you' | 'bot'
+          nums: [],
+          isKey: (rr === 4 && cc === 7) // Litera 'B' z BŁAZENEK
         };
       }
-    });
+      if (i === 0) cellsMap[key].nums.push(w.num);
+    }
+  });
 
-    let gridHtml = `<div class="wd-grid" style="grid-template-columns:repeat(${round.cols}, 31px)">`;
-    for (let r = 0; r < round.rows; r++) {
-      for (let c = 0; c < round.cols; c++) {
-        const cell = gridData[r][c];
+  const allKeys = Object.keys(cellsMap);
+  const EXTRA_LETTERS = ['S', 'C', 'D', 'W', 'Y', 'U', 'J'];
+
+  let scoreYou = 0;
+  let scoreBot = 0;
+  let botProgress = 0;
+  let selectedRackIdx = -1;
+  let draggingRackIdx = -1;
+  let rack = generateRack();
+
+  function generateRack() {
+    const unsolvedChars = allKeys
+      .filter(k => !cellsMap[k].owner)
+      .map(k => cellsMap[k].char);
+
+    if (unsolvedChars.length === 0) return [];
+
+    // Wybieramy max 5 potrzebnych liter z planszy + do 2 losowych zmyłek (razem max 7 kafelków)
+    const shuffledNeeded = [...unsolvedChars].sort(() => Math.random() - 0.5);
+    const chosen = shuffledNeeded.slice(0, Math.min(5, shuffledNeeded.length));
+
+    while (chosen.length < 7 && unsolvedChars.length > 0) {
+      const randExtra = EXTRA_LETTERS[Math.floor(Math.random() * EXTRA_LETTERS.length)];
+      chosen.push(randExtra);
+    }
+    return chosen.sort(() => Math.random() - 0.5);
+  }
+
+  function ensurePlayableRack() {
+    const unsolvedSet = new Set(allKeys.filter(k => !cellsMap[k].owner).map(k => cellsMap[k].char));
+    if (unsolvedSet.size === 0) return;
+    // Jeśli żadna litera na dolnym pasku nie pasuje już do pustych pól, odśwież pasek
+    if (!rack.some(ch => unsolvedSet.has(ch))) {
+      rack = generateRack();
+      selectedRackIdx = -1;
+    }
+  }
+
+  function renderCW() {
+    let gridHtml = `<div class="cw-drag-grid" id="cwGrid">`;
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const key = `${r}_${c}`;
+        const cell = cellsMap[key];
         if (!cell) {
-          gridHtml += `<div class="wd-cell void"></div>`;
+          gridHtml += `<div class="cw-cell void"></div>`;
         } else {
-          const stateCls = cell.owner === 'you' ? 'solved-you' : (cell.owner === 'bot' ? 'solved-bot' : 'empty');
+          const st = cell.owner === 'you' ? 'solved-you' : (cell.owner === 'bot' ? 'solved-bot' : 'empty');
           const keyCls = cell.isKey ? 'key-star' : '';
-          gridHtml += `<div class="wd-cell ${stateCls} ${keyCls}">${cell.owner ? cell.char : ''}</div>`;
+          const numHtml = cell.nums.length ? `<span class="cw-num-tag">${cell.nums.join('/')}</span>` : '';
+          gridHtml += `
+            <div class="cw-cell ${st} ${keyCls}" data-key="${key}" onclick="clickCell('${key}')">
+              ${numHtml}
+              ${cell.owner ? cell.char : ''}
+            </div>`;
         }
       }
     }
     gridHtml += `</div>`;
 
-    const cluesHtml = round.words.map(w => {
-      const owner = solvedMap[w.word];
-      const tag = owner === 'you' ? ' ✅ (Ty)' : (owner === 'bot' ? ' 🤖 (Bot)' : '');
-      return `<div class="${owner ? 'done-clue' : ''}">${w.clue}${tag}</div>`;
-    }).join('');
+    const rackHtml = rack.map((ch, idx) => `
+      <div class="rack-tile ${selectedRackIdx === idx ? 'selected-tile' : ''}" data-ridx="${idx}">
+        ${ch}
+      </div>
+    `).join('');
 
-    const previewHtml = pickedIndices.length === 0
-      ? `<span style="color:var(--muted); font-size:0.82rem;">Klikaj litery poniżej, aby ułożyć słowo...</span>`
-      : pickedIndices.map((wIdx, pos) => `<div class="preview-tile" onclick="removeLetterAt(${pos})">${currentWheel[wIdx]}</div>`).join('');
-
-    const wheelHtml = currentWheel.map((ch, idx) => {
-      const used = pickedIndices.includes(idx);
-      return `<button class="wheel-tile ${used ? 'used' : ''}" onclick="pickWheelLetter(${idx})">${ch}</button>`;
+    const cluesHtml = WORDS.map(w => {
+      let wordSolved = true;
+      for (let i = 0; i < w.word.length; i++) {
+        const rr = w.dir === 'H' ? w.r : w.r + i;
+        const cc = w.dir === 'H' ? w.c + i : w.c;
+        if (!cellsMap[`${rr}_${cc}`].owner) wordSolved = false;
+      }
+      return `<div class="${wordSolved ? 'clue-done' : ''}"><strong>${w.clue.split(')')[0]})</strong>${w.clue.split(')')[1]}</div>`;
     }).join('');
 
     document.getElementById('app').innerHTML = `
-      <h2 style="margin:0 0 8px; text-align:center; font-size:1.2rem;">Poziom 3: Pojedynek Słów</h2>
+      <h2 style="margin:0 0 6px; text-align:center; font-size:1.2rem;">Poziom 3: Krzyżówka 1/3</h2>
       <div class="duel-scoreboard">
         <span class="score-you">Ty: ${scoreYou} pkt</span>
-        <span class="round-pill">${round.title}</span>
+        <span class="round-pill">Przeciągnij literę w kratkę</span>
         <span class="score-bot">Bot: ${scoreBot} pkt</span>
       </div>
       <div class="bot-timer-bar"><div class="bot-timer-fill" id="botBar" style="width:${botProgress}%"></div></div>
       ${gridHtml}
-      <div class="wd-clues">${cluesHtml}</div>
-      <div class="word-preview">${previewHtml}</div>
-      <div class="letter-wheel">${wheelHtml}</div>
-      <div class="wd-actions">
-        <button class="btn btn-secondary" onclick="shuffleWheel()">🔀 Przemieszaj</button>
-        <button class="btn btn-secondary" onclick="clearPicked()">⌫ Wyczyść</button>
-      </div>
+      <div class="drag-rack" id="dragRack">${rackHtml}</div>
+      <div class="cw-clues-box">${cluesHtml}</div>
+      <button class="btn btn-gold" onclick="refreshRack()">🔄 Nowe litery na dole</button>
       <button class="btn btn-secondary" onclick="renderMenu()">← Wróć</button>
     `;
+
+    attachCWEvents();
   }
 
-  function checkRoundComplete() {
-    const round = ROUNDS[rIdx];
-    const allSolved = round.words.every(w => solvedMap[w.word]);
-    if (!allSolved) return;
+  window.refreshRack = () => {
+    selectedRackIdx = -1;
+    rack = generateRack();
+    renderCW();
+  };
 
-    clearTimers();
-    setTimeout(() => {
-      if (rIdx < ROUNDS.length - 1) {
-        rIdx++;
-        initRound();
-        startBotTimer();
-      } else {
-        if (scoreYou >= scoreBot) {
-          winLevel(2);
-        } else {
-          alert(`Bot wygrał na punkty (${scoreBot} do ${scoreYou})! Spróbuj jeszcze raz, żeby zdobyć literę B!`);
-          startWordDuel();
-        }
-      }
-    }, 600);
-  }
+  function tryDropLetter(rackIdx, cellKey) {
+    const cell = cellsMap[cellKey];
+    const letter = rack[rackIdx];
+    if (!cell || cell.owner || !letter) return;
 
-  window.pickWheelLetter = (idx) => {
-    if (pickedIndices.includes(idx)) return;
-    pickedIndices.push(idx);
-    const typed = pickedIndices.map(i => currentWheel[i]).join('');
-    const round = ROUNDS[rIdx];
-    const match = round.words.find(w => !solvedMap[w.word] && w.word === typed);
+    if (cell.char === letter) {
+      cell.owner = 'you';
+      scoreYou += 10;
+      rack.splice(rackIdx, 1);
+      selectedRackIdx = -1;
 
-    if (match) {
-      solvedMap[match.word] = 'you';
-      scoreYou += match.word.length * 10;
-      pickedIndices = [];
-      botProgress = 0;
-      renderRound();
-      checkRoundComplete();
+      if (rack.length === 0) rack = generateRack();
+      else ensurePlayableRack();
+
+      renderCW();
+      checkAllSolved();
     } else {
-      renderRound();
+      selectedRackIdx = -1;
+      renderCW();
+      const el = document.querySelector(`.cw-cell[data-key="${cellKey}"]`);
+      if (el) {
+        el.classList.add('wrong-flash');
+        setTimeout(() => el.classList.remove('wrong-flash'), 400);
+      }
+    }
+  }
+
+  // Obsługa również zwykłego kliknięcia (kafelek -> kratka) jako alternatywa dla przeciągania
+  window.clickCell = (cellKey) => {
+    if (selectedRackIdx !== -1) {
+      tryDropLetter(selectedRackIdx, cellKey);
     }
   };
 
-  window.removeLetterAt = (pos) => {
-    pickedIndices.splice(pos, 1);
-    renderRound();
-  };
+  function checkAllSolved() {
+    if (allKeys.every(k => cellsMap[k].owner !== null)) {
+      clearTimers();
+      setTimeout(() => {
+        if (scoreYou >= scoreBot) {
+          winLevel(2);
+        } else {
+          alert(`Bot zdobył więcej punktów (${scoreBot} do ${scoreYou})! Spróbuj jeszcze raz!`);
+          startWordDuel();
+        }
+      }, 450);
+    }
+  }
 
-  window.clearPicked = () => {
-    pickedIndices = [];
-    renderRound();
-  };
+  function getCellKeyFromPoint(x, y) {
+    // Szukamy kratki lekko nad palcem (-45px), żeby palec jej nie zasłaniał
+    const targetY = y - 45;
+    const elements = document.elementsFromPoint(x, targetY);
+    const cellEl = elements.find(el => el.classList && el.classList.contains('cw-cell') && el.classList.contains('empty'));
+    return cellEl ? cellEl.dataset.key : null;
+  }
 
-  window.shuffleWheel = () => {
-    pickedIndices = [];
-    currentWheel.sort(() => Math.random() - 0.5);
-    renderRound();
-  };
+  function attachCWEvents() {
+    const ghost = document.getElementById('letterGhost');
 
+    document.querySelectorAll('.rack-tile').forEach(tileEl => {
+      const rIdx = parseInt(tileEl.dataset.ridx);
+
+      tileEl.addEventListener('click', () => {
+        selectedRackIdx = (selectedRackIdx === rIdx) ? -1 : rIdx;
+        renderCW();
+      });
+
+      const startDrag = (x, y) => {
+        draggingRackIdx = rIdx;
+        ghost.textContent = rack[rIdx];
+        ghost.style.display = 'flex';
+        ghost.style.left = x + 'px';
+        ghost.style.top = y + 'px';
+      };
+
+      tileEl.addEventListener('touchstart', e => {
+        const t = e.touches[0];
+        startDrag(t.clientX, t.clientY);
+      }, { passive: true });
+
+      tileEl.addEventListener('mousedown', e => {
+        startDrag(e.clientX, e.clientY);
+      });
+    });
+
+    const moveDrag = (x, y) => {
+      if (draggingRackIdx === -1) return;
+      ghost.style.left = x + 'px';
+      ghost.style.top = y + 'px';
+
+      document.querySelectorAll('.cw-cell.hover-cell').forEach(el => el.classList.remove('hover-cell'));
+      const hoverKey = getCellKeyFromPoint(x, y);
+      if (hoverKey) {
+        const el = document.querySelector(`.cw-cell[data-key="${hoverKey}"]`);
+        if (el) el.classList.add('hover-cell');
+      }
+    };
+
+    const endDrag = (x, y) => {
+      if (draggingRackIdx === -1) return;
+      const rIdx = draggingRackIdx;
+      draggingRackIdx = -1;
+      ghost.style.display = 'none';
+      document.querySelectorAll('.cw-cell.hover-cell').forEach(el => el.classList.remove('hover-cell'));
+
+      const dropKey = getCellKeyFromPoint(x, y);
+      if (dropKey) {
+        tryDropLetter(rIdx, dropKey);
+      }
+    };
+
+    window.ontouchmove = e => {
+      if (draggingRackIdx !== -1) {
+        e.preventDefault();
+        const t = e.touches[0];
+        moveDrag(t.clientX, t.clientY);
+      }
+    };
+    window.ontouchend = e => {
+      if (draggingRackIdx !== -1) {
+        const t = e.changedTouches[0];
+        endDrag(t.clientX, t.clientY);
+      }
+    };
+    window.onmousemove = e => moveDrag(e.clientX, e.clientY);
+    window.onmouseup = e => endDrag(e.clientX, e.clientY);
+  }
+
+  // Wolny bot: co ~18 sekund odkrywa tylko 1-2 pojedyncze litery (nie rusza kluczowego 'B')
   function startBotTimer() {
     clearTimers();
     activeTimer = setInterval(() => {
-      const round = ROUNDS[rIdx];
-      const botTargets = round.words.filter(w => !solvedMap[w.word] && w.botAllowed);
-      if (botTargets.length === 0) {
-        botProgress = 0;
-        const bar = document.getElementById('botBar');
-        if (bar) bar.style.width = '0%';
-        return;
-      }
+      const available = allKeys.filter(k => !cellsMap[k].owner && !cellsMap[k].isKey);
+      if (available.length === 0) return;
 
-      botProgress += 2; // Bot potrzebuje ~12.5 sekundy na słowo
+      botProgress += 1.4; // ok. 18 sekund na ruch
       const bar = document.getElementById('botBar');
       if (bar) bar.style.width = Math.min(botProgress, 100) + '%';
 
       if (botProgress >= 100) {
         botProgress = 0;
-        const chosen = botTargets[0];
-        solvedMap[chosen.word] = 'bot';
-        scoreBot += chosen.word.length * 10;
-        renderRound();
-        checkRoundComplete();
+        const count = Math.min(available.length, Math.random() < 0.4 ? 2 : 1);
+        for (let i = 0; i < count; i++) {
+          const fresh = allKeys.filter(k => !cellsMap[k].owner && !cellsMap[k].isKey);
+          if (fresh.length === 0) break;
+          const pick = fresh[Math.floor(Math.random() * fresh.length)];
+          cellsMap[pick].owner = 'bot';
+          scoreBot += 10;
+        }
+        ensurePlayableRack();
+        renderCW();
+        checkAllSolved();
       }
     }, 250);
   }
 
-  initRound();
+  renderCW();
   startBotTimer();
 }
 
