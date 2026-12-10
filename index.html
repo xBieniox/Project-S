@@ -331,7 +331,7 @@
   .cm-paytable {
     display: flex; justify-content: space-around; gap: 6px;
     background: rgba(15, 23, 42, 0.65); padding: 10px; border-radius: 12px;
-    border: 1px solid #334155; margin-top: 12px; font-size: 0.76rem; color: var(--muted);
+    border: 1px solid #334155; margin-top: 10px; font-size: 0.76rem; color: var(--muted);
     text-align: center;
   }
   .cm-paytable strong { color: var(--text); display: block; font-size: 0.85rem; }
@@ -1061,15 +1061,16 @@ function startWordDuel() {
 }
 
 // =========================================================================
-// GRA 4: ŚWIĄTECZNY COIN MASTER (3 CHOINKI + REGENERACJA CO 15 MIN)
+// GRA 4: ŚWIĄTECZNY COIN MASTER (3 CHOINKI + SKLEPIK 500 MONET = 5 SPINÓW)
 // =========================================================================
 function startSlotMachine() {
   clearTimers();
   const SYMBOLS = ['🎄', '⚡', '🎁', '🪙', '⭐', '🍪'];
-  const COOLDOWN_MS = 15 * 60 * 1000; // 15 minut w milisekundach
+  const COOLDOWN_MS = 15 * 60 * 1000;
   const PACK_SIZE = 15;
+  const SPIN_COST_COINS = 500;
+  const SPIN_PACK_BOUGHT = 5;
 
-  // Odczyt lub inicjalizacja zapisanego stanu spinów i timera regeneracji
   let slotData = {
     spinsLeft: PACK_SIZE,
     coins: 0,
@@ -1078,14 +1079,14 @@ function startSlotMachine() {
   };
 
   try {
-    const raw = JSON.parse(localStorage.getItem('xmasSlots_v1'));
+    const raw = JSON.parse(localStorage.getItem('xmasSlots_v2'));
     if (raw && typeof raw.spinsLeft === 'number') {
       slotData = raw;
     }
   } catch (e) {}
 
   function saveSlotData() {
-    localStorage.setItem('xmasSlots_v1', JSON.stringify(slotData));
+    localStorage.setItem('xmasSlots_v2', JSON.stringify(slotData));
   }
 
   function checkRegen() {
@@ -1101,7 +1102,7 @@ function startSlotMachine() {
   checkRegen();
 
   let isSpinning = false;
-  let reels = ['🎁', '🎄', '⭐'];
+  let reels = ['🎁', '🍪', '⭐'];
   let bannerMsg = 'Zakręć i traf 3 choinki 🎄🎄🎄, aby wygrać literę!';
   let won = false;
 
@@ -1117,6 +1118,7 @@ function startSlotMachine() {
     checkRegen();
     const winCls = won ? 'win-glow' : '';
     const isCoolingDown = slotData.spinsLeft <= 0 && !won;
+    const canBuySpins = slotData.coins >= SPIN_COST_COINS && !isSpinning && !won;
 
     let actionAreaHtml = '';
     if (isCoolingDown) {
@@ -1128,7 +1130,7 @@ function startSlotMachine() {
       actionAreaHtml = `
         <div class="cm-cooldown-box">
           <div style="font-size:0.85rem; color:var(--muted);">⚡ Skończyły się zakręcenia!</div>
-          <div style="font-size:0.82rem; color:var(--text); margin-top:2px;">Nowa paczka +${PACK_SIZE} spinów odnowi się za:</div>
+          <div style="font-size:0.82rem; color:var(--text); margin-top:2px;">Darmowa paczka +${PACK_SIZE} spinów odnowi się za:</div>
           <div class="cm-timer-digits" id="regenCountdown">${formatRemainingTime(leftMs)}</div>
         </div>
       `;
@@ -1163,10 +1165,14 @@ function startSlotMachine() {
 
       ${actionAreaHtml}
 
+      <button class="btn btn-gold" onclick="buySpins()" ${!canBuySpins ? 'disabled' : ''}>
+        🛒 Kup +${SPIN_PACK_BOUGHT} zakręceń (${SPIN_COST_COINS} 🪙)
+      </button>
+
       <div class="cm-paytable">
         <div><strong>🎄 🎄 🎄</strong>Ukryta litera #4!</div>
         <div><strong>⚡ ⚡ ⚡</strong>+2 zakręcenia</div>
-        <div><strong>🎁 / 🪙 / ⭐</strong>Bonus monet</div>
+        <div><strong>🎁 / 🪙 / ⭐</strong>+200 monet</div>
       </div>
 
       <button class="btn btn-secondary" onclick="renderMenu()">← Wróć</button>
@@ -1187,6 +1193,16 @@ function startSlotMachine() {
     }
   }
 
+  window.buySpins = () => {
+    if (slotData.coins < SPIN_COST_COINS || isSpinning || won) return;
+    slotData.coins -= SPIN_COST_COINS;
+    slotData.spinsLeft += SPIN_PACK_BOUGHT;
+    slotData.regenAt = null;
+    saveSlotData();
+    bannerMsg = `🛒 Kupiono +${SPIN_PACK_BOUGHT} zakręceń za ${SPIN_COST_COINS} monet!`;
+    renderSlots();
+  };
+
   window.spinMachine = () => {
     if (isSpinning || slotData.spinsLeft <= 0 || won) return;
 
@@ -1203,28 +1219,27 @@ function startSlotMachine() {
     document.getElementById('spinsCount').textContent = slotData.spinsLeft;
     document.getElementById('cmBanner').textContent = 'Kręcimy... 🍀';
 
-    // Mniejsza szansa na 3 choinki (start ~2.5%, powoli rośnie, gwarantowana na 45. próbie)
-    const jackpotChance = Math.min(0.025 + slotData.totalAttempts * 0.005, 0.25);
-    const isJackpot = (slotData.totalAttempts >= 45) || (Math.random() < jackpotChance);
+    // Bardzo mała, stała szansa na 3 choinki: 1.5% (gwarancja dopiero przy 75. próbie)
+    const isJackpot = (slotData.totalAttempts >= 75) || (Math.random() < 0.015);
 
     let outcome = [];
     if (isJackpot) {
       outcome = ['🎄', '🎄', '🎄'];
     } else {
       const roll = Math.random();
-      if (roll < 0.07) {
-        // Rzadkie 3x Energia (+2 zakręcenia)
+      if (roll < 0.05) {
+        // 5% szans na 3x Energia (+2 zakręcenia)
         outcome = ['⚡', '⚡', '⚡'];
-      } else if (roll < 0.16) {
-        // 2x Choinka na podkręcenie emocji (bez darmowego spina)
+      } else if (roll < 0.13) {
+        // 8% szans na 2x Choinka (podkręcenie napięcia)
         const other = SYMBOLS.filter(s => s !== '🎄')[Math.floor(Math.random() * 5)];
         outcome = ['🎄', '🎄', other];
-      } else if (roll < 0.30) {
-        // 3x Prezent / Moneta / Gwiazdka / Piernik
+      } else if (roll < 0.36) {
+        // 23% szans na 3x Prezent / Moneta / Gwiazdka / Piernik (+200 monet)
         const prizeSym = ['🎁', '🪙', '⭐', '🍪'][Math.floor(Math.random() * 4)];
         outcome = [prizeSym, prizeSym, prizeSym];
       } else {
-        // ~70% szans na zwykły nietrafiony układ (przegrana)
+        // ~64% szans na pusty przelot (przegraną)
         do {
           outcome = [
             SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
@@ -1293,8 +1308,8 @@ function startSlotMachine() {
       } else if (outcome[0] === '🎄' && outcome[1] === '🎄') {
         bannerMsg = '😱 O włos! Zabrakło trzeciej choinki!';
       } else if (outcome[0] === outcome[1] && outcome[1] === outcome[2]) {
-        slotData.coins += 250;
-        bannerMsg = `✨ +250 monet za trzy ${outcome[0]}!`;
+        slotData.coins += 200;
+        bannerMsg = `✨ +200 monet za trzy ${outcome[0]}!`;
       } else {
         bannerMsg = 'Pudło! Spróbuj jeszcze raz!';
       }
