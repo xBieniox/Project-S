@@ -23,7 +23,7 @@
     min-height: 100vh;
     display: flex; flex-direction: column; align-items: center;
   }
-  h1 { margin: 8px 0 4px; font-size: 1.5rem; text-align: center; cursor: pointer; }
+  h1 { margin: 8px 0 4px; font-size: 1.5rem; text-align: center; }
   .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; text-align: center; }
 
   /* Pasek zdobytych liter */
@@ -44,7 +44,7 @@
     transform: scale(1.05);
   }
 
-  /* Karta główna */
+  /* Kontener główny */
   .container {
     width: 100%; max-width: 420px;
     background: var(--card); border-radius: 20px;
@@ -52,7 +52,7 @@
     border: 1px solid rgba(255,255,255,0.08);
   }
 
-  /* Menu poziomów */
+  /* Kafelek poziomu */
   .level-card {
     display: flex; align-items: center; justify-content: space-between;
     background: rgba(15, 23, 42, 0.6); padding: 14px 16px;
@@ -60,22 +60,20 @@
     cursor: pointer; transition: 0.2s;
   }
   .level-card:active { transform: scale(0.98); }
-  .level-card.locked { opacity: 0.55; cursor: not-allowed; }
   .level-card.completed { border-color: var(--green); }
   .level-info h3 { margin: 0 0 4px; font-size: 1.05rem; }
   .level-info p { margin: 0; font-size: 0.8rem; color: var(--muted); }
   .badge {
-    padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: bold;
+    padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: bold;
   }
   .badge-open { background: var(--accent); color: white; }
   .badge-done { background: var(--green); color: #064e3b; }
-  .badge-lock { background: #334155; color: var(--muted); }
 
   /* Przyciski */
   .btn {
     width: 100%; padding: 14px; border: none; border-radius: 12px;
     font-size: 1rem; font-weight: 700; cursor: pointer;
-    background: var(--accent); color: white; margin-top: 12px;
+    background: var(--accent); color: white; margin-top: 14px;
     transition: 0.2s;
   }
   .btn:active { transform: scale(0.97); }
@@ -84,89 +82,52 @@
 
   /* GRA 1: SUDOKU 4x4 */
   .sudoku-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
-    max-width: 260px; margin: 16px auto; background: #475569; padding: 4px; border-radius: 10px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    max-width: 270px; margin: 16px auto; background: #475569; padding: 6px; border-radius: 12px;
   }
   .sudoku-cell {
+    position: relative;
     aspect-ratio: 1; background: #0f172a; color: white;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.4rem; font-weight: bold; border-radius: 6px; cursor: pointer;
+    font-size: 1.5rem; font-weight: bold; border-radius: 8px; cursor: pointer;
+    transition: 0.15s;
   }
-  .sudoku-cell.fixed { background: #1e293b; color: var(--muted); cursor: default; }
-  .sudoku-cell.selected { outline: 2px solid var(--gold); background: rgba(245,158,11,0.2); }
+  .sudoku-cell.fixed { background: #1e293b; color: #94a3b8; cursor: default; }
+  .sudoku-cell.selected { outline: 2px solid var(--gold); background: rgba(245, 158, 11, 0.25); }
+  .sudoku-cell.same-num { background: rgba(59, 130, 246, 0.2); }
   .sudoku-cell.star::after {
-    content: "★"; position: absolute; font-size: 0.65rem; color: var(--gold);
-    transform: translate(16px, -16px);
+    content: "★"; position: absolute; top: 3px; right: 5px;
+    font-size: 0.7rem; color: var(--gold);
   }
-  .numpad { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+  /* Grubsze obramowanie dzielące kwadraty 2x2 */
+  .sudoku-cell:nth-child(2), .sudoku-cell:nth-child(6),
+  .sudoku-cell:nth-child(10), .sudoku-cell:nth-child(14) { margin-right: 4px; }
+  .sudoku-cell:nth-child(5), .sudoku-cell:nth-child(6),
+  .sudoku-cell:nth-child(7), .sudoku-cell:nth-child(8) { margin-top: 4px; }
+
+  .numpad { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
   .num-btn {
-    width: 52px; height: 52px; border-radius: 12px; border: none;
+    width: 48px; height: 48px; border-radius: 12px; border: none;
     background: #334155; color: white; font-size: 1.3rem; font-weight: bold; cursor: pointer;
   }
+  .num-btn:active { background: var(--gold); color: #0f172a; }
+  .num-btn.clear { background: #475569; font-size: 1rem; }
 
-  /* GRA 2: BLOCK BLAST (6x6 uproszczony) */
-  .bb-board {
-    display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px;
-    max-width: 280px; margin: 12px auto; background: #0f172a; padding: 6px; border-radius: 10px;
-  }
-  .bb-cell {
-    aspect-ratio: 1; background: #1e293b; border-radius: 4px; transition: 0.15s;
-  }
-  .bb-cell.filled { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: inset 0 0 4px rgba(255,255,255,0.4); }
-  .bb-cell.preview { background: rgba(59, 130, 246, 0.4); }
-  .bb-pieces { display: flex; justify-content: space-around; align-items: center; margin-top: 16px; min-height: 70px; }
-  .bb-piece {
-    display: grid; gap: 2px; padding: 8px; border-radius: 8px; background: rgba(255,255,255,0.05);
-    cursor: pointer; border: 2px solid transparent;
-  }
-  .bb-piece.active { border-color: var(--gold); background: rgba(245,158,11,0.15); }
-  .bb-mini { width: 16px; height: 16px; border-radius: 3px; background: #3b82f6; }
-  .bb-mini.empty { background: transparent; }
-
-  /* GRA 3 i 5: KRZYŻÓWKA */
-  .cw-row { display: flex; align-items: center; margin-bottom: 10px; gap: 8px; }
-  .cw-num { width: 20px; font-weight: bold; color: var(--gold); font-size: 0.9rem; }
-  .cw-inputs { display: flex; gap: 4px; flex-wrap: wrap; }
-  .cw-box {
-    width: 32px; height: 36px; text-align: center; font-size: 1.1rem; font-weight: bold;
-    text-transform: uppercase; border-radius: 6px; border: 1px solid #475569;
-    background: #0f172a; color: white; padding: 0;
-  }
-  .cw-box.highlight { border: 2px solid var(--gold); background: rgba(245,158,11,0.15); }
-  .cw-clues { font-size: 0.85rem; color: var(--muted); margin-top: 12px; line-height: 1.5; }
-
-  /* GRA 4: KOŁO FORTUNY */
-  .wheel-wrap { position: relative; width: 250px; height: 250px; margin: 16px auto; }
-  .wheel-pointer {
-    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-    width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent;
-    border-top: 22px solid var(--gold); z-index: 10;
-  }
-  canvas#wheelCanvas { width: 100%; height: 100%; border-radius: 50%; transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
-
-  /* FINAŁ ANAGRAM */
-  .anagram-pool, .anagram-target { display: flex; gap: 8px; justify-content: center; margin: 16px 0; }
-  .ana-btn {
-    width: 48px; height: 54px; border-radius: 12px; border: 2px solid var(--gold);
-    background: #0f172a; color: var(--gold); font-size: 1.5rem; font-weight: bold; cursor: pointer;
-  }
-  .ana-btn:disabled { opacity: 0.25; cursor: default; }
-
-  /* Modal / Ekran wygranej */
+  /* Okienko wygranej */
   .modal {
     position: fixed; inset: 0; background: rgba(0,0,0,0.85);
     display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
   }
   .modal-box {
-    background: var(--card); padding: 24px; border-radius: 20px; max-width: 380px;
+    background: var(--card); padding: 24px; border-radius: 20px; max-width: 360px; width: 100%;
     text-align: center; border: 2px solid var(--gold);
   }
-  .big-letter { font-size: 4rem; font-weight: 900; color: var(--gold); margin: 10px 0; }
+  .big-letter { font-size: 4.5rem; font-weight: 900; color: var(--gold); margin: 10px 0; }
 </style>
 </head>
 <body>
 
-  <h1 id="mainTitle">🎄 Świąteczna Misja 🎄</h1>
+  <h1>🎄 Świąteczna Misja 🎄</h1>
   <div class="subtitle">Zdobądź 5 ukrytych liter, aby odkryć prezent!</div>
 
   <div class="letters-bar" id="lettersBar"></div>
@@ -175,90 +136,37 @@
 
   <div class="modal" id="rewardModal">
     <div class="modal-box">
-      <h2 id="modalTitle">Brawo!</h2>
-      <p id="modalText">Odblokowałaś kolejną literę:</p>
+      <h2>Brawo! 🎉</h2>
+      <p style="color:var(--muted);">Odblokowałaś pierwszą ukrytą literę:</p>
       <div class="big-letter" id="modalLetter"></div>
-      <button class="btn btn-gold" onclick="closeModal()">Super, wracam do mapy!</button>
+      <button class="btn btn-gold" onclick="closeModal()">Super! Zapisz literę</button>
     </div>
   </div>
 
 <script>
-// =========================================================================
-// ⚙️ KONFIGURACJA GRY - TUTAJ WPISZ SWOJE DATY, HASŁA I WIADOMOŚĆ FINAŁOWĄ
-// =========================================================================
-const CONFIG = {
-  // Kolejność liter zdobywanych w dniach 1-5 (razem tworzą słowo BILET)
-  lettersOrder: ['L', 'T', 'B', 'E', 'I'],
-  finalWord: 'BILET',
+const LETTERS = ['L', 'T', 'B', 'E', 'I'];
 
-  // Daty odblokowania poziomów (Format: RRRR-MM-DD)
-  unlockDates: [
-    '2026-12-20', // Dzień 1: Sudoku
-    '2026-12-21', // Dzień 2: Block Blast
-    '2026-12-22', // Dzień 3: Krzyżówka 1
-    '2026-12-23', // Dzień 4: Koło Fortuny
-    '2026-12-24'  // Dzień 5: Krzyżówka Koncertowa
-  ],
-
-  // POZIOM 3: Krzyżówka nr 1 (W jedno z haseł musi wchodzić litera 'B' - indeks zaznaczamy w highlightIdx licząc od 0)
-  crossword1: [
-    { word: 'KOT',   highlightIdx: -1, clue: '1. Nasze ulubione mruczące zwierzę' },
-    { word: 'KAWA',  highlightIdx: -1, clue: '2. Poranny napój bez którego nie wstajesz' },
-    { word: 'BAJKA', highlightIdx: 0,  clue: '3. Nasz wspólny wieczór z filmem animowanym (1. litera to klucz!)' },
-    { word: 'ZIMA',  highlightIdx: -1, clue: '4. Najbardziej śnieżna pora roku' }
-  ],
-
-  // POZIOM 5: Krzyżówka koncertowa (W jedno z haseł musi wchodzić litera 'I')
-  crossword2: [
-    { word: 'SCENA',   highlightIdx: -1, clue: '1. Tam stoją artyści podczas występu' },
-    { word: 'GITARA',  highlightIdx: 1,  clue: '2. Instrument strunowy (2. litera to klucz!)' },
-    { word: 'MUZYKA',  highlightIdx: -1, clue: '3. Łagodzi obyczaje' },
-    { word: 'REFLEKTOR', highlightIdx: -1, clue: '4. Świeci na gwiazdę wieczoru' }
-  ],
-
-  // Tekst po ułożeniu słowa BILET na samym końcu:
-  finalPrizeTitle: '🎉 NIESPODZIANKA! 🎉',
-  finalPrizeHTML: `
-    <p style="font-size:1.1rem; line-height:1.5;">
-      Wygrałaś zaproszenie na koncert:<br>
-      <strong style="color:#f59e0b; font-size:1.3rem;">[WPISZ NAZWĘ ZESPOŁU / ARTYSTY]</strong>
-    </p>
-    <p style="color:#cbd5e1; font-size:0.95rem;">
-      📅 Data: <strong>[WPISZ DATĘ]</strong><br>
-      📍 Miejsce: <strong>[WPISZ MIASTO / KLUB]</strong>
-    </p>
-    <div style="background:rgba(245,158,11,0.15); border:1px solid #f59e0b; padding:12px; border-radius:12px; margin-top:14px;">
-      🎁 Twój fizyczny bilet czeka już w kopercie pod choinką! Kocham Cię ❤️
-    </div>
-  `
+let state = {
+  completed: [false, false, false, false, false]
 };
-// =========================================================================
 
-let state = JSON.parse(localStorage.getItem('xmasQuest2026')) || {
-  completed: [false, false, false, false, false],
-  solvedFinal: false
-};
-let devMode = false;
-let titleClicks = 0;
-
-document.getElementById('mainTitle').addEventListener('click', () => {
-  titleClicks++;
-  if (titleClicks >= 5) {
-    devMode = true;
-    alert('🔓 Tryb testowy włączony! Wszystkie dni są teraz odblokowane.');
-    renderMenu();
+// Wczytaj zapisany postęp, jeśli istnieje
+try {
+  const saved = JSON.parse(localStorage.getItem('xmasQuest_v1'));
+  if (saved && Array.isArray(saved.completed)) {
+    state = saved;
   }
-});
+} catch (e) {}
 
 function saveState() {
-  localStorage.setItem('xmasQuest2026', JSON.stringify(state));
+  localStorage.setItem('xmasQuest_v1', JSON.stringify(state));
   renderLettersBar();
 }
 
 function renderLettersBar() {
   const bar = document.getElementById('lettersBar');
   bar.innerHTML = '';
-  CONFIG.lettersOrder.forEach((letter, idx) => {
+  LETTERS.forEach((letter, idx) => {
     const slot = document.createElement('div');
     slot.className = 'letter-slot' + (state.completed[idx] ? ' unlocked' : '');
     slot.textContent = state.completed[idx] ? letter : '?';
@@ -266,71 +174,25 @@ function renderLettersBar() {
   });
 }
 
-function isLevelUnlocked(idx) {
-  if (devMode) return true;
-  const today = new Date();
-  const unlock = new Date(CONFIG.unlockDates[idx] + 'T00:00:00');
-  return today >= unlock;
-}
-
-function formatDatePL(dateStr) {
-  const [y, m, d] = dateStr.split('-');
-  return `${d}.${m}`;
-}
-
-function winLevel(idx) {
-  state.completed[idx] = true;
-  saveState();
-  document.getElementById('modalLetter').textContent = CONFIG.lettersOrder[idx];
-  document.getElementById('rewardModal').style.display = 'flex';
-}
-
-function closeModal() {
-  document.getElementById('rewardModal').style.display = 'none';
-  renderMenu();
-}
-
-// =========================================================================
-// MENU GŁÓWNE
-// =========================================================================
 function renderMenu() {
   renderLettersBar();
   const app = document.getElementById('app');
-  const games = [
-    { name: 'Dzień 1: Mini Sudoku', desc: 'Uzupełnij brakujące cyfry 1–4', fn: startSudoku },
-    { name: 'Dzień 2: Block Blast', desc: 'Zdobądź 60 punktów układając klocki', fn: startBlockBlast },
-    { name: 'Dzień 3: Nasza Krzyżówka', desc: 'Odgadnij hasła i odkryj literę', fn: () => startCrossword(CONFIG.crossword1, 2) },
-    { name: 'Dzień 4: Koło Fortuny', desc: 'Zakręć kołem i wylosuj literę', fn: startWheel },
-    { name: 'Dzień 5: Finałowa Krzyżówka', desc: 'Muzyczna zagadka na wielki finał', fn: () => startCrossword(CONFIG.crossword2, 4) }
-  ];
+  const done = state.completed[0];
 
-  let html = '';
-  games.forEach((g, idx) => {
-    const unlocked = isLevelUnlocked(idx);
-    const done = state.completed[idx];
-    let badge = `<span class="badge badge-lock">🔒 ${formatDatePL(CONFIG.unlockDates[idx])}</span>`;
-    if (done) badge = `<span class="badge badge-done">✓ Litera: ${CONFIG.lettersOrder[idx]}</span>`;
-    else if (unlocked) badge = `<span class="badge badge-open">Graj ▶</span>`;
-
-    html += `
-      <div class="level-card ${!unlocked && !done ? 'locked' : ''} ${done ? 'completed' : ''}"
-           onclick="${unlocked || done ? `openLevel(${idx})` : `lockedAlert('${formatDatePL(CONFIG.unlockDates[idx])}')`}">
-        <div class="level-info">
-          <h3>${g.name}</h3>
-          <p>${g.desc}</p>
-        </div>
-        ${badge}
+  app.innerHTML = `
+    <div class="level-card ${done ? 'completed' : ''}" onclick="startSudoku()">
+      <div class="level-info">
+        <h3>Poziom 1: Mini Sudoku</h3>
+        <p>Uzupełnij brakujące cyfry 1–4</p>
       </div>
-    `;
-  });
-
-  if (state.completed.every(Boolean)) {
-    html += `<button class="btn btn-gold" onclick="startAnagram()">✨ UŁÓŻ HASŁO FINAŁOWE ✨</button>`;
-  }
-
-  app.innerHTML = html;
-  window.openLevel = (idx) => games[idx].fn();
-  window.lockedAlert = (d) => alert(`Cierpliwości! To okienko otworzy się dopiero ${d} 🎄`);
+      <span class="badge ${done ? 'badge-done' : 'badge-open'}">
+        ${done ? '✓ Litera: ' + LETTERS[0] : 'Graj ▶'}
+      </span>
+    </div>
+    <p style="text-align:center; color:var(--muted); font-size:0.8rem; margin-top:16px;">
+      Kolejne poziomy dodamy po przetestowaniu Sudoku!
+    </p>
+  `;
 }
 
 // =========================================================================
@@ -353,144 +215,78 @@ function startSudoku() {
   let selected = -1;
 
   function draw() {
+    const selectedVal = selected !== -1 ? board[selected] : 0;
     let gridHtml = '<div class="sudoku-grid">';
+
     board.forEach((val, i) => {
       const isFixed = initial[i] !== 0;
-      const isStar = i === 5; // pole z gwiazdką
-      gridHtml += `<div class="sudoku-cell ${isFixed ? 'fixed' : ''} ${selected === i ? 'selected' : ''} ${isStar ? 'star' : ''}"
-                        onclick="${isFixed ? '' : `selSudoku(${i})`}">${val || ''}</div>`;
+      const isStar = i === 6; // Pole z gwiazdką (do uzupełnienia przez gracza)
+      const isSame = selectedVal !== 0 && val === selectedVal && selected !== i;
+
+      gridHtml += `
+        <div class="sudoku-cell ${isFixed ? 'fixed' : ''} ${selected === i ? 'selected' : ''} ${isSame ? 'same-num' : ''} ${isStar ? 'star' : ''}"
+             onclick="${isFixed ? '' : `selSudoku(${i})`}">
+          ${val || ''}
+        </div>
+      `;
     });
     gridHtml += '</div>';
 
     document.getElementById('app').innerHTML = `
-      <h2 style="margin-top:0;text-align:center;">Poziom 1: Sudoku</h2>
-      <p style="text-align:center;color:var(--muted);font-size:0.85rem;">Wpisz cyfry 1–4 tak, aby nie powtarzały się w żadnym rzędzie, kolumnie ani kwadracie 2x2.</p>
+      <h2 style="margin-top:0; text-align:center;">Poziom 1: Sudoku</h2>
+      <p style="text-align:center; color:var(--muted); font-size:0.85rem; line-height:1.4;">
+        Kliknij puste pole i wpisz cyfrę <strong>1–4</strong> tak, aby nie powtarzała się w żadnym rzędzie, kolumnie ani kwadracie 2x2.
+      </p>
       ${gridHtml}
       <div class="numpad">
-        ${[1,2,3,4].map(n => `<button class="num-btn" onclick="putSudoku(${n})">${n}</button>`).join('')}
+        <button class="num-btn" onclick="putSudoku(1)">1</button>
+        <button class="num-btn" onclick="putSudoku(2)">2</button>
+        <button class="num-btn" onclick="putSudoku(3)">3</button>
+        <button class="num-btn" onclick="putSudoku(4)">4</button>
+        <button class="num-btn clear" onclick="putSudoku(0)">⌫</button>
       </div>
       <button class="btn" onclick="checkSudoku()">Sprawdź rozwiązanie</button>
       <button class="btn btn-secondary" onclick="renderMenu()">← Wróć</button>
     `;
   }
 
-  window.selSudoku = (i) => { selected = i; draw(); };
-  window.putSudoku = (n) => { if (selected !== -1) { board[selected] = n; draw(); } };
-  window.checkSudoku = () => {
-    if (board.every((v, i) => v === solution[i])) winLevel(0);
-    else alert('Coś się jeszcze nie zgadza – sprawdź powtarzające się cyfry!');
-  };
-  draw();
-}
-
-// =========================================================================
-// GRA 2: BLOCK BLAST (6x6)
-// =========================================================================
-function startBlockBlast() {
-  const SIZE = 6;
-  const TARGET_SCORE = 60;
-  let grid = Array(SIZE * SIZE).fill(0);
-  let score = 0;
-  const shapes = [
-    [[1,1],[1,1]],     // kwadrat 2x2
-    [[1,1,1]],         // linia 3
-    [[1],[1],[1]],     // pion 3
-    [[1,0],[1,1]],     // L-ka
-    [[1,1]]            // klocek 2
-  ];
-  let hand = [shapes[0], shapes[1], shapes[3]];
-  let activeIdx = 0;
-
-  function draw() {
-    let boardHtml = '<div class="bb-board">';
-    for (let i = 0; i < SIZE * SIZE; i++) {
-      boardHtml += `<div class="bb-cell ${grid[i] ? 'filled' : ''}" onclick="placeBB(${i})"></div>`;
-    }
-    boardHtml += '</div>';
-
-    let handHtml = '<div class="bb-pieces">';
-    hand.forEach((sh, idx) => {
-      if (!sh) { handHtml += '<div style="width:50px;"></div>'; return; }
-      const cols = sh[0].length;
-      handHtml += `<div class="bb-piece ${activeIdx === idx ? 'active' : ''}" style="grid-template-columns:repeat(${cols},1fr)" onclick="selectBB(${idx})">`;
-      sh.forEach(row => row.forEach(c => {
-        handHtml += `<div class="bb-mini ${c ? '' : 'empty'}"></div>`;
-      }));
-      handHtml += '</div>';
-    });
-    handHtml += '</div>';
-
-    document.getElementById('app').innerHTML = `
-      <h2 style="margin-top:0;text-align:center;">Poziom 2: Block Blast</h2>
-      <div style="text-align:center;font-weight:bold;color:var(--gold);">Wynik: ${score} / ${TARGET_SCORE} pkt</div>
-      <p style="text-align:center;color:var(--muted);font-size:0.8rem;">Wybierz klocek na dole i kliknij pole na planszy, gdzie ma trafić lewy górny róg klocka.</p>
-      ${boardHtml}
-      ${handHtml}
-      <button class="btn btn-secondary" onclick="startBlockBlast()">Resetuj planszę</button>
-      <button class="btn btn-secondary" onclick="renderMenu()">← Wróć</button>
-    `;
-  }
-
-  window.selectBB = (idx) => { activeIdx = idx; draw(); };
-  window.placeBB = (pos) => {
-    const sh = hand[activeIdx];
-    if (!sh) return;
-    const r0 = Math.floor(pos / SIZE), c0 = pos % SIZE;
-    // Sprawdź czy się mieści
-    for (let r = 0; r < sh.length; r++) {
-      for (let c = 0; c < sh[0].length; c++) {
-        if (sh[r][c]) {
-          if (r0 + r >= SIZE || c0 + c >= SIZE || grid[(r0 + r) * SIZE + (c0 + c)]) return;
-        }
-      }
-    }
-    // Wstaw klocek
-    let placedCells = 0;
-    for (let r = 0; r < sh.length; r++) {
-      for (let c = 0; c < sh[0].length; c++) {
-        if (sh[r][c]) { grid[(r0 + r) * SIZE + (c0 + c)] = 1; placedCells++; }
-      }
-    }
-    score += placedCells * 5;
-    hand[activeIdx] = null;
-    if (hand.every(x => x === null)) {
-      hand = [0,1,2].map(() => shapes[Math.floor(Math.random() * shapes.length)]);
-    }
-    activeIdx = hand.findIndex(x => x !== null);
-
-    // Zbijanie pełnych wierszy i kolumn
-    let rowsToClear = [], colsToClear = [];
-    for (let r = 0; r < SIZE; r++) {
-      if ([0,1,2,3,4,5].every(c => grid[r * SIZE + c])) rowsToClear.push(r);
-    }
-    for (let c = 0; c < SIZE; c++) {
-      if ([0,1,2,3,4,5].every(r => grid[r * SIZE + c])) colsToClear.push(c);
-    }
-    rowsToClear.forEach(r => { for (let c = 0; c < SIZE; c++) grid[r * SIZE + c] = 0; score += 20; });
-    colsToClear.forEach(c => { for (let r = 0; r < SIZE; r++) grid[r * SIZE + c] = 0; score += 20; });
-
+  window.selSudoku = (i) => {
+    selected = i;
     draw();
-    if (score >= TARGET_SCORE) setTimeout(() => winLevel(1), 300);
   };
+
+  window.putSudoku = (n) => {
+    if (selected !== -1) {
+      board[selected] = n;
+      draw();
+    }
+  };
+
+  window.checkSudoku = () => {
+    if (board.includes(0)) {
+      alert('Uzupełnij najpierw wszystkie puste pola!');
+      return;
+    }
+    if (board.every((v, i) => v === solution[i])) {
+      state.completed[0] = true;
+      saveState();
+      document.getElementById('modalLetter').textContent = LETTERS[0];
+      document.getElementById('rewardModal').style.display = 'flex';
+    } else {
+      alert('Coś się jeszcze nie zgadza – sprawdź, czy żadna cyfra się nie powtarza!');
+    }
+  };
+
   draw();
 }
 
-// =========================================================================
-// GRA 3 i 5: KRZYŻÓWKA
-// =========================================================================
-function startCrossword(data, levelIdx) {
-  let html = `<h2 style="margin-top:0;text-align:center;">Poziom ${levelIdx + 1}: Krzyżówka</h2>`;
-  data.forEach((item, rIdx) => {
-    html += `<div class="cw-row"><div class="cw-num">${rIdx + 1}.</div><div class="cw-inputs">`;
-    for (let i = 0; i < item.word.length; i++) {
-      const isKey = i === item.highlightIdx;
-      html += `<input class="cw-box ${isKey ? 'highlight' : ''}" maxlength="1" data-r="${rIdx}" data-c="${i}" oninput="nextCw(this)">`;
-    }
-    html += `</div></div>`;
-  });
-  html += `<div class="cw-clues">${data.map(d => `<div>${d.clue}</div>`).join('')}</div>`;
-  html += `<button class="btn" onclick="checkCw()">Sprawdź hasła</button>`;
-  html += `<button class="btn btn-secondary" onclick="renderMenu()">← Wróć</button>`;
-  document.getElementById('app').innerHTML = html;
+function closeModal() {
+  document.getElementById('rewardModal').style.display = 'none';
+  renderMenu();
+}
 
-  window.nextCw = (e
+// Start
+renderMenu();
+</script>
+</body>
+</html>
