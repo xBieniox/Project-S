@@ -11,6 +11,7 @@
     --accent: #ef4444;
     --gold: #f59e0b;
     --green: #10b981;
+    --blue: #38bdf8;
     --text: #f8fafc;
     --muted: #94a3b8;
   }
@@ -134,7 +135,6 @@
   .c-blue { background: linear-gradient(135deg, #38bdf8, #0284c7); box-shadow: inset 0 0 3px rgba(255,255,255,0.35); }
   .c-purple { background: linear-gradient(135deg, #c084fc, #7e22ce); box-shadow: inset 0 0 3px rgba(255,255,255,0.35); }
   .c-orange { background: linear-gradient(135deg, #fb923c, #ea580c); box-shadow: inset 0 0 3px rgba(255,255,255,0.35); }
-  
   .bb-cell.preview-ok { background: rgba(16, 185, 129, 0.55) !important; outline: 1px solid #10b981; }
   .bb-cell.preview-bad { background: rgba(239, 68, 68, 0.45) !important; }
 
@@ -158,6 +158,77 @@
     transform: translate(-50%, -125%); opacity: 0.92;
   }
   #dragGhost .bb-mini { width: 32px; height: 32px; border-radius: 5px; }
+
+  /* GRA 3: POJEDYNEK SŁÓW (KRZYŻÓWKA MOBILNA) */
+  .duel-scoreboard {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #0f172a; padding: 10px 14px; border-radius: 12px;
+    border: 1px solid #334155; margin-bottom: 8px;
+  }
+  .score-you { color: var(--green); font-weight: 800; font-size: 1rem; }
+  .score-bot { color: var(--blue); font-weight: 800; font-size: 1rem; }
+  .round-pill {
+    background: #334155; padding: 3px 10px; border-radius: 20px;
+    font-size: 0.78rem; font-weight: bold; color: var(--gold);
+  }
+  .bot-timer-bar {
+    width: 100%; height: 4px; background: #0f172a; border-radius: 4px;
+    overflow: hidden; margin-bottom: 10px;
+  }
+  .bot-timer-fill {
+    height: 100%; background: var(--blue); width: 0%; transition: width 0.25s linear;
+  }
+  .wd-grid {
+    display: grid; gap: 3px; margin: 8px auto; justify-content: center;
+    background: rgba(15, 23, 42, 0.5); padding: 8px; border-radius: 12px;
+  }
+  .wd-cell {
+    width: 31px; height: 31px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1rem;
+  }
+  .wd-cell.void { background: transparent; }
+  .wd-cell.empty { background: #0f172a; border: 1.5px solid #475569; }
+  .wd-cell.solved-you {
+    background: rgba(16, 185, 129, 0.25); border: 1.5px solid var(--green); color: #fff;
+  }
+  .wd-cell.solved-bot {
+    background: rgba(56, 189, 248, 0.25); border: 1.5px solid var(--blue); color: #bae6fd;
+  }
+  .wd-cell.key-star {
+    border: 2px solid var(--gold) !important;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+  }
+  .wd-clues {
+    background: rgba(15, 23, 42, 0.6); padding: 10px 12px; border-radius: 10px;
+    font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; line-height: 1.45;
+  }
+  .wd-clues div.done-clue { text-decoration: line-through; opacity: 0.5; }
+
+  .word-preview {
+    min-height: 44px; display: flex; gap: 5px; justify-content: center; align-items: center;
+    background: #0f172a; border-radius: 12px; padding: 6px 10px; margin-bottom: 10px;
+    border: 1px solid #334155;
+  }
+  .preview-tile {
+    width: 32px; height: 34px; background: var(--gold); color: #0f172a;
+    border-radius: 7px; display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1.1rem; cursor: pointer;
+  }
+  .letter-wheel {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    max-width: 310px; margin: 0 auto 10px;
+  }
+  .wheel-tile {
+    width: 48px; height: 48px; border-radius: 50%; border: 2px solid #475569;
+    background: linear-gradient(145deg, #334155, #1e293b);
+    color: white; font-size: 1.25rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.12s;
+  }
+  .wheel-tile:active { transform: scale(0.92); }
+  .wheel-tile.used { opacity: 0.25; transform: scale(0.9); pointer-events: none; }
+  .wd-actions { display: flex; gap: 8px; }
+  .wd-actions .btn { margin-top: 0; padding: 10px; font-size: 0.9rem; }
 
   .modal {
     position: fixed; inset: 0; background: rgba(0,0,0,0.85);
@@ -189,7 +260,7 @@
       <button class="btn btn-gold" onclick="closeModal()">Super! Zapisz literę</button>
     </div>
   </div>
-<script>
+  <script>
 const LETTERS = ['L', 'T', 'B', 'E', 'I'];
 
 let state = {
@@ -202,6 +273,14 @@ try {
     state = saved;
   }
 } catch (e) {}
+
+let activeTimer = null;
+function clearTimers() {
+  if (activeTimer) {
+    clearInterval(activeTimer);
+    activeTimer = null;
+  }
+}
 
 function saveState() {
   localStorage.setItem('xmasQuest_v1', JSON.stringify(state));
@@ -220,6 +299,7 @@ function renderLettersBar() {
 }
 
 function renderMenu() {
+  clearTimers();
   renderLettersBar();
   const app = document.getElementById('app');
 
@@ -244,14 +324,27 @@ function renderMenu() {
       </span>
     </div>
 
+    <div class="level-card ${state.completed[2] ? 'completed' : ''}" onclick="startWordDuel()">
+      <div class="level-info">
+        <h3>Poziom 3: Pojedynek Słów</h3>
+        <p>Ułóż słowa z liter i pokonaj Bota!</p>
+      </div>
+      <span class="badge ${state.completed[2] ? 'badge-done' : 'badge-open'}">
+        ${state.completed[2] ? '✓ Litera: ' + LETTERS[2] : 'Graj ▶'}
+      </span>
+    </div>
+
     <p style="text-align:center; color:var(--muted); font-size:0.8rem; margin-top:16px;">
-      Kolejne poziomy dodamy po przetestowaniu Block Blasta!
+      Kolejne poziomy (Koło Fortuny i Krzyżówka Koncertowa) dodamy po przetestowaniu Pojedynku Słów!
     </p>
   `;
 }
 
+// =========================================================================
 // GRA 1: SUDOKU 9x9
+// =========================================================================
 function startSudoku() {
+  clearTimers();
   const solution = [
     5,3,4, 6,7,8, 9,1,2,
     6,7,2, 1,9,5, 3,4,8,
@@ -320,8 +413,11 @@ function startSudoku() {
   draw();
 }
 
-// GRA 2: BLOCK BLAST 8x8 (Cel: wyzerowanie całej planszy + max 5 przelosowań)
+// =========================================================================
+// GRA 2: BLOCK BLAST 8x8
+// =========================================================================
 function startBlockBlast() {
+  clearTimers();
   const SIZE = 8;
   let rerollsLeft = 5;
 
@@ -355,14 +451,12 @@ function startBlockBlast() {
   ];
 
   const SMALL_SHAPES = ALL_SHAPES.filter(s => ['h2', 'v2', 'dot', 'cor1', 'cor2'].includes(s.id));
-
   let hand = generateHand();
   let draggingSlot = -1;
 
   function generateHand() {
     const remainingCells = grid.filter(c => c !== null).length;
     const pool = remainingCells <= 8 ? [...SMALL_SHAPES, ...ALL_SHAPES.slice(0, 4)] : ALL_SHAPES;
-
     let chosen = [];
     let usedIds = new Set();
     while (chosen.length < 3) {
@@ -381,30 +475,20 @@ function startBlockBlast() {
 
   function renderBB() {
     const remaining = grid.filter(c => c !== null).length;
-
     let cellsHtml = '';
     for (let i = 0; i < SIZE * SIZE; i++) {
-      const cls = grid[i] ? grid[i] : '';
-      cellsHtml += `<div class="bb-cell ${cls}" data-idx="${i}"></div>`;
+      cellsHtml += `<div class="bb-cell ${grid[i] || ''}" data-idx="${i}"></div>`;
     }
-
     let dockHtml = '';
     hand.forEach((item, idx) => {
-      if (!item) {
-        dockHtml += `<div class="bb-piece-slot empty-slot"></div>`;
-        return;
-      }
+      if (!item) { dockHtml += `<div class="bb-piece-slot empty-slot"></div>`; return; }
       const cols = item.matrix[0].length;
       let miniHtml = `<div class="bb-piece-grid" style="grid-template-columns:repeat(${cols}, 16px)">`;
       item.matrix.forEach(row => row.forEach(val => {
         miniHtml += `<div class="bb-mini ${val ? item.color : 'empty'}"></div>`;
       }));
       miniHtml += `</div>`;
-
-      dockHtml += `
-        <div class="bb-piece-slot" data-slot="${idx}">
-          ${miniHtml}
-        </div>`;
+      dockHtml += `<div class="bb-piece-slot" data-slot="${idx}">${miniHtml}</div>`;
     });
 
     document.getElementById('app').innerHTML = `
@@ -421,16 +505,11 @@ function startBlockBlast() {
       <button class="btn btn-secondary" onclick="startBlockBlast()">↻ Zacznij od nowa</button>
       <button class="btn btn-secondary" onclick="renderMenu()">← Wróć</button>
     `;
-
     attachBBEvents();
   }
 
   window.rerollBB = () => {
-    if (rerollsLeft > 0) {
-      rerollsLeft--;
-      hand = generateHand();
-      renderBB();
-    }
+    if (rerollsLeft > 0) { rerollsLeft--; hand = generateHand(); renderBB(); }
   };
 
   function canPlace(matrix, r0, c0) {
@@ -438,8 +517,7 @@ function startBlockBlast() {
       for (let c = 0; c < matrix[0].length; c++) {
         if (matrix[r][c]) {
           const nr = r0 + r, nc = c0 + c;
-          if (nr < 0 || nr >= SIZE || nc < 0 || nc >= SIZE) return false;
-          if (grid[nr * SIZE + nc] !== null) return false;
+          if (nr < 0 || nr >= SIZE || nc < 0 || nc >= SIZE || grid[nr * SIZE + nc] !== null) return false;
         }
       }
     }
@@ -447,9 +525,7 @@ function startBlockBlast() {
   }
 
   function clearPreview() {
-    document.querySelectorAll('.bb-cell').forEach(el => {
-      el.classList.remove('preview-ok', 'preview-bad');
-    });
+    document.querySelectorAll('.bb-cell').forEach(el => el.classList.remove('preview-ok', 'preview-bad'));
   }
 
   function showPreview(matrix, r0, c0) {
@@ -471,41 +547,20 @@ function startBlockBlast() {
   function placeShape(slotIdx, r0, c0) {
     const item = hand[slotIdx];
     if (!item || !canPlace(item.matrix, r0, c0)) return false;
-
     for (let r = 0; r < item.matrix.length; r++) {
       for (let c = 0; c < item.matrix[0].length; c++) {
-        if (item.matrix[r][c]) {
-          grid[(r0 + r) * SIZE + (c0 + c)] = item.color;
-        }
+        if (item.matrix[r][c]) grid[(r0 + r) * SIZE + (c0 + c)] = item.color;
       }
     }
-
     hand[slotIdx] = null;
-
     let fullRows = [], fullCols = [];
-    for (let r = 0; r < SIZE; r++) {
-      if (Array.from({length: SIZE}, (_, c) => grid[r * SIZE + c]).every(v => v !== null)) {
-        fullRows.push(r);
-      }
-    }
-    for (let c = 0; c < SIZE; c++) {
-      if (Array.from({length: SIZE}, (_, r) => grid[r * SIZE + c]).every(v => v !== null)) {
-        fullCols.push(c);
-      }
-    }
-
+    for (let r = 0; r < SIZE; r++) if (Array.from({length: SIZE}, (_, c) => grid[r * SIZE + c]).every(v => v !== null)) fullRows.push(r);
+    for (let c = 0; c < SIZE; c++) if (Array.from({length: SIZE}, (_, r) => grid[r * SIZE + c]).every(v => v !== null)) fullCols.push(c);
     fullRows.forEach(r => { for (let c = 0; c < SIZE; c++) grid[r * SIZE + c] = null; });
     fullCols.forEach(c => { for (let r = 0; r < SIZE; r++) grid[r * SIZE + c] = null; });
-
-    if (hand.every(h => h === null)) {
-      hand = generateHand();
-    }
-
+    if (hand.every(h => h === null)) hand = generateHand();
     renderBB();
-
-    if (grid.every(cell => cell === null)) {
-      setTimeout(() => winLevel(1), 350);
-    }
+    if (grid.every(cell => cell === null)) setTimeout(() => winLevel(1), 350);
     return true;
   }
 
@@ -513,93 +568,268 @@ function startBlockBlast() {
     const board = document.getElementById('bbBoard');
     if (!board) return null;
     const rect = board.getBoundingClientRect();
-    const targetX = clientX;
-    const targetY = clientY - 55;
-
-    if (targetX < rect.left - 25 || targetX > rect.right + 25 ||
-        targetY < rect.top - 25 || targetY > rect.bottom + 25) {
-      return null;
-    }
+    const targetX = clientX, targetY = clientY - 55;
+    if (targetX < rect.left - 25 || targetX > rect.right + 25 || targetY < rect.top - 25 || targetY > rect.bottom + 25) return null;
     const cellSize = rect.width / SIZE;
-    const centerR = Math.floor((targetY - rect.top) / cellSize);
-    const centerC = Math.floor((targetX - rect.left) / cellSize);
-    const r0 = centerR - Math.floor(matrix.length / 2);
-    const c0 = centerC - Math.floor(matrix[0].length / 2);
-    return { r0, c0 };
+    return {
+      r0: Math.floor((targetY - rect.top) / cellSize) - Math.floor(matrix.length / 2),
+      c0: Math.floor((targetX - rect.left) / cellSize) - Math.floor(matrix[0].length / 2)
+    };
   }
 
   function attachBBEvents() {
     const ghost = document.getElementById('dragGhost');
-
     document.querySelectorAll('.bb-piece-slot').forEach(slotEl => {
       const slotIdx = parseInt(slotEl.dataset.slot);
       if (isNaN(slotIdx) || !hand[slotIdx]) return;
-
       const startDrag = (clientX, clientY) => {
         draggingSlot = slotIdx;
         const item = hand[slotIdx];
-        const cols = item.matrix[0].length;
-        ghost.innerHTML = `<div class="bb-piece-grid" style="grid-template-columns:repeat(${cols}, 32px)">` +
-          item.matrix.map(r => r.map(v => `<div class="bb-mini ${v ? item.color : 'empty'}"></div>`).join('')).join('') +
-          `</div>`;
-        ghost.style.display = 'block';
-        ghost.style.left = clientX + 'px';
-        ghost.style.top = clientY + 'px';
+        ghost.innerHTML = `<div class="bb-piece-grid" style="grid-template-columns:repeat(${item.matrix[0].length}, 32px)">` +
+          item.matrix.map(r => r.map(v => `<div class="bb-mini ${v ? item.color : 'empty'}"></div>`).join('')).join('') + `</div>`;
+        ghost.style.display = 'block'; ghost.style.left = clientX + 'px'; ghost.style.top = clientY + 'px';
       };
-
-      slotEl.addEventListener('touchstart', e => {
-        e.preventDefault();
-        const t = e.touches[0];
-        startDrag(t.clientX, t.clientY);
-      }, { passive: false });
-
-      slotEl.addEventListener('mousedown', e => {
-        startDrag(e.clientX, e.clientY);
-      });
+      slotEl.addEventListener('touchstart', e => { e.preventDefault(); startDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+      slotEl.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
     });
-
-    const moveDrag = (clientX, clientY) => {
+    const moveDrag = (x, y) => {
       if (draggingSlot === -1 || !hand[draggingSlot]) return;
-      ghost.style.left = clientX + 'px';
-      ghost.style.top = clientY + 'px';
-      const coords = getBoardCoordsFromPoint(clientX, clientY, hand[draggingSlot].matrix);
-      if (coords) showPreview(hand[draggingSlot].matrix, coords.r0, coords.c0);
-      else clearPreview();
+      ghost.style.left = x + 'px'; ghost.style.top = y + 'px';
+      const coords = getBoardCoordsFromPoint(x, y, hand[draggingSlot].matrix);
+      if (coords) showPreview(hand[draggingSlot].matrix, coords.r0, coords.c0); else clearPreview();
     };
-
-    const endDrag = (clientX, clientY) => {
+    const endDrag = (x, y) => {
       if (draggingSlot === -1) return;
-      const slotIdx = draggingSlot;
-      draggingSlot = -1;
-      ghost.style.display = 'none';
-      clearPreview();
-
-      if (hand[slotIdx]) {
-        const coords = getBoardCoordsFromPoint(clientX, clientY, hand[slotIdx].matrix);
-        if (coords) placeShape(slotIdx, coords.r0, coords.c0);
-      }
+      const s = draggingSlot; draggingSlot = -1; ghost.style.display = 'none'; clearPreview();
+      if (hand[s]) { const coords = getBoardCoordsFromPoint(x, y, hand[s].matrix); if (coords) placeShape(s, coords.r0, coords.c0); }
     };
-
-    window.ontouchmove = e => {
-      if (draggingSlot !== -1) {
-        const t = e.touches[0];
-        moveDrag(t.clientX, t.clientY);
-      }
-    };
-    window.ontouchend = e => {
-      if (draggingSlot !== -1) {
-        const t = e.changedTouches[0];
-        endDrag(t.clientX, t.clientY);
-      }
-    };
+    window.ontouchmove = e => { if (draggingSlot !== -1) moveDrag(e.touches[0].clientX, e.touches[0].clientY); };
+    window.ontouchend = e => { if (draggingSlot !== -1) endDrag(e.changedTouches[0].clientX, e.changedTouches[0].clientY); };
     window.onmousemove = e => moveDrag(e.clientX, e.clientY);
     window.onmouseup = e => endDrag(e.clientX, e.clientY);
   }
-
   renderBB();
 }
 
+// =========================================================================
+// GRA 3: POJEDYNEK SŁÓW (4 rundy z Twoimi hasłami + rywalizacja z Botem)
+// =========================================================================
+function startWordDuel() {
+  clearTimers();
+
+  const ROUNDS = [
+    {
+      title: 'Runda 1/4: Marvel',
+      rows: 7, cols: 6,
+      wheel: ['M', 'J', 'O', 'L', 'N', 'I', 'R', 'G', 'T'],
+      words: [
+        { word: 'MJOLNIR', clue: '🔨 Młot Thora (7)', dir: 'V', r: 0, c: 2, botAllowed: true },
+        { word: 'GROOT',   clue: '🌱 I am... (5)',    dir: 'H', r: 2, c: 0, botAllowed: true }
+      ]
+    },
+    {
+      title: 'Runda 2/4: Grecja, Toruń i Zwierzęta',
+      rows: 7, cols: 7,
+      wheel: ['A', 'M', 'F', 'O', 'R', 'G', 'H', 'E', 'X'],
+      words: [
+        { word: 'AMFORA', clue: '🏺 Greckie naczynie (6)', dir: 'H', r: 1, c: 1, botAllowed: true },
+        { word: 'AGAMA',  clue: '🦎 Brodata jaszczurka (5)', dir: 'V', r: 1, c: 1, botAllowed: true },
+        { word: 'HEX',    clue: '🔥 Toruńskie piekło (3)', dir: 'H', r: 5, c: 3, botAllowed: true }
+      ]
+    },
+    {
+      title: 'Runda 3/4: Ateny i Madagaskar',
+      rows: 8, cols: 6,
+      wheel: ['M', 'A', 'R', 'L', 'E', 'N', 'K', 'P', 'I', 'T'],
+      words: [
+        { word: 'MARLENKA', clue: '🦦 Wydra z Madagaskaru (8)', dir: 'V', r: 0, c: 3, botAllowed: true },
+        { word: 'PITA',     clue: '🥙 Najważniejsze w Atenach (4)', dir: 'H', r: 1, c: 0, botAllowed: true }
+      ]
+    },
+    {
+      title: 'Runda 4/4: Finał Pojedynku!',
+      rows: 3, cols: 8,
+      wheel: ['B', 'Ł', 'A', 'Z', 'E', 'N', 'K'],
+      words: [
+        { word: 'BŁAZENEK', clue: '🐠 Gatunek Nemo (8) — złota litera B!', dir: 'H', r: 1, c: 0, botAllowed: false, keyLetterIdx: 0 }
+      ]
+    }
+  ];
+
+  let rIdx = 0;
+  let scoreYou = 0;
+  let scoreBot = 0;
+  let solvedMap = {}; // word -> 'you' | 'bot'
+  let currentWheel = [];
+  let pickedIndices = [];
+  let botProgress = 0;
+
+  function initRound() {
+    solvedMap = {};
+    pickedIndices = [];
+    botProgress = 0;
+    currentWheel = [...ROUNDS[rIdx].wheel].sort(() => Math.random() - 0.5);
+    renderRound();
+  }
+
+  function renderRound() {
+    const round = ROUNDS[rIdx];
+    const gridData = Array.from({ length: round.rows }, () => Array(round.cols).fill(null));
+
+    round.words.forEach(w => {
+      const owner = solvedMap[w.word] || null;
+      for (let i = 0; i < w.word.length; i++) {
+        const rr = w.dir === 'H' ? w.r : w.r + i;
+        const cc = w.dir === 'H' ? w.c + i : w.c;
+        const existing = gridData[rr][cc];
+        gridData[rr][cc] = {
+          char: w.word[i],
+          owner: owner || (existing ? existing.owner : null),
+          isKey: (w.keyLetterIdx === i) || (existing && existing.isKey)
+        };
+      }
+    });
+
+    let gridHtml = `<div class="wd-grid" style="grid-template-columns:repeat(${round.cols}, 31px)">`;
+    for (let r = 0; r < round.rows; r++) {
+      for (let c = 0; c < round.cols; c++) {
+        const cell = gridData[r][c];
+        if (!cell) {
+          gridHtml += `<div class="wd-cell void"></div>`;
+        } else {
+          const stateCls = cell.owner === 'you' ? 'solved-you' : (cell.owner === 'bot' ? 'solved-bot' : 'empty');
+          const keyCls = cell.isKey ? 'key-star' : '';
+          gridHtml += `<div class="wd-cell ${stateCls} ${keyCls}">${cell.owner ? cell.char : ''}</div>`;
+        }
+      }
+    }
+    gridHtml += `</div>`;
+
+    const cluesHtml = round.words.map(w => {
+      const owner = solvedMap[w.word];
+      const tag = owner === 'you' ? ' ✅ (Ty)' : (owner === 'bot' ? ' 🤖 (Bot)' : '');
+      return `<div class="${owner ? 'done-clue' : ''}">${w.clue}${tag}</div>`;
+    }).join('');
+
+    const previewHtml = pickedIndices.length === 0
+      ? `<span style="color:var(--muted); font-size:0.82rem;">Klikaj litery poniżej, aby ułożyć słowo...</span>`
+      : pickedIndices.map((wIdx, pos) => `<div class="preview-tile" onclick="removeLetterAt(${pos})">${currentWheel[wIdx]}</div>`).join('');
+
+    const wheelHtml = currentWheel.map((ch, idx) => {
+      const used = pickedIndices.includes(idx);
+      return `<button class="wheel-tile ${used ? 'used' : ''}" onclick="pickWheelLetter(${idx})">${ch}</button>`;
+    }).join('');
+
+    document.getElementById('app').innerHTML = `
+      <h2 style="margin:0 0 8px; text-align:center; font-size:1.2rem;">Poziom 3: Pojedynek Słów</h2>
+      <div class="duel-scoreboard">
+        <span class="score-you">Ty: ${scoreYou} pkt</span>
+        <span class="round-pill">${round.title}</span>
+        <span class="score-bot">Bot: ${scoreBot} pkt</span>
+      </div>
+      <div class="bot-timer-bar"><div class="bot-timer-fill" id="botBar" style="width:${botProgress}%"></div></div>
+      ${gridHtml}
+      <div class="wd-clues">${cluesHtml}</div>
+      <div class="word-preview">${previewHtml}</div>
+      <div class="letter-wheel">${wheelHtml}</div>
+      <div class="wd-actions">
+        <button class="btn btn-secondary" onclick="shuffleWheel()">🔀 Przemieszaj</button>
+        <button class="btn btn-secondary" onclick="clearPicked()">⌫ Wyczyść</button>
+      </div>
+      <button class="btn btn-secondary" onclick="renderMenu()">← Wróć</button>
+    `;
+  }
+
+  function checkRoundComplete() {
+    const round = ROUNDS[rIdx];
+    const allSolved = round.words.every(w => solvedMap[w.word]);
+    if (!allSolved) return;
+
+    clearTimers();
+    setTimeout(() => {
+      if (rIdx < ROUNDS.length - 1) {
+        rIdx++;
+        initRound();
+        startBotTimer();
+      } else {
+        if (scoreYou >= scoreBot) {
+          winLevel(2);
+        } else {
+          alert(`Bot wygrał na punkty (${scoreBot} do ${scoreYou})! Spróbuj jeszcze raz, żeby zdobyć literę B!`);
+          startWordDuel();
+        }
+      }
+    }, 600);
+  }
+
+  window.pickWheelLetter = (idx) => {
+    if (pickedIndices.includes(idx)) return;
+    pickedIndices.push(idx);
+    const typed = pickedIndices.map(i => currentWheel[i]).join('');
+    const round = ROUNDS[rIdx];
+    const match = round.words.find(w => !solvedMap[w.word] && w.word === typed);
+
+    if (match) {
+      solvedMap[match.word] = 'you';
+      scoreYou += match.word.length * 10;
+      pickedIndices = [];
+      botProgress = 0;
+      renderRound();
+      checkRoundComplete();
+    } else {
+      renderRound();
+    }
+  };
+
+  window.removeLetterAt = (pos) => {
+    pickedIndices.splice(pos, 1);
+    renderRound();
+  };
+
+  window.clearPicked = () => {
+    pickedIndices = [];
+    renderRound();
+  };
+
+  window.shuffleWheel = () => {
+    pickedIndices = [];
+    currentWheel.sort(() => Math.random() - 0.5);
+    renderRound();
+  };
+
+  function startBotTimer() {
+    clearTimers();
+    activeTimer = setInterval(() => {
+      const round = ROUNDS[rIdx];
+      const botTargets = round.words.filter(w => !solvedMap[w.word] && w.botAllowed);
+      if (botTargets.length === 0) {
+        botProgress = 0;
+        const bar = document.getElementById('botBar');
+        if (bar) bar.style.width = '0%';
+        return;
+      }
+
+      botProgress += 2; // Bot potrzebuje ~12.5 sekundy na słowo
+      const bar = document.getElementById('botBar');
+      if (bar) bar.style.width = Math.min(botProgress, 100) + '%';
+
+      if (botProgress >= 100) {
+        botProgress = 0;
+        const chosen = botTargets[0];
+        solvedMap[chosen.word] = 'bot';
+        scoreBot += chosen.word.length * 10;
+        renderRound();
+        checkRoundComplete();
+      }
+    }, 250);
+  }
+
+  initRound();
+  startBotTimer();
+}
+
 function winLevel(idx) {
+  clearTimers();
   state.completed[idx] = true;
   saveState();
   document.getElementById('modalLetter').textContent = LETTERS[idx];
