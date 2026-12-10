@@ -656,57 +656,28 @@ function clearTimers() {
 // =========================================================================
 let audioCtx = null;
 let songLoopTimer = null;
+
+
+let farnaAudio = null;
 let isMusicPlaying = false;
 
 function stopFarnaMelody() {
   isMusicPlaying = false;
-  if (songLoopTimer) {
-    clearTimeout(songLoopTimer);
-    songLoopTimer = null;
-  }
-  if (audioCtx) {
-    try { audioCtx.close(); } catch (e) {}
-    audioCtx = null;
+  if (farnaAudio) {
+    farnaAudio.pause();
+    farnaAudio.currentTime = 0;
   }
 }
 
 function playFarnaMelody() {
   stopFarnaMelody();
-  const AudioContext = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContext) return;
-
-  audioCtx = new AudioContext();
-  isMusicPlaying = true;
-
-  // Częstotliwości nut (tonacja a-moll / C-dur – chwytliwa melodia refrenu "Na ostří nože")
-  const N = {
-    C4: 261.63, D4: 293.66, Eb4: 311.13, E4: 329.63, F4: 349.23,
-    G4: 392.00, Ab4: 415.30, A4: 440.00, Bb4: 466.16, B4: 493.88,
-    C5: 523.25, D5: 587.33, Eb5: 622.25, E5: 659.25, F5: 698.46, G5: 783.99,
-    R: 0
-  };
-
-  // Refren: Ewa Farna - "Cicho"
-  const melody = [
-    // "Ci-cho, ci-cho, ci-cho sza..."
-    [N.G4, 0.22], [N.E4, 0.24], [N.R, 0.08],
-    [N.G4, 0.22], [N.E4, 0.24], [N.R, 0.08],
-    [N.G4, 0.20], [N.A4, 0.20], [N.G4, 0.42], [N.R, 0.14],
-
-    // "...nie mów nic, bo szkoda słów..."
-    [N.E4, 0.18], [N.G4, 0.18], [N.A4, 0.22], [N.C5, 0.28],
-    [N.B4, 0.22], [N.A4, 0.22], [N.G4, 0.42], [N.R, 0.14],
-
-    // "...ci-cho, ci-cho, ci-cho sza..."
-    [N.G4, 0.22], [N.E4, 0.24], [N.R, 0.08],
-    [N.G4, 0.22], [N.E4, 0.24], [N.R, 0.08],
-    [N.G4, 0.20], [N.A4, 0.20], [N.C5, 0.44], [N.R, 0.14],
-
-    // "...zostań tu, nie budźmy snów!"
-    [N.D5, 0.22], [N.C5, 0.22], [N.B4, 0.24], [N.A4, 0.24],
-    [N.G4, 0.26], [N.E4, 0.52], [N.R, 0.40]
-  ];
-
+  if (!farnaAudio) {
+    farnaAudio = new Audio('farna.mp3');
+    farnaAudio.loop = true;
+    farnaAudio.volume = 0.85;
+  }
+  farnaAudio.play().then(() => { isMusicPlaying = true; }).catch(() => {});
+}
   function scheduleLoop() {
     if (!isMusicPlaying || !audioCtx) return;
     let now = audioCtx.currentTime + 0.05;
