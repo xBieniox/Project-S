@@ -677,50 +677,7 @@ function playFarnaMelody() {
     farnaAudio.volume = 0.85;
   }
   farnaAudio.play().then(() => { isMusicPlaying = true; }).catch(() => {});
-}
-  function scheduleLoop() {
-    if (!isMusicPlaying || !audioCtx) return;
-    let now = audioCtx.currentTime + 0.05;
-    let totalDur = 0;
 
-    melody.forEach(([freq, dur]) => {
-      if (freq > 0) {
-        // Główny głos (ciepły synth / dzwoneczek)
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, now);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.22, now + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.95);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + dur);
-
-        // Delikatny oktawowy podkład
-        const sub = audioCtx.createOscillator();
-        const subGain = audioCtx.createGain();
-        sub.type = 'sine';
-        sub.frequency.setValueAtTime(freq / 2, now);
-        subGain.gain.setValueAtTime(0.08, now);
-        subGain.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.95);
-        sub.connect(subGain);
-        subGain.connect(audioCtx.destination);
-        sub.start(now);
-        sub.stop(now + dur);
-      }
-      now += dur;
-      totalDur += dur;
-    });
-
-    songLoopTimer = setTimeout(scheduleLoop, totalDur * 1000);
-  }
-
-  scheduleLoop();
-}
 
 function saveState() {
   localStorage.setItem('xmasQuest_v2', JSON.stringify(state));
