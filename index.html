@@ -582,17 +582,17 @@
     </div>
   </div>
   <script>
-// Kolejność liter odpowiadająca poziomom 1..5:
-// 1: Sudoku -> L
-// 2: Block Blast -> T
-// 3: Krzyżówka Marvela -> B
-// 4: Parking w Toruniu -> E
-// 5: Coin Master -> I
+// Kolejność liter:
+// Poziom 1 (Sudoku) -> L
+// Poziom 2 (Block Blast) -> T
+// Poziom 3 (Krzyżówka Marvela) -> B
+// Poziom 4 (Parking w Toruniu) -> E
+// Poziom 5 (Coin Master) -> I
 const LETTERS = ['L', 'T', 'B', 'E', 'I'];
 
 let state = {
   completed: [false, false, false, false, false],
-  lastCompletedDate: null, // format 'YYYY-MM-DD'
+  lastCompletedDate: null,
   bypassDailyLock: false
 };
 
@@ -603,7 +603,7 @@ try {
   }
 } catch (e) {}
 
-// Sekretny skrót do testowania (5 kliknięć w nagłówek "Świąteczna Misja")
+// Sekretny skrót do testów: 5 szybkich kliknięć w nagłówek "Świąteczna Misja"
 let adminTapCount = 0;
 let adminTapTimer = null;
 window.handleSecretAdminTap = () => {
@@ -652,12 +652,8 @@ function clearTimers() {
 }
 
 // =========================================================================
-// SYNTEZATOR MELODII: EWA FARNA - "NA OSTŘÍ NOŽE" (REFREN)
+// ODTWARZACZ PLIKU MP3 (farna.mp3)
 // =========================================================================
-let audioCtx = null;
-let songLoopTimer = null;
-
-
 let farnaAudio = null;
 let isMusicPlaying = false;
 
@@ -669,15 +665,23 @@ function stopFarnaMelody() {
   }
 }
 
-function playFarnaMelody() {
+function playFarnaMelody(onStateChange) {
   stopFarnaMelody();
   if (!farnaAudio) {
     farnaAudio = new Audio('farna.mp3');
     farnaAudio.loop = true;
     farnaAudio.volume = 0.85;
   }
-  farnaAudio.play().then(() => { isMusicPlaying = true; }).catch(() => {});
-
+  farnaAudio.play()
+    .then(() => {
+      isMusicPlaying = true;
+      if (onStateChange) onStateChange();
+    })
+    .catch(() => {
+      isMusicPlaying = false;
+      if (onStateChange) onStateChange();
+    });
+}
 
 function saveState() {
   localStorage.setItem('xmasQuest_v2', JSON.stringify(state));
@@ -702,7 +706,6 @@ function renderMenu() {
   const app = document.getElementById('app');
   const allDone = state.completed.every(Boolean);
 
-  // Pierwszy nieukończony poziom
   const nextUnlockedIdx = state.completed.findIndex(done => !done);
   const solvedToday = !state.bypassDailyLock && (state.lastCompletedDate === getTodayStr());
 
@@ -732,7 +735,6 @@ function renderMenu() {
   const cardsHtml = LEVELS_META.map((lvl, idx) => {
     const isDone = state.completed[idx];
     const isCurrentAvailable = !isDone && idx === nextUnlockedIdx && !solvedToday;
-    const isFutureOrWaiting = !isDone && !isCurrentAvailable;
 
     if (isDone) {
       return `
@@ -755,7 +757,6 @@ function renderMenu() {
         </div>
       `;
     } else {
-      // Zamazane (blur) przyszłe zadania, żeby codziennie się zaskakiwała!
       const lockLabel = (idx === nextUnlockedIdx && solvedToday) ? '⏳ Jutro' : '🔒 Tajne';
       return `
         <div class="level-card locked">
@@ -1569,7 +1570,7 @@ function startTorunParking() {
               const heroEl = document.querySelector('.pk-car[data-cid="hero"]');
               if (heroEl) heroEl.style.left = '112%';
             }, 60);
-            setTimeout(() => winLevel(3), 480); // Indeks 3 -> Litera 'E'
+            setTimeout(() => winLevel(3), 480);
           }
         };
 
@@ -1832,7 +1833,7 @@ function startSlotMachine() {
         saveSlotData();
         bannerMsg = '🎉 JACKPOT! TRZY CHOINKI! 🎉';
         renderSlots();
-        setTimeout(() => winLevel(4), 700); // Indeks 4 -> Litera 'I'
+        setTimeout(() => winLevel(4), 700);
         return;
       } else if (outcome[0] === '⚡' && outcome[1] === '⚡' && outcome[2] === '⚡') {
         slotData.spinsLeft += 2;
@@ -1856,7 +1857,7 @@ function startSlotMachine() {
 }
 
 // =========================================================================
-// FINAŁ: UŁOŻENIE SŁOWA "BILET" + BILET NA EWĘ FARNĘ + MELODIA REFRENU
+// FINAŁ: UŁOŻENIE SŁOWA "BILET" + BILET NA EWĘ FARNĘ + ODTWARZANIE farna.mp3
 // =========================================================================
 function startFinalAnagram() {
   clearTimers();
@@ -1896,13 +1897,13 @@ function startFinalAnagram() {
           <div class="ticket-artist">Ewa Farna - "o rety, areny!"</div>
           <div class="ticket-detail">📍 <span>Gliwice, Arena Gliwice</span></div>
           <div class="ticket-detail">📅 <span>sobota, 6 listopada 2027, 20:00</span></div>
-          <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:0.8rem; color:#475569; text-align:center;">
-            🎶 W tle gra: <em>„Na ostří nože”</em> ❤️🎄
+          <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:0.82rem; color:#475569; text-align:center;">
+            🎶 Do zobaczenia pod sceną! ❤️🎄
           </div>
         </div>
 
         <button class="btn btn-gold" id="musicToggleBtn" onclick="toggleFarnaMusic()">
-          ${isMusicPlaying ? '🔇 Wycisz melodię' : '🔊 Zagraj melodię ponownie'}
+          ${isMusicPlaying ? '🔇 Zatrzymaj muzykę' : '🔊 Odtwórz piosenkę'}
         </button>
       `}
 
@@ -1913,10 +1914,10 @@ function startFinalAnagram() {
   window.toggleFarnaMusic = () => {
     if (isMusicPlaying) {
       stopFarnaMelody();
+      renderFinal();
     } else {
-      playFarnaMelody();
+      playFarnaMelody(() => renderFinal());
     }
-    renderFinal();
   };
 
   window.pickFinalLetter = (idx) => {
@@ -1938,8 +1939,7 @@ function startFinalAnagram() {
     const word = chosenIndices.map(i => SHUFFLED[i]).join('');
     if (word === 'BILET') {
       unlockedTicket = true;
-      // Uruchamiamy melodię refrenu od razu w reakcji na kliknięcie przycisku!
-      playFarnaMelody();
+      playFarnaMelody(() => renderFinal());
       renderFinal();
     } else {
       alert('To jeszcze nie to słowo! Spróbuj ułożyć litery w innej kolejności.');
