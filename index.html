@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Świąteczna Misja 🎄</title>
+<title>Kalendarz dopaminowy 🎄</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -563,7 +563,7 @@
 <body>
 
   <h1 onclick="handleSecretAdminTap()">🎄 Świąteczna Misja 🎄</h1>
-  <div class="subtitle">Zdobądź 5 ukrytych liter (1 zadanie dziennie!), aby odkryć prezent!</div>
+  <div class="subtitle">Iga zdobądź 5 ukrytych liter, wykonując 1 zadanie dziennie, aby odkryć co na ciebie czeka!</div>
 
   <div class="letters-bar" id="lettersBar"></div>
 
@@ -583,12 +583,12 @@
   </div>
   <script>
 // Kolejność liter:
-// Poziom 1 (Sudoku) -> L
+// Poziom 1  (Krzyżówka Marvela) -> B
 // Poziom 2 (Block Blast) -> T
-// Poziom 3 (Krzyżówka Marvela) -> B
+// Poziom 3 (Sudoku) -> L
 // Poziom 4 (Parking w Toruniu) -> E
 // Poziom 5 (Coin Master) -> I
-const LETTERS = ['L', 'T', 'B', 'E', 'I'];
+const LETTERS = ['B', 'T', 'L', 'E', 'I'];
 
 let state = {
   completed: [false, false, false, false, false],
@@ -710,9 +710,9 @@ function renderMenu() {
   const solvedToday = !state.bypassDailyLock && (state.lastCompletedDate === getTodayStr());
 
   const LEVELS_META = [
-    { title: 'Poziom 1: Sudoku 9x9', desc: 'Klasyczna łamigłówka liczbowa', fn: 'startSudoku()' },
+    { title: 'Poziom 1: Krzyżówka Marvela', desc: 'Ułóż litery, kliknij Sprawdź i pokonaj Bota!', fn: 'startWordDuel()' },
     { title: 'Poziom 2: Świąteczny Block Blast', desc: 'Wyczyść całą choinkę do zera!', fn: 'startBlockBlast()' },
-    { title: 'Poziom 3: Krzyżówka Marvela', desc: 'Ułóż litery, kliknij Sprawdź i pokonaj Bota!', fn: 'startWordDuel()' },
+    { title: 'Poziom 3: Sudoku 9x9', desc: 'Klasyczna łamigłówka liczbowa', fn: 'startSudoku()' },
     { title: 'Poziom 4: Wyjedź spod dworca w Toruniu', desc: 'Wyprowadź białego Peugeota 208 z parkingu 8x8!', fn: 'startTorunParking()' },
     { title: 'Poziom 5: Świąteczny Coin Master', desc: 'Wylosuj 3 choinki 🎄🎄🎄, aby zdobyć ostatnią literę!', fn: 'startSlotMachine()' }
   ];
@@ -776,7 +776,7 @@ function renderMenu() {
 
     ${allDone ? `
       <button class="btn btn-gold" style="font-size:1.08rem; padding:14px;" onclick="startFinalAnagram()">
-        🎁 Masz wszystkie 5 liter! Odkryj prezent!
+        🎁 Masz wszystkie 5 liter! Odkryj niespodziankę!
       </button>
     ` : `
       <p style="text-align:center; color:var(--muted); font-size:0.76rem; margin-top:8px;">
@@ -846,7 +846,7 @@ function startSudoku() {
     gridHtml += '</div>';
 
     document.getElementById('app').innerHTML = `
-      <h2 style="margin:0 0 6px; text-align:center; font-size:1.25rem;">Poziom 1: Sudoku 9x9</h2>
+      <h2 style="margin:0 0 6px; text-align:center; font-size:1.25rem;">Poziom 3: Sudoku 9x9</h2>
       <p style="text-align:center; color:var(--muted); font-size:0.8rem; margin:0 0 8px;">
         Uzupełnij planszę cyframi <strong>1–9</strong>. Złota gwiazdka ★ kryje Twoją pierwszą literę!
       </p>
@@ -864,7 +864,7 @@ function startSudoku() {
   window.putSudoku = (n) => { if (selected !== -1) { board[selected] = n; draw(); } };
   window.checkSudoku = () => {
     if (board.includes(0)) return alert('Uzupełnij najpierw wszystkie puste pola!');
-    if (board.every((v, i) => v === solution[i])) winLevel(0);
+    if (board.every((v, i) => v === solution[i])) winLevel(2);
     else alert('Coś się jeszcze nie zgadza – sprawdź, czy żadna cyfra się nie powtarza!');
   };
   draw();
@@ -1192,7 +1192,7 @@ function startWordDuel() {
     }).join('');
 
     document.getElementById('app').innerHTML = `
-      <h2 style="margin:0 0 6px; text-align:center; font-size:1.18rem;">Poziom 3: Krzyżówka Marvela</h2>
+      <h2 style="margin:0 0 6px; text-align:center; font-size:1.18rem;">Poziom 1: Krzyżówka Marvela</h2>
       <div class="duel-scoreboard">
         <span class="score-you">Ty: ${scoreYou} pkt</span>
         <span style="font-size:0.74rem; color:var(--muted);">Tryb turowy</span>
@@ -1309,7 +1309,7 @@ function startWordDuel() {
     if (allKeys.every(k => cellsMap[k].owner !== null)) {
       setTimeout(() => {
         if (scoreYou >= scoreBot) {
-          winLevel(2);
+          winLevel(0);
         } else {
           alert(`Bot zdobył więcej punktów (${scoreBot} do ${scoreYou})! Spróbuj jeszcze raz!`);
           startWordDuel();
@@ -1860,7 +1860,7 @@ function startSlotMachine() {
 function startFinalAnagram() {
   clearTimers();
   stopFarnaMelody();
-  const SHUFFLED = ['L', 'T', 'B', 'E', 'I'];
+  const SHUFFLED = ['B', 'T', 'L', 'E', 'I'];
   let chosenIndices = [];
   let unlockedTicket = false;
 
@@ -1891,12 +1891,12 @@ function startFinalAnagram() {
         </button>
       ` : `
         <div class="concert-ticket-card">
-          <div class="ticket-tag">🎟️ TWÓJ PREZENT ŚWIĄTECZNY — BILET NA KONCERT</div>
+          <div class="ticket-tag">🎟️ TWÓJ PREZENT ŚWIĄTECZNY — BILETY NA KONCERT</div>
           <div class="ticket-artist">Ewa Farna - "o rety, areny!"</div>
           <div class="ticket-detail">📍 <span>Gliwice, Arena Gliwice</span></div>
           <div class="ticket-detail">📅 <span>sobota, 6 listopada 2027, 20:00</span></div>
           <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:0.82rem; color:#475569; text-align:center;">
-            🎶 Do zobaczenia pod sceną! ❤️🎄
+            🎶 Do zobaczenia na koncercie! ❤️🎄
           </div>
         </div>
 
