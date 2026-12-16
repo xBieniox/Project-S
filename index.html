@@ -1942,12 +1942,42 @@ function startFinalAnagram() {
       `;
     } else if (stage === 'video') {
       bodyHtml = `
-        <div style="text-align:center; margin-top:4px;">
-          <video id="revealVideo" src="doom.mp4" playsinline controls
-                 style="width:100%; border-radius:16px; border:2px solid var(--gold); background:#000; box-shadow:0 10px 30px rgba(0,0,0,0.7); display:block;">
+        <div style="
+          position: fixed;
+          inset: 0;
+          z-index: 9999;
+          background: #000;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+        ">
+          <video id="revealVideo" src="doom.mp4" playsinline autoplay
+                 style="
+                   width: 100vw;
+                   height: 100dvh;
+                   object-fit: cover;
+                   background: #000;
+                   display: block;
+                 ">
           </video>
-          <button class="btn btn-secondary" style="margin-top:12px;" onclick="finishRevealVideo()">
-            Pomiń film ⏭
+          <button onclick="finishRevealVideo()"
+                  style="
+                    position: fixed;
+                    bottom: 28px;
+                    right: 20px;
+                    z-index: 10000;
+                    background: rgba(0, 0, 0, 0.55);
+                    color: #f8fafc;
+                    border: 1px solid rgba(255, 255, 255, 0.3);
+                    border-radius: 999px;
+                    padding: 8px 16px;
+                    font-size: 0.85rem;
+                    font-weight: 700;
+                    backdrop-filter: blur(6px);
+                    cursor: pointer;
+                  ">
+            Pomiń ⏭
           </button>
         </div>
       `;
