@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Świąteczna Misja 🎄</title>
+<title>🎄 Doo(pa)minowa Misja 🎄</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -609,7 +609,7 @@
 </head>
 <body>
 
-  <h1 onclick="handleSecretAdminTap()">🎄 Świąteczna Misja 🎄</h1>
+  <h1 onclick="handleSecretAdminTap()">🎄 Doo(pa)minowa Misja 🎄</h1>
   <div class="subtitle">Zdobądź 5 ukrytych liter (1 zadanie dziennie!), aby odkryć prezent!</div>
 
   <div class="letters-bar" id="lettersBar"></div>
@@ -1541,7 +1541,7 @@ function startTorunParking() {
     document.getElementById('app').innerHTML = `
       <h2 style="margin:0 0 6px; text-align:center; font-size:1.15rem;">Poziom 4: Wyjedź spod dworca w Toruniu</h2>
       <div class="pk-header">
-        <span>Cel: <strong>Biały Peugeot 208 (2013)</strong> ➔ Wyjazd</span>
+        <span>Cel: <strong>Biały Peugeot 208 </strong> ➔ Wyjazd</span>
         <span style="color:var(--gold); font-weight:800;">Ruchy: ${moves}</span>
       </div>
 
@@ -1554,7 +1554,7 @@ function startTorunParking() {
       </div>
 
       <p style="text-align:center; color:var(--muted); font-size:0.78rem; margin:4px 0 8px;">
-        Gęsty korek pod dworcem (8×8)! Przesuwaj auta i autobusy, aby wypuścić białego Peugeota 208!
+        Utoruj sobie drogę aby wyjechać spod dworca w Toruniu!
       </p>
 
       <button class="btn btn-secondary" onclick="startTorunParking()">↻ Ustaw parking od nowa</button>
@@ -1806,7 +1806,7 @@ function startSlotMachine() {
     document.getElementById('spinsCount').textContent = slotData.spinsLeft;
     document.getElementById('cmBanner').textContent = 'Kręcimy... 🍀';
 
-    const isJackpot = (slotData.totalAttempts >= 75) || (Math.random() < 0.015);
+   const isJackpot = (slotData.totalAttempts >= 75) || (slotData.totalAttempts > 20 && Math.random() < 0.01);
 
     let outcome = [];
     if (isJackpot) {
@@ -1961,24 +1961,6 @@ function startFinalAnagram() {
                    display: block;
                  ">
           </video>
-          <button onclick="finishRevealVideo()"
-                  style="
-                    position: fixed;
-                    bottom: 28px;
-                    right: 20px;
-                    z-index: 10000;
-                    background: rgba(0, 0, 0, 0.55);
-                    color: #f8fafc;
-                    border: 1px solid rgba(255, 255, 255, 0.3);
-                    border-radius: 999px;
-                    padding: 8px 16px;
-                    font-size: 0.85rem;
-                    font-weight: 700;
-                    backdrop-filter: blur(6px);
-                    cursor: pointer;
-                  ">
-            Pomiń ⏭
-          </button>
         </div>
       `;
     } else {
@@ -1986,12 +1968,12 @@ function startFinalAnagram() {
         <h2 style="margin:0 0 6px; text-align:center; font-size:1.25rem;">🎁 Finał Świątecznej Misji</h2>
         <div class="final-word-slots">${slotsHtml}</div>
         <div class="concert-ticket-card">
-          <div class="ticket-tag">🎟️ TWÓJ PREZENT ŚWIĄTECZNY — BILET NA KONCERT</div>
+          <div class="ticket-tag">🎟️ TWÓJ PREZENT TO — BILETY NA KONCERT</div>
           <div class="ticket-artist">Ewa Farna - "o rety, areny!"</div>
           <div class="ticket-detail">📍 <span>Gliwice, Arena Gliwice</span></div>
           <div class="ticket-detail">📅 <span>sobota, 6 listopada 2027, 20:00</span></div>
           <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:0.82rem; color:#475569; text-align:center;">
-            🎶 Do zobaczenia pod sceną! ❤️🎄
+            🎶 Do zobaczenia na koncercie! ❤️🎄
           </div>
         </div>
         <button class="btn btn-gold" id="musicToggleBtn" onclick="toggleFarnaMusic()">
