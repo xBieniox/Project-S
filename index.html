@@ -1905,14 +1905,14 @@ function startSlotMachine() {
 }
 
 // =========================================================================
-// FINAŁ: UŁOŻENIE SŁOWA "BILET" + BILET NA EWĘ FARNĘ + ODTWARZANIE farna.mp3
+// FINAŁ: HASŁO "BILET" -> FILM doom.mp4 -> CHWILA PAUZY -> BILET + farna.mp3
 // =========================================================================
 function startFinalAnagram() {
   clearTimers();
   stopFarnaMelody();
   const SHUFFLED = ['B', 'T', 'L', 'E', 'I'];
   let chosenIndices = [];
-  let unlockedTicket = false;
+  let stage = 'puzzle'; // 'puzzle' | 'video' | 'ticket'
 
   function renderFinal() {
     let slotsHtml = '';
@@ -1926,20 +1926,35 @@ function startFinalAnagram() {
       return `<div class="final-tile ${isUsed ? 'used' : ''}" onclick="${isUsed ? '' : `pickFinalLetter(${idx})`}">${ch}</div>`;
     }).join('');
 
-    document.getElementById('app').innerHTML = `
-      <h2 style="margin:0 0 6px; text-align:center; font-size:1.25rem;">🎁 Finał Świątecznej Misji</h2>
-      <p style="text-align:center; color:var(--muted); font-size:0.84rem; margin:0 0 8px;">
-        Ułóż wszystkie 5 zdobytych liter w jedno słowo, aby odkryć swój prezent:
-      </p>
+    let bodyHtml = '';
 
-      <div class="final-word-slots">${slotsHtml}</div>
-
-      ${!unlockedTicket ? `
+    if (stage === 'puzzle') {
+      bodyHtml = `
+        <h2 style="margin:0 0 6px; text-align:center; font-size:1.25rem;">🎁 Finał Świątecznej Misji</h2>
+        <p style="text-align:center; color:var(--muted); font-size:0.84rem; margin:0 0 8px;">
+          Ułóż wszystkie 5 zdobytych liter w jedno słowo, aby odkryć swój prezent:
+        </p>
+        <div class="final-word-slots">${slotsHtml}</div>
         <div class="final-pool">${poolHtml}</div>
         <button class="btn btn-gold" onclick="checkFinalWord()" ${chosenIndices.length < 5 ? 'disabled' : ''}>
           🔓 Odblokuj niespodziankę!
         </button>
-      ` : `
+      `;
+    } else if (stage === 'video') {
+      bodyHtml = `
+        <div style="text-align:center; margin-top:4px;">
+          <video id="revealVideo" src="doom.mp4" playsinline controls
+                 style="width:100%; border-radius:16px; border:2px solid var(--gold); background:#000; box-shadow:0 10px 30px rgba(0,0,0,0.7); display:block;">
+          </video>
+          <button class="btn btn-secondary" style="margin-top:12px;" onclick="finishRevealVideo()">
+            Pomiń film ⏭
+          </button>
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <h2 style="margin:0 0 6px; text-align:center; font-size:1.25rem;">🎁 Finał Świątecznej Misji</h2>
+        <div class="final-word-slots">${slotsHtml}</div>
         <div class="concert-ticket-card">
           <div class="ticket-tag">🎟️ TWÓJ PREZENT ŚWIĄTECZNY — BILET NA KONCERT</div>
           <div class="ticket-artist">Ewa Farna - "o rety, areny!"</div>
@@ -1949,15 +1964,41 @@ function startFinalAnagram() {
             🎶 Do zobaczenia pod sceną! ❤️🎄
           </div>
         </div>
-
         <button class="btn btn-gold" id="musicToggleBtn" onclick="toggleFarnaMusic()">
           ${isMusicPlaying ? '🔇 Zatrzymaj muzykę' : '🔊 Odtwórz piosenkę'}
         </button>
-      `}
+      `;
+    }
 
+    document.getElementById('app').innerHTML = `
+      ${bodyHtml}
       <button class="btn btn-secondary" onclick="renderMenu()">← Wróć do listy zadań</button>
     `;
+
+    if (stage === 'video') {
+      const vid = document.getElementById('revealVideo');
+      if (vid) {
+        vid.addEventListener('ended', () => {
+          setTimeout(() => {
+            if (stage === 'video') {
+              finishRevealVideo();
+            }
+          }, 1000); // 1 sekunda pauzy po zakończeniu filmu
+        });
+        vid.play().catch(() => {
+          // Jeśli przeglądarka zablokuje autostart, można kliknąć Play na wideo
+        });
+      }
+    }
   }
+
+  window.finishRevealVideo = () => {
+    const vid = document.getElementById('revealVideo');
+    if (vid) vid.pause();
+    stage = 'ticket';
+    playFarnaMelody(() => renderFinal());
+    renderFinal();
+  };
 
   window.toggleFarnaMusic = () => {
     if (isMusicPlaying) {
@@ -1976,7 +2017,7 @@ function startFinalAnagram() {
   };
 
   window.removeFinalLetter = (slotPos) => {
-    if (unlockedTicket) return;
+    if (stage !== 'puzzle') return;
     if (slotPos < chosenIndices.length) {
       chosenIndices.splice(slotPos, 1);
       renderFinal();
@@ -1986,8 +2027,7 @@ function startFinalAnagram() {
   window.checkFinalWord = () => {
     const word = chosenIndices.map(i => SHUFFLED[i]).join('');
     if (word === 'BILET') {
-      unlockedTicket = true;
-      playFarnaMelody(() => renderFinal());
+      stage = 'video';
       renderFinal();
     } else {
       alert('To jeszcze nie to słowo! Spróbuj ułożyć litery w innej kolejności.');
