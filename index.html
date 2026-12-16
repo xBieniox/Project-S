@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🎄 Doo(pa)minowa Misja 🎄</title>
+<title>🎄 Kalendarz Doopaminowy 🎄</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -609,7 +609,7 @@
 </head>
 <body>
 
-  <h1 onclick="handleSecretAdminTap()">🎄 Doo(pa)minowa Misja 🎄</h1>
+  <h1 onclick="handleSecretAdminTap()">🎄 Kalendarz Doopaminowy 🎄</h1>
   <div class="subtitle">Zdobądź 5 ukrytych liter (1 zadanie dziennie!), aby odkryć prezent!</div>
 
   <div class="letters-bar" id="lettersBar"></div>
@@ -704,11 +704,13 @@ function clearTimers() {
 let farnaAudio = null;
 let isMusicPlaying = false;
 
+const SONG_START_SEC = 17; // <-- wpisz tutaj, od której sekundy ma startować piosenka (np. 3, 4.5, 6)
+
 function stopFarnaMelody() {
   isMusicPlaying = false;
   if (farnaAudio) {
     farnaAudio.pause();
-    farnaAudio.currentTime = 0;
+    farnaAudio.currentTime = SONG_START_SEC;
   }
 }
 
@@ -719,6 +721,7 @@ function playFarnaMelody(onStateChange) {
     farnaAudio.loop = true;
     farnaAudio.volume = 0.85;
   }
+  farnaAudio.currentTime = SONG_START_SEC;
   farnaAudio.play()
     .then(() => {
       isMusicPlaying = true;
@@ -1930,7 +1933,7 @@ function startFinalAnagram() {
 
     if (stage === 'puzzle') {
       bodyHtml = `
-        <h2 style="margin:0 0 6px; text-align:center; font-size:1.25rem;">🎁 Finał Świątecznej Misji</h2>
+        <h2 style="margin:0 0 6px; text-align:center; font-size:1.25rem;">🎁 Finał Kalendarza Dopaminowego 🎁</h2>
         <p style="text-align:center; color:var(--muted); font-size:0.84rem; margin:0 0 8px;">
           Ułóż wszystkie 5 zdobytych liter w jedno słowo, aby odkryć swój prezent:
         </p>
@@ -1965,7 +1968,7 @@ function startFinalAnagram() {
       `;
     } else {
       bodyHtml = `
-        <h2 style="margin:0 0 6px; text-align:center; font-size:1.25rem;">🎁 Finał Świątecznej Misji</h2>
+        <h2 style="margin:0 0 6px; text-align:center; font-size:1.25rem;">🎁 Finał Kalendarza Dopaminowego 🎁</h2>
         <div class="final-word-slots">${slotsHtml}</div>
         <div class="concert-ticket-card">
           <div class="ticket-tag">🎟️ TWÓJ PREZENT TO — BILETY NA KONCERT</div>
