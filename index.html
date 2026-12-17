@@ -1809,7 +1809,7 @@ function startSlotMachine() {
     document.getElementById('spinsCount').textContent = slotData.spinsLeft;
     document.getElementById('cmBanner').textContent = 'Kręcimy... 🍀';
 
-   const isJackpot = (slotData.totalAttempts >= 75) || (slotData.totalAttempts > 20 && Math.random() < 0.01);
+   const isJackpot = (slotData.totalAttempts >= 75) || (slotData.totalAttempts > 30 && Math.random() < 0.01);
 
     let outcome = [];
     if (isJackpot) {
